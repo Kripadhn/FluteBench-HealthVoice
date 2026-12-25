@@ -57,7 +57,8 @@ These are for computer-made voices on clean recordings, and the main speech mode
 - Errors found in the open cases were used to correct the evaluator, so only the locked column says anything about new wording. It was scored once and has not been improved since.
 - The local model that reads the facts cut the extraction errors on the locked cases from 132 to 11. The rules alone read few new wordings.
 - Most documents go to a person or are stopped, because the transcript lost a critical fact. That is the safe result, and it also means that these speech models are not good enough for unattended use.
-- Critical facts were wrong more often with Indian English voices (27%) than with American ones (17%) on the open cases.
+- Critical facts were wrong more often with Indian English voices (27%) than with American ones (17%) on the open cases. Background voices made it worse, at 59% and 27%.
+- The AI reviewer noticed all 30 planted wrong facts on the open cases (at least 90% at 95% confidence), one in each document. It also questioned 20 of 30 correct documents, or 37 of 480 lines, so today it adds work for the person who checks.
 - With 100 simulated users on one computer, 95% of document screens loaded within 0.004 seconds. Two workers did 1.99 times the work of one, with a fixed wait in place of a model. When a worker was killed, all 20 jobs finished, with none lost or repeated.
 
 ## Run the models yourself

@@ -133,6 +133,7 @@ details{margin-top:20px}summary{cursor:pointer;min-height:44px;font-weight:600}
 <div><span class="big">{{ a.planted - a.caught }}</span>missed</div>
 <div><span class="big">{{ a.clean_documents_questioned }} of {{ a.clean_documents }}</span>correct documents questioned without cause</div>
 </div>
+<p><span>It questioned {{ a.correct_lines_questioned }} of {{ a.correct_lines }} correct lines, spread over many documents, so today it adds work for the person who checks.</span></p>
 </section>{% endif %}
 
 <section class="band panel" id="planted">
