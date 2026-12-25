@@ -17,7 +17,7 @@ from .scoring import PERFECT, Bench, from_text, operations, perfect
 
 LABELS = {
     "patient_name": "Name", "date_of_birth": "Birth date", "member_id": "Member ID",
-    "service": "Service", "symptom_side": "Side", "symptom_duration": "Pain duration",
+    "service": "Service", "symptom_side": "Side", "symptom_duration": "Symptom duration",
     "drug": "Drug", "dose": "Dose", "route": "Route", "frequency": "Frequency",
     "drug_duration": "Drug duration", "therapy": "Therapy", "therapy_duration": "Therapy duration",
     "allergy": "Allergy", "bladder_symptoms": "Loss of bladder control", "prior_mri": "Earlier MRI",
