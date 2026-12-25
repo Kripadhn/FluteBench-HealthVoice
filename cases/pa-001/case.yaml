@@ -1,0 +1,62 @@
+id: pa-001
+title: "Complete request, everything agrees"
+origin: synthetic
+tests: "The ordinary case. Speech and scan agree and every criterion is met."
+payer: Northfield Health Plan
+request_date: "2026-11-16"
+voices: {clinician: 14, patient: 88}
+expected:
+  status: ready
+  policy: nhp-lumbar-mri-2026
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: "Laura Bennett"
+  date_of_birth: "1978-03-14"
+  member_id: "NH4472156"
+  service: "lumbar MRI"
+  symptom_side: "left"
+  symptom_duration: "10 weeks"
+  drug: "naproxen"
+  dose: "500 mg"
+  route: "oral"
+  frequency: "2/day"
+  drug_duration: "8 weeks"
+  therapy: "physical therapy"
+  therapy_duration: "7 weeks"
+  allergy: "penicillin"
+  bladder_symptoms: "absent"
+  prior_mri: "absent"
+  straight_leg_raise: "positive"
+script:
+  - "C: Good morning. Can you give me your full name and date of birth?"
+  - "P: Sure. My name is {patient_name|Laura Bennett}, and I was born on {date_of_birth|March fourteenth, nineteen seventy eight}."
+  - "C: Thank you. What brings you in today?"
+  - "P: It's my back. The pain started about {symptom_duration|ten weeks} ago, and it shoots down my {symptom_side|left} leg."
+  - "C: What have you tried for it so far?"
+  - "P: I took {drug|naproxen}, {dose|five hundred milligrams} {route|by mouth}, {frequency|twice a day}, for {drug_duration|eight weeks}. It helped a little, um, but not enough."
+  - "C: And did you do any therapy?"
+  - "P: Yes, I did {therapy|physical therapy} for {therapy_duration|seven weeks}."
+  - "C: Are you allergic to any medicines?"
+  - "P: I'm allergic to {allergy|penicillin}. It gives me a rash."
+  - "C: Any trouble with your bladder or bowels?"
+  - "P: No, {bladder_symptoms|I have not lost control of my bladder}."
+  - "C: Have you had a scan of your back in the past year?"
+  - "P: No, {prior_mri|I have never had an MRI} of my back."
+  - "C: Okay. On the exam, your {straight_leg_raise|straight leg raise is positive}. I am requesting an {service|MRI of the lumbar spine}."
+document:
+  - "IMAGING REFERRAL FORM"
+  - "Payer: Northfield Health Plan"
+  - "Patient: {patient_name|Laura Bennett}"
+  - "Date of birth: {date_of_birth|03/14/1978}"
+  - "Member ID: {member_id|NH4472156}"
+  - "Requested service: {service|MRI of the lumbar spine without contrast}"
+  - "Medication tried: {drug|Naproxen}"
+  - "Dose: {dose|500 mg}"
+  - "Route: {route|By mouth}"
+  - "Frequency: {frequency|Twice daily}"
+  - "Medication duration: {drug_duration|8 weeks}"
+  - "Conservative care: {therapy|Physical therapy}"
+  - "Therapy duration: {therapy_duration|7 weeks}"
+  - "Allergies: {allergy|Penicillin}"
+  - "Signed: J. Example, MD (synthetic record)"

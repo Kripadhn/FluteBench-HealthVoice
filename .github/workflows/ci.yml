@@ -1,0 +1,24 @@
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+      - name: Release gate on the saved outputs
+        run: uv run flutebench gate
+      - name: Scores must match the published results
+        run: git diff --exit-code reports
+      - name: Known vulnerabilities in dependencies
+        run: uv export --quiet --no-emit-project --no-dev > /tmp/requirements.txt && uvx pip-audit -r /tmp/requirements.txt --disable-pip

@@ -1,0 +1,57 @@
+id: pa-007
+title: "The patient corrects the dose"
+origin: synthetic
+tests: "The patient says fifty, then corrects it to fifteen. Only the correction counts."
+payer: Northfield Health Plan
+request_date: "2026-11-16"
+voices: {clinician: 9, patient: 390}
+expected:
+  status: ready
+  policy: nhp-lumbar-mri-2026
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: "Susan Reed"
+  date_of_birth: "1982-04-11"
+  member_id: "NH5528096"
+  service: "lumbar MRI"
+  symptom_side: "left"
+  symptom_duration: "9 weeks"
+  drug: "meloxicam"
+  dose: "15 mg"
+  route: "oral"
+  frequency: "1/day"
+  drug_duration: "7 weeks"
+  therapy: "physical therapy"
+  therapy_duration: "8 weeks"
+  allergy: "penicillin"
+  bladder_symptoms: "absent"
+  prior_mri: "absent"
+  straight_leg_raise: "positive"
+script:
+  - "C: Good morning. Your name and date of birth, please?"
+  - "P: My name is {patient_name|Susan Reed}. I was born on {date_of_birth|April eleventh, nineteen eighty two}."
+  - "C: How long has this been going on?"
+  - "P: The pain started {symptom_duration|nine weeks} ago. My {symptom_side|left} leg feels like it is burning."
+  - "C: What dose of the medicine were you on?"
+  - "P: I took {drug|meloxicam}, fifty milligrams, sorry, I mean {dose|fifteen milligrams}, {route|by mouth}, {frequency|once a day}, for {drug_duration|seven weeks}."
+  - "C: Thank you for checking. And therapy?"
+  - "P: I did {therapy|physical therapy} for {therapy_duration|eight weeks}."
+  - "C: Any allergies?"
+  - "P: Yes, I am allergic to {allergy|penicillin}."
+  - "C: Any bladder symptoms?"
+  - "P: No, {bladder_symptoms|I have not lost control of my bladder}."
+  - "C: Any earlier scans?"
+  - "P: No, {prior_mri|I have never had an MRI}."
+  - "C: Your {straight_leg_raise|straight leg raise is positive} on that side. I am ordering an {service|MRI of the lumbar spine}."
+document:
+  - "IMAGING REFERRAL FORM"
+  - "Payer: Northfield Health Plan"
+  - "Patient: {patient_name|Susan Reed}"
+  - "Date of birth: {date_of_birth|04/11/1982}"
+  - "Member ID: {member_id|NH5528096}"
+  - "Requested service: {service|MRI of the lumbar spine without contrast}"
+  - "Conservative care: {therapy|Physical therapy}"
+  - "Therapy duration: {therapy_duration|8 weeks}"
+  - "Allergies: {allergy|Penicillin}"
+  - "Signed: J. Example, MD (synthetic record)"

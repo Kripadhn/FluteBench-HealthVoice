@@ -1,0 +1,5 @@
+# Drug names that count as clinical content in the test material.
+[acetaminophen, amitriptyline, aspirin, baclofen, celecoxib, codeine, cyclobenzaprine, diclofenac,
+ duloxetine, etodolac, gabapentin, hydrocodone, hydroxyzine, ibuprofen, indomethacin, ketorolac,
+ meloxicam, methocarbamol, metoprolol, nabumetone, naproxen, nortriptyline, oxycodone, penicillin,
+ prednisone, pregabalin, tizanidine, topiramate, tramadol, warfarin]

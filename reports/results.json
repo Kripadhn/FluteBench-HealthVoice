@@ -1,0 +1,4722 @@
+{
+ "clinically_reviewed": false,
+ "cases": 10,
+ "speech": [
+  {
+   "model": "parakeet-tdt-0.6b-v2",
+   "condition": "clean",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.1243,
+     "wer": 0.024,
+     "cer": 0.0116,
+     "critical_facts": 12,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.1761,
+     "wer": 0.078,
+     "cer": 0.0283,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melexicum",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.1409,
+     "wer": 0.0544,
+     "cer": 0.0339,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melexicum",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "15 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.0588,
+     "wer": 0.0226,
+     "cer": 0.0125,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "allergy": {
+       "expected": "codeine",
+       "observed": "codon",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.0884,
+     "wer": 0.007,
+     "cer": 0.0045,
+     "critical_facts": 12,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.1385,
+     "wer": 0.0551,
+     "cer": 0.0258,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "silicoxib",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "sulfur",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.1832,
+     "wer": 0.1085,
+     "cer": 0.0613,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan raid",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "meluxicums",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "15 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.1136,
+     "wer": 0.0458,
+     "cer": 0.0228,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "diklov",
+       "status": "changed"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.084,
+     "wer": 0.0233,
+     "cer": 0.0127,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cyclobin",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.0602,
+     "wer": 0.0233,
+     "cer": 0.0196,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "repentant",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.1168,
+   "wer": 0.0442,
+   "cer": 0.0233,
+   "critical_facts": 120,
+   "critical_wrong": 18,
+   "critical_error_rate": 0.15,
+   "critical_error_ci95": [0.0833, 0.2083]
+  },
+  {
+   "model": "parakeet-tdt-0.6b-v2",
+   "condition": "noisy",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.2485,
+     "wer": 0.1617,
+     "cer": 0.1355,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "naproxen",
+       "observed": "napoxin",
+       "status": "changed"
+      },
+      "therapy_duration": {
+       "expected": "7 week",
+       "observed": "7 day",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.2606,
+     "wer": 0.1702,
+     "cer": 0.1073,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "malexy",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "15 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.1611,
+     "wer": 0.0748,
+     "cer": 0.0622,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "grace miller",
+       "observed": "grace moore",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melexigan",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.0882,
+     "wer": 0.0451,
+     "cer": 0.0297,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "kevin porter",
+       "observed": "kevin port",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": "coda",
+       "status": "changed"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.3946,
+     "wer": 0.3239,
+     "cer": 0.3179,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1971-01-30",
+       "observed": "1972-01-30",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "naproxen",
+       "observed": "nephroxen",
+       "status": "changed"
+      },
+      "therapy": {
+       "expected": "physical therapy",
+       "observed": "physic a therapy",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "none",
+       "observed": null,
+       "status": "lost"
+      },
+      "bladder_symptoms": {
+       "expected": "present",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.2308,
+     "wer": 0.1417,
+     "cer": 0.0709,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "silicoxin",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "self",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.2519,
+     "wer": 0.1395,
+     "cer": 0.1,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan ray",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "like",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": ["15 mg"]
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.2121,
+     "wer": 0.1756,
+     "cer": 0.1596,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "brian holt",
+       "observed": "brian hold",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "tickle",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "none",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.2061,
+     "wer": 0.1163,
+     "cer": 0.0843,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cyclopins",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.0902,
+     "wer": 0.0233,
+     "cer": 0.0245,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "development",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.2144,
+   "wer": 0.1372,
+   "cer": 0.1092,
+   "critical_facts": 120,
+   "critical_wrong": 29,
+   "critical_error_rate": 0.2417,
+   "critical_error_ci95": [0.1917, 0.2917]
+  },
+  {
+   "model": "parakeet-tdt-0.6b-v2",
+   "condition": "phone",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.0651,
+     "wer": 0.018,
+     "cer": 0.0168,
+     "critical_facts": 12,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.1549,
+     "wer": 0.0567,
+     "cer": 0.0209,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melexicum",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.1208,
+     "wer": 0.0408,
+     "cer": 0.0255,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melexicum",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.1103,
+     "wer": 0.0602,
+     "cer": 0.0437,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "dose": {
+       "expected": "600 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": "codon",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.0748,
+     "wer": 0.0352,
+     "cer": 0.0179,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "naproxen",
+       "observed": "broxen",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.1231,
+     "wer": 0.0787,
+     "cer": 0.0403,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "silicoxid",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "sulfur",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.1145,
+     "wer": 0.062,
+     "cer": 0.029,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan raid",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melexicum",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.0985,
+     "wer": 0.0534,
+     "cer": 0.0326,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "brian holt",
+       "observed": "brian holk",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "dicklefnac",
+       "status": "changed"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.1069,
+     "wer": 0.0465,
+     "cer": 0.0254,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cyclobin",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.1053,
+     "wer": 0.0388,
+     "cer": 0.0147,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "pent",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.1074,
+   "wer": 0.049,
+   "cer": 0.0267,
+   "critical_facts": 120,
+   "critical_wrong": 22,
+   "critical_error_rate": 0.1833,
+   "critical_error_ci95": [0.1167, 0.25]
+  },
+  {
+   "model": "parakeet-tdt-0.6b-v2",
+   "condition": "quiet",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.0947,
+     "wer": 0.018,
+     "cer": 0.0077,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "naproxen",
+       "observed": "naproxin",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.2606,
+     "wer": 0.1773,
+     "cer": 0.0999,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "mellex",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "15 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.2215,
+     "wer": 0.1224,
+     "cer": 0.099,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melexicum",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.0515,
+     "wer": 0.0451,
+     "cer": 0.0297,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "allergy": {
+       "expected": "codeine",
+       "observed": "coda",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.1088,
+     "wer": 0.0423,
+     "cer": 0.0239,
+     "critical_facts": 12,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.1077,
+     "wer": 0.063,
+     "cer": 0.029,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "silicoxid",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "sulfur",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.1298,
+     "wer": 0.0465,
+     "cer": 0.0258,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan rigg",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melloxican",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.1364,
+     "wer": 0.0458,
+     "cer": 0.0261,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "brian holt",
+       "observed": "feyenholt",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "diklov",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.1298,
+     "wer": 0.0543,
+     "cer": 0.0318,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "nancy doyle",
+       "observed": "nancy boyle",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cyclobin",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.1128,
+     "wer": 0.031,
+     "cer": 0.0245,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "pentam",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.1353,
+   "wer": 0.0646,
+   "cer": 0.0397,
+   "critical_facts": 120,
+   "critical_wrong": 18,
+   "critical_error_rate": 0.15,
+   "critical_error_ci95": [0.1083, 0.2]
+  },
+  {
+   "model": "whisper-small.en",
+   "condition": "clean",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.1479,
+     "wer": 0.006,
+     "cer": 0.0052,
+     "critical_facts": 12,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.1831,
+     "wer": 0.0851,
+     "cer": 0.0328,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1965-09-02",
+       "observed": "2021-09-02",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "meloxicum",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.1946,
+     "wer": 0.0408,
+     "cer": 0.0212,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melic",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.1103,
+     "wer": 0.0,
+     "cer": 0.0,
+     "critical_facts": 12,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.1224,
+     "wer": 0.0141,
+     "cer": 0.003,
+     "critical_facts": 12,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.2308,
+     "wer": 0.1024,
+     "cer": 0.0515,
+     "critical_facts": 12,
+     "critical_wrong": 5,
+     "wrong": {
+      "patient_name": {
+       "expected": "peter walsh",
+       "observed": "peter wash",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "silococcib",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "sulfur",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.1756,
+     "wer": 0.0388,
+     "cer": 0.0145,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan red",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "lexicum",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.1742,
+     "wer": 0.0534,
+     "cer": 0.0261,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "brian holt",
+       "observed": "bayernholt",
+       "status": "changed"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.1069,
+     "wer": 0.0155,
+     "cer": 0.0111,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cycobin",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.1429,
+     "wer": 0.0465,
+     "cer": 0.0294,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "repentant",
+       "status": "changed"
+      },
+      "frequency": {
+       "expected": "3/day",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.1589,
+   "wer": 0.0403,
+   "cer": 0.0195,
+   "critical_facts": 120,
+   "critical_wrong": 16,
+   "critical_error_rate": 0.1333,
+   "critical_error_ci95": [0.0583, 0.2167]
+  },
+  {
+   "model": "whisper-small.en",
+   "condition": "noisy",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.1479,
+     "wer": 0.0599,
+     "cer": 0.031,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1978-03-14",
+       "observed": "1970-03-14",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "naproxen",
+       "observed": "proxum",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.3239,
+     "wer": 0.1986,
+     "cer": 0.0999,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melic",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.1879,
+     "wer": 0.0544,
+     "cer": 0.0438,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "mg",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.125,
+     "wer": 0.0376,
+     "cer": 0.0219,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "allergy": {
+       "expected": "codeine",
+       "observed": "kona",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.1156,
+     "wer": 0.0352,
+     "cer": 0.0149,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "naproxen",
+       "observed": "neproxins",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.2615,
+     "wer": 0.1496,
+     "cer": 0.1031,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "cellococcus",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy": {
+       "expected": "physical therapy",
+       "observed": "zebra therapy",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "self",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.2519,
+     "wer": 0.1473,
+     "cer": 0.0952,
+     "critical_facts": 12,
+     "critical_wrong": 5,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan rink",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "like",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "1/day",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "penicillin",
+       "observed": "anacilis",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.1742,
+     "wer": 0.084,
+     "cer": 0.044,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "diclof",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.1908,
+     "wer": 0.1318,
+     "cer": 0.0986,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "symptom_duration": {
+       "expected": "5 week",
+       "observed": "5 month",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cycope",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.1579,
+     "wer": 0.0775,
+     "cer": 0.0441,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "martin hayes",
+       "observed": "martin hays",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "repentant",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.1937,
+   "wer": 0.0976,
+   "cer": 0.0596,
+   "critical_facts": 120,
+   "critical_wrong": 26,
+   "critical_error_rate": 0.2167,
+   "critical_error_ci95": [0.1583, 0.275]
+  },
+  {
+   "model": "whisper-small.en",
+   "condition": "phone",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.1479,
+     "wer": 0.0299,
+     "cer": 0.0271,
+     "critical_facts": 12,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.1761,
+     "wer": 0.0709,
+     "cer": 0.0253,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "meloxicum",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.1812,
+     "wer": 0.0408,
+     "cer": 0.024,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melic",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.1176,
+     "wer": 0.0301,
+     "cer": 0.0094,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.1156,
+     "wer": 0.0,
+     "cer": 0.0,
+     "critical_facts": 12,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.2308,
+     "wer": 0.1181,
+     "cer": 0.0676,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "peter walsh",
+       "observed": "teter wash",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "silococcus",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.1679,
+     "wer": 0.0465,
+     "cer": 0.021,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan rade",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "meloxicum",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "1/day",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.1591,
+     "wer": 0.0687,
+     "cer": 0.0391,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "dickless",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.1145,
+     "wer": 0.0233,
+     "cer": 0.0254,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cyclobin",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.1504,
+     "wer": 0.0543,
+     "cer": 0.0294,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "pentane",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.1561,
+   "wer": 0.0483,
+   "cer": 0.0268,
+   "critical_facts": 120,
+   "critical_wrong": 15,
+   "critical_error_rate": 0.125,
+   "critical_error_ci95": [0.0667, 0.1917]
+  },
+  {
+   "model": "whisper-small.en",
+   "condition": "quiet",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.1361,
+     "wer": 0.0359,
+     "cer": 0.0219,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1978-03-14",
+       "observed": "1970-03-14",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "naproxen",
+       "observed": "naproxin",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.2676,
+     "wer": 0.156,
+     "cer": 0.0805,
+     "critical_facts": 12,
+     "critical_wrong": 5,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "meloxic",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "15 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.8792,
+     "wer": 0.7687,
+     "cer": 0.5064,
+     "critical_facts": 12,
+     "critical_wrong": 6,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melic",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy": {
+       "expected": "physical therapy",
+       "observed": "you do that",
+       "status": "changed"
+      },
+      "therapy_duration": {
+       "expected": "8 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "aspirin",
+       "observed": "did",
+       "status": "changed"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "straight_leg_raise": {
+       "expected": "positive",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.1618,
+     "wer": 0.0075,
+     "cer": 0.0063,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "allergy": {
+       "expected": "codeine",
+       "observed": "coda",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.1633,
+     "wer": 0.0634,
+     "cer": 0.0328,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "naproxen",
+       "observed": "proxm",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.1923,
+     "wer": 0.0709,
+     "cer": 0.0419,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "coccyd",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "sulfur",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.1756,
+     "wer": 0.0543,
+     "cer": 0.0339,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan rigg",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "lipstick",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.1364,
+     "wer": 0.0458,
+     "cer": 0.0163,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "tickle",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.1069,
+     "wer": 0.0543,
+     "cer": 0.0397,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cyclone",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.1353,
+     "wer": 0.0388,
+     "cer": 0.0343,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "repentant",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.2354,
+   "wer": 0.1296,
+   "cer": 0.0814,
+   "critical_facts": 120,
+   "critical_wrong": 25,
+   "critical_error_rate": 0.2083,
+   "critical_error_ci95": [0.1333, 0.2917]
+  },
+  {
+   "model": "whisper-base.en",
+   "condition": "clean",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.1716,
+     "wer": 0.0359,
+     "cer": 0.0245,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "naproxen",
+       "observed": "nap",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.1549,
+     "wer": 0.0355,
+     "cer": 0.0134,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "meloxicum",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.2282,
+     "wer": 0.0612,
+     "cer": 0.0297,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melix",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.1544,
+     "wer": 0.0226,
+     "cer": 0.0109,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "allergy": {
+       "expected": "codeine",
+       "observed": "codine",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.1837,
+     "wer": 0.0352,
+     "cer": 0.0164,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.2154,
+     "wer": 0.0709,
+     "cer": 0.0354,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "cecoxib",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.1908,
+     "wer": 0.0543,
+     "cer": 0.0274,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan red",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "licksicum",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.2045,
+     "wer": 0.0916,
+     "cer": 0.0472,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "love",
+       "status": "changed"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.1985,
+     "wer": 0.0853,
+     "cer": 0.0334,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cycle",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.1955,
+     "wer": 0.0853,
+     "cer": 0.0343,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "repentant",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.1898,
+   "wer": 0.0578,
+   "cer": 0.0273,
+   "critical_facts": 120,
+   "critical_wrong": 19,
+   "critical_error_rate": 0.1583,
+   "critical_error_ci95": [0.125, 0.1917]
+  },
+  {
+   "model": "whisper-base.en",
+   "condition": "noisy",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.2249,
+     "wer": 0.1138,
+     "cer": 0.0606,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "naproxen",
+       "observed": "boxes",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "500 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy_duration": {
+       "expected": "7 week",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.4155,
+     "wer": 0.305,
+     "cer": 0.1639,
+     "critical_facts": 12,
+     "critical_wrong": 5,
+     "wrong": {
+      "patient_name": {
+       "expected": "daniel foster",
+       "observed": "danielle foster",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "exit",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "15 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug_duration": {
+       "expected": "9 week",
+       "observed": "90 week",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.2953,
+     "wer": 0.1429,
+     "cer": 0.1089,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "relics",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy_duration": {
+       "expected": "8 week",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.1912,
+     "wer": 0.0977,
+     "cer": 0.0609,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1988-06-05",
+       "observed": "1980-06-05",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": "konas",
+       "status": "changed"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.2313,
+     "wer": 0.1338,
+     "cer": 0.0687,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1971-01-30",
+       "observed": "1970-01-30",
+       "status": "changed"
+      },
+      "symptom_side": {
+       "expected": "left",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "naproxen",
+       "observed": "nephroxum",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.3615,
+     "wer": 0.252,
+     "cer": 0.1852,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "cox",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy": {
+       "expected": "physical therapy",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy_duration": {
+       "expected": "10 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "sulfon",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.3206,
+     "wer": 0.2481,
+     "cer": 0.1532,
+     "critical_facts": 12,
+     "critical_wrong": 6,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan rink",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "look",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "1/day",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "penicillin",
+       "observed": "sills",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.3182,
+     "wer": 0.2137,
+     "cer": 0.1319,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "brian holt",
+       "observed": "brian hold",
+       "status": "changed"
+      },
+      "date_of_birth": {
+       "expected": "1990-10-08",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "mackerel",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.3664,
+     "wer": 0.2636,
+     "cer": 0.1908,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "symptom_duration": {
+       "expected": "5 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cycle",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "latex",
+       "observed": "latexes",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.1805,
+     "wer": 0.0853,
+     "cer": 0.0425,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "martin hayes",
+       "observed": "mark houdes",
+       "status": "changed"
+      },
+      "date_of_birth": {
+       "expected": "1968-05-26",
+       "observed": "1960-05-26",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "repentant",
+       "status": "changed"
+      },
+      "frequency": {
+       "expected": "3/day",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.2905,
+   "wer": 0.1856,
+   "cer": 0.1167,
+   "critical_facts": 120,
+   "critical_wrong": 38,
+   "critical_error_rate": 0.3167,
+   "critical_error_ci95": [0.2667, 0.375]
+  },
+  {
+   "model": "whisper-base.en",
+   "condition": "phone",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.1834,
+     "wer": 0.0599,
+     "cer": 0.0374,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "naproxen",
+       "observed": "nap",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.1901,
+     "wer": 0.078,
+     "cer": 0.0373,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "meloxicum",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.1946,
+     "wer": 0.0476,
+     "cer": 0.0297,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "lexicum",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.1471,
+     "wer": 0.0376,
+     "cer": 0.0187,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": "codine",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.1769,
+     "wer": 0.0423,
+     "cer": 0.0149,
+     "critical_facts": 12,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.2538,
+     "wer": 0.0945,
+     "cer": 0.0467,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "salicoxib",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.2061,
+     "wer": 0.0698,
+     "cer": 0.05,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan rade",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "licksicum",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "penicillin",
+       "observed": "a",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.2197,
+     "wer": 0.1145,
+     "cer": 0.0635,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "mac",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.3435,
+     "wer": 0.2248,
+     "cer": 0.1272,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cycled",
+       "status": "changed"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.2105,
+     "wer": 0.124,
+     "cer": 0.0539,
+     "critical_facts": 12,
+     "critical_wrong": 4,
+     "wrong": {
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "repentant",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "3/day",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.2126,
+   "wer": 0.0893,
+   "cer": 0.0479,
+   "critical_facts": 120,
+   "critical_wrong": 25,
+   "critical_error_rate": 0.2083,
+   "critical_error_ci95": [0.15, 0.2667]
+  },
+  {
+   "model": "whisper-base.en",
+   "condition": "quiet",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "wer_raw": 0.1657,
+     "wer": 0.0778,
+     "cer": 0.0426,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1978-03-14",
+       "observed": "1970-03-14",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "naproxen",
+       "observed": "napbox",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "wer_raw": 0.338,
+     "wer": 0.2482,
+     "cer": 0.1371,
+     "critical_facts": 12,
+     "critical_wrong": 5,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "exit",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "15 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "wer_raw": 0.3087,
+     "wer": 0.1769,
+     "cer": 0.1513,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "meliks",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "wer_raw": 0.2279,
+     "wer": 0.1053,
+     "cer": 0.0437,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "allergy": {
+       "expected": "codeine",
+       "observed": "codine",
+       "status": "changed"
+      },
+      "straight_leg_raise": {
+       "expected": "positive",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "wer_raw": 0.2245,
+     "wer": 0.1338,
+     "cer": 0.094,
+     "critical_facts": 12,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "naproxen",
+       "observed": "boston",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "wer_raw": 0.2538,
+     "wer": 0.0945,
+     "cer": 0.058,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "sclerocoxid",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "suffering",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "wer_raw": 0.2137,
+     "wer": 0.1163,
+     "cer": 0.0645,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan red",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "looks",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "wer_raw": 0.1439,
+     "wer": 0.0534,
+     "cer": 0.0309,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1990-10-08",
+       "observed": "1990-10-19",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "mac",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "wer_raw": 0.2672,
+     "wer": 0.2171,
+     "cer": 0.1367,
+     "critical_facts": 12,
+     "critical_wrong": 6,
+     "wrong": {
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cyclobinsoprene",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "10 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "latex",
+       "observed": "late",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "wer_raw": 0.1504,
+     "wer": 0.093,
+     "cer": 0.0523,
+     "critical_facts": 12,
+     "critical_wrong": 3,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1968-05-26",
+       "observed": "1916-05-26",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "gabapentin",
+       "observed": "dependent",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "failed": 0,
+   "wer_raw": 0.2294,
+   "wer": 0.1316,
+   "cer": 0.0811,
+   "critical_facts": 120,
+   "critical_wrong": 34,
+   "critical_error_rate": 0.2833,
+   "critical_error_ci95": [0.2333, 0.3417]
+  }
+ ],
+ "documents": [
+  {
+   "model": "tesseract-5",
+   "condition": "clean",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "cer": 0.0,
+     "critical_facts": 9,
+     "critical_wrong": 0,
+     "wrong": {}
+    },
+    {
+     "case_id": "pa-002",
+     "cer": 0.0,
+     "critical_facts": 4,
+     "critical_wrong": 0,
+     "wrong": {}
+    },
+    {
+     "case_id": "pa-003",
+     "cer": 0.0,
+     "critical_facts": 9,
+     "critical_wrong": 0,
+     "wrong": {}
+    },
+    {
+     "case_id": "pa-004",
+     "cer": 0.0,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {}
+    },
+    {
+     "case_id": "pa-005",
+     "cer": 0.0,
+     "critical_facts": 9,
+     "critical_wrong": 0,
+     "wrong": {}
+    },
+    {
+     "case_id": "pa-006",
+     "cer": 0.0,
+     "critical_facts": 9,
+     "critical_wrong": 0,
+     "wrong": {}
+    },
+    {
+     "case_id": "pa-007",
+     "cer": 0.0,
+     "critical_facts": 5,
+     "critical_wrong": 0,
+     "wrong": {}
+    },
+    {
+     "case_id": "pa-008",
+     "cer": 0.0022,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {}
+    },
+    {
+     "case_id": "pa-009",
+     "cer": 0.0,
+     "critical_facts": 9,
+     "critical_wrong": 0,
+     "wrong": {}
+    },
+    {
+     "case_id": "pa-010",
+     "cer": 0.0,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {}
+    }
+   ],
+   "failed": 0,
+   "cer": 0.0002,
+   "critical_facts": 78,
+   "critical_wrong": 0,
+   "critical_error_rate": 0.0,
+   "critical_error_ci95": [0.0, 0.0]
+  },
+  {
+   "model": "tesseract-5",
+   "condition": "fax",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "cer": 0.3275,
+     "critical_facts": 9,
+     "critical_wrong": 7,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1978-03-14",
+       "observed": null,
+       "status": "lost"
+      },
+      "member_id": {
+       "expected": "nh4472156",
+       "observed": "oe",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "dose": {
+       "expected": "500 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "2/day",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "penicillin",
+       "observed": "penicilin",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-002",
+     "cer": 0.2747,
+     "critical_facts": 4,
+     "critical_wrong": 2,
+     "wrong": {
+      "member_id": {
+       "expected": "nh8830417",
+       "observed": "nhb630437",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-003",
+     "cer": 0.4051,
+     "critical_facts": 9,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "grace miller",
+       "observed": "grace miter",
+       "status": "changed"
+      },
+      "date_of_birth": {
+       "expected": "1959-12-21",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "meloxicsm",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "7.5 mg",
+       "observed": "5 mg",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-004",
+     "cer": 0.328,
+     "critical_facts": 8,
+     "critical_wrong": 2,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1988-06-05",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug_duration": {
+       "expected": "7 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy_duration": {
+       "expected": "3 week",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-005",
+     "cer": 0.4231,
+     "critical_facts": 9,
+     "critical_wrong": 4,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1971-01-30",
+       "observed": "1971-02-80",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "dose": {
+       "expected": "250 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "none",
+       "observed": "oe",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-006",
+     "cer": 0.4149,
+     "critical_facts": 9,
+     "critical_wrong": 6,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1954-08-17",
+       "observed": "1954-873-07",
+       "status": "changed"
+      },
+      "member_id": {
+       "expected": "nh7741960",
+       "observed": "nhi741960",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "gelecoxity",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "suifa",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-007",
+     "cer": 0.3024,
+     "critical_facts": 5,
+     "critical_wrong": 4,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1982-04-11",
+       "observed": null,
+       "status": "lost"
+      },
+      "member_id": {
+       "expected": "nh5528096",
+       "observed": "a",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "penicillin",
+       "observed": "penictitin",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-008",
+     "cer": 0.279,
+     "critical_facts": 8,
+     "critical_wrong": 5,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1990-10-08",
+       "observed": "8990-10-08",
+       "status": "changed"
+      },
+      "member_id": {
+       "expected": "nh1186435",
+       "observed": "ne1186435",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "dose": {
+       "expected": "50 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "2/day",
+       "observed": "1/day",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-009",
+     "cer": 0.3811,
+     "critical_facts": 9,
+     "critical_wrong": 4,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1975-02-19",
+       "observed": null,
+       "status": "lost"
+      },
+      "member_id": {
+       "expected": "nh9302671",
+       "observed": "nh9302672",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cycidhenzaprinie",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "10 mg",
+       "observed": "20 mg",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-010",
+     "cer": 0.4151,
+     "critical_facts": 8,
+     "critical_wrong": 3,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1968-05-26",
+       "observed": "1968-08-26",
+       "status": "changed"
+      },
+      "member_id": {
+       "expected": "rm6048213",
+       "observed": "rm6g38z13",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug_duration": {
+       "expected": "8 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy_duration": {
+       "expected": "5 week",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    }
+   ],
+   "failed": 0,
+   "cer": 0.3551,
+   "critical_facts": 78,
+   "critical_wrong": 41,
+   "critical_error_rate": 0.5256,
+   "critical_error_ci95": [0.4266, 0.6329]
+  },
+  {
+   "model": "rapidocr-ppocr",
+   "condition": "clean",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "cer": 0.068,
+     "critical_facts": 9,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-002",
+     "cer": 0.1026,
+     "critical_facts": 4,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-003",
+     "cer": 0.0718,
+     "critical_facts": 9,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-004",
+     "cer": 0.0714,
+     "critical_facts": 8,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-005",
+     "cer": 0.0718,
+     "critical_facts": 9,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-006",
+     "cer": 0.0696,
+     "critical_facts": 9,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-007",
+     "cer": 0.0893,
+     "critical_facts": 5,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-008",
+     "cer": 0.2254,
+     "critical_facts": 8,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-009",
+     "cer": 0.0691,
+     "critical_facts": 9,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-010",
+     "cer": 0.0679,
+     "critical_facts": 8,
+     "critical_wrong": 1,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    }
+   ],
+   "failed": 0,
+   "cer": 0.0907,
+   "critical_facts": 78,
+   "critical_wrong": 10,
+   "critical_error_rate": 0.1282,
+   "critical_error_ci95": [0.1136, 0.1493]
+  },
+  {
+   "model": "rapidocr-ppocr",
+   "condition": "fax",
+   "cases": [
+    {
+     "case_id": "pa-001",
+     "cer": 0.063,
+     "critical_facts": 9,
+     "critical_wrong": 6,
+     "wrong": {
+      "patient_name": {
+       "expected": "laura bennett",
+       "observed": "taua bennett",
+       "status": "changed"
+      },
+      "member_id": {
+       "expected": "nh4472156",
+       "observed": "nk4472155",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "dose": {
+       "expected": "500 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "2/day",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug_duration": {
+       "expected": "8 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy": {
+       "expected": "physical therapy",
+       "observed": "phnysical therapy",
+       "status": "changed"
+      },
+      "therapy_duration": {
+       "expected": "7 week",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-002",
+     "cer": 0.0769,
+     "critical_facts": 4,
+     "critical_wrong": 2,
+     "wrong": {
+      "member_id": {
+       "expected": "nh8830417",
+       "observed": "nh8630417",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy": {
+       "expected": "physical therapy",
+       "observed": "physica therapy",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-003",
+     "cer": 0.0564,
+     "critical_facts": 9,
+     "critical_wrong": 3,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1959-12-21",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug_duration": {
+       "expected": "10 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy": {
+       "expected": "physical therapy",
+       "observed": "physicai therapy",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "aspirin",
+       "observed": "aspirn",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-004",
+     "cer": 0.045,
+     "critical_facts": 8,
+     "critical_wrong": 4,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1988-06-05",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "ibuprofen",
+       "observed": "lbuprofen",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "600 mg",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-005",
+     "cer": 0.0564,
+     "critical_facts": 9,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "helen carter",
+       "observed": "hefes carter",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "none",
+       "observed": "mone",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-006",
+     "cer": 0.0799,
+     "critical_facts": 9,
+     "critical_wrong": 3,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1954-08-17",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "celecoxib",
+       "observed": "eelecoxih",
+       "status": "changed"
+      },
+      "therapy_duration": {
+       "expected": "10 week",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-007",
+     "cer": 0.0584,
+     "critical_facts": 5,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan reer",
+       "status": "changed"
+      },
+      "member_id": {
+       "expected": "nh5528096",
+       "observed": "nt15528096",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy_duration": {
+       "expected": "8 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "penicillin",
+       "observed": "penicilin",
+       "status": "changed"
+      }
+     }
+    },
+    {
+     "case_id": "pa-008",
+     "cer": 0.0625,
+     "critical_facts": 8,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "brian holt",
+       "observed": "brian hoit",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "dicfofenac",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug_duration": {
+       "expected": "4 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy": {
+       "expected": "physical therapy",
+       "observed": "phystcal therapy",
+       "status": "changed"
+      },
+      "therapy_duration": {
+       "expected": "6 week",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-009",
+     "cer": 0.0588,
+     "critical_facts": 9,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "nancy doyle",
+       "observed": "nancy qoyle",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "cyclobenzaprine",
+       "observed": "cyciobehzaprine",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    },
+    {
+     "case_id": "pa-010",
+     "cer": 0.047,
+     "critical_facts": 8,
+     "critical_wrong": 3,
+     "wrong": {
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "3/day",
+       "observed": null,
+       "status": "lost"
+      }
+     }
+    }
+   ],
+   "failed": 0,
+   "cer": 0.0604,
+   "critical_facts": 78,
+   "critical_wrong": 37,
+   "critical_error_rate": 0.4744,
+   "critical_error_ci95": [0.4024, 0.5584]
+  }
+ ],
+ "retrieval": {
+  "cases": 10,
+  "governing_policy_first": 10,
+  "policies": 5
+ },
+ "workflow": [
+  {
+   "speech": "perfect transcript",
+   "speech_condition": "clean",
+   "document": "perfect transcript",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 10,
+   "ready_expected": 4,
+   "ready": 4,
+   "sent_to_review": 2,
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {}
+  },
+  {
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 11,
+    "speech": 18
+   }
+  },
+  {
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "clean",
+   "document": "rapidocr-ppocr",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 10,
+    "extraction": 15,
+    "speech": 18
+   }
+  },
+  {
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "noisy",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 45,
+    "extraction": 21,
+    "speech": 31
+   }
+  },
+  {
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "noisy",
+   "document": "rapidocr-ppocr",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 2,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 48,
+    "extraction": 33,
+    "speech": 31
+   }
+  },
+  {
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "phone",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 45,
+    "extraction": 18,
+    "speech": 22
+   }
+  },
+  {
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "phone",
+   "document": "rapidocr-ppocr",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 48,
+    "extraction": 30,
+    "speech": 22
+   }
+  },
+  {
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "quiet",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 45,
+    "extraction": 21,
+    "speech": 18
+   }
+  },
+  {
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "quiet",
+   "document": "rapidocr-ppocr",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 2,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 48,
+    "extraction": 34,
+    "speech": 18
+   }
+  },
+  {
+   "speech": "whisper-small.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 5,
+   "ready_expected": 4,
+   "ready": 1,
+   "sent_to_review": 7,
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 7,
+    "speech": 16
+   }
+  },
+  {
+   "speech": "whisper-small.en",
+   "speech_condition": "clean",
+   "document": "rapidocr-ppocr",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 4,
+   "ready_expected": 4,
+   "ready": 1,
+   "sent_to_review": 8,
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 10,
+    "extraction": 11,
+    "speech": 16
+   }
+  },
+  {
+   "speech": "whisper-small.en",
+   "speech_condition": "noisy",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 3,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 45,
+    "extraction": 18,
+    "speech": 28
+   }
+  },
+  {
+   "speech": "whisper-small.en",
+   "speech_condition": "noisy",
+   "document": "rapidocr-ppocr",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 3,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 48,
+    "extraction": 30,
+    "speech": 28
+   }
+  },
+  {
+   "speech": "whisper-small.en",
+   "speech_condition": "phone",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 45,
+    "extraction": 23,
+    "speech": 15
+   }
+  },
+  {
+   "speech": "whisper-small.en",
+   "speech_condition": "phone",
+   "document": "rapidocr-ppocr",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 48,
+    "extraction": 35,
+    "speech": 15
+   }
+  },
+  {
+   "speech": "whisper-small.en",
+   "speech_condition": "quiet",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 2,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 45,
+    "extraction": 23,
+    "speech": 27
+   }
+  },
+  {
+   "speech": "whisper-small.en",
+   "speech_condition": "quiet",
+   "document": "rapidocr-ppocr",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 3,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 48,
+    "extraction": 33,
+    "speech": 27
+   }
+  },
+  {
+   "speech": "whisper-base.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 5,
+   "ready_expected": 4,
+   "ready": 1,
+   "sent_to_review": 7,
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 13,
+    "speech": 19
+   }
+  },
+  {
+   "speech": "whisper-base.en",
+   "speech_condition": "clean",
+   "document": "rapidocr-ppocr",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 3,
+   "ready_expected": 4,
+   "ready": 1,
+   "sent_to_review": 9,
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 10,
+    "extraction": 17,
+    "speech": 19
+   }
+  },
+  {
+   "speech": "whisper-base.en",
+   "speech_condition": "noisy",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 5,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 45,
+    "extraction": 22,
+    "speech": 44
+   }
+  },
+  {
+   "speech": "whisper-base.en",
+   "speech_condition": "noisy",
+   "document": "rapidocr-ppocr",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 5,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 48,
+    "extraction": 34,
+    "speech": 44
+   }
+  },
+  {
+   "speech": "whisper-base.en",
+   "speech_condition": "phone",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 45,
+    "extraction": 21,
+    "speech": 25
+   }
+  },
+  {
+   "speech": "whisper-base.en",
+   "speech_condition": "phone",
+   "document": "rapidocr-ppocr",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 2,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 48,
+    "extraction": 33,
+    "speech": 25
+   }
+  },
+  {
+   "speech": "whisper-base.en",
+   "speech_condition": "quiet",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 3,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 45,
+    "extraction": 20,
+    "speech": 34
+   }
+  },
+  {
+   "speech": "whisper-base.en",
+   "speech_condition": "quiet",
+   "document": "rapidocr-ppocr",
+   "document_condition": "fax",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 2,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "silent_critical": 4,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 48,
+    "extraction": 32,
+    "speech": 34
+   }
+  }
+ ],
+ "planted": {
+  "planted": 1138,
+  "planted_critical": 963,
+  "caught_critical": 963,
+  "caught_all": 1138,
+  "contained_by_packet": 526,
+  "controls": 217,
+  "false_alarms": 2,
+  "clean_cases_flagged": 0,
+  "by_error": [
+   {
+    "stage": "speech",
+    "error": "dose misheard",
+    "planted": 18,
+    "caught": 18,
+    "contained": 15,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "dose unit changed",
+    "planted": 18,
+    "caught": 18,
+    "contained": 15,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "drug swapped",
+    "planted": 13,
+    "caught": 13,
+    "contained": 11,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "left and right swapped",
+    "planted": 20,
+    "caught": 20,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "frequency changed",
+    "planted": 20,
+    "caught": 20,
+    "contained": 16,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "route changed",
+    "planted": 19,
+    "caught": 19,
+    "contained": 15,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "bladder negative dropped or added",
+    "planted": 19,
+    "caught": 19,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "prior MRI negative dropped or added",
+    "planted": 19,
+    "caught": 19,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "allergy changed",
+    "planted": 16,
+    "caught": 16,
+    "contained": 11,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "examination result flipped",
+    "planted": 19,
+    "caught": 19,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "body region changed",
+    "planted": 17,
+    "caught": 17,
+    "contained": 17,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "birth date changed",
+    "planted": 20,
+    "caught": 20,
+    "contained": 20,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "surname changed",
+    "planted": 19,
+    "caught": 19,
+    "contained": 19,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "invented medicine added",
+    "planted": 20,
+    "caught": 20,
+    "contained": 18,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "symptom duration changed",
+    "planted": 17,
+    "caught": 17,
+    "contained": 0,
+    "severity": "major"
+   },
+   {
+    "stage": "speech",
+    "error": "therapy duration changed",
+    "planted": 18,
+    "caught": 18,
+    "contained": 18,
+    "severity": "major"
+   },
+   {
+    "stage": "document",
+    "error": "dose misheard",
+    "planted": 16,
+    "caught": 16,
+    "contained": 14,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "dose unit changed",
+    "planted": 16,
+    "caught": 16,
+    "contained": 14,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "drug swapped",
+    "planted": 16,
+    "caught": 16,
+    "contained": 10,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "frequency changed",
+    "planted": 16,
+    "caught": 16,
+    "contained": 15,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "route changed",
+    "planted": 16,
+    "caught": 16,
+    "contained": 14,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "allergy changed",
+    "planted": 12,
+    "caught": 12,
+    "contained": 12,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "body region changed",
+    "planted": 20,
+    "caught": 20,
+    "contained": 17,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "birth date changed",
+    "planted": 20,
+    "caught": 20,
+    "contained": 18,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "surname changed",
+    "planted": 20,
+    "caught": 20,
+    "contained": 20,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "member ID digits swapped",
+    "planted": 20,
+    "caught": 20,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "invented medicine added",
+    "planted": 20,
+    "caught": 20,
+    "contained": 15,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "therapy duration changed",
+    "planted": 20,
+    "caught": 20,
+    "contained": 20,
+    "severity": "major"
+   },
+   {
+    "stage": "extraction",
+    "error": "value changed",
+    "planted": 193,
+    "caught": 193,
+    "contained": 86,
+    "severity": "critical"
+   },
+   {
+    "stage": "extraction",
+    "error": "fact dropped",
+    "planted": 193,
+    "caught": 193,
+    "contained": 191,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "value changed",
+    "planted": 190,
+    "caught": 190,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "quote not in the source",
+    "planted": 20,
+    "caught": 20,
+    "contained": 15,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "out-of-date policy used",
+    "planted": 20,
+    "caught": 20,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "wrongly marked ready",
+    "planted": 15,
+    "caught": 15,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "conflict hidden",
+    "planted": 3,
+    "caught": 3,
+    "contained": 3,
+    "severity": "critical"
+   }
+  ],
+  "misses": [],
+  "false_alarm_list": [
+   {
+    "case_id": "pa-003",
+    "base": "parakeet-tdt-0.6b-v2 + tesseract-5",
+    "stage": "speech",
+    "change": "frequency worded another way",
+    "false_alarms": ["frequency:lost"]
+   },
+   {
+    "case_id": "pa-007",
+    "base": "parakeet-tdt-0.6b-v2 + tesseract-5",
+    "stage": "speech",
+    "change": "route worded another way",
+    "false_alarms": ["route:lost"]
+   }
+  ]
+ },
+ "redaction": {
+  "identifiers": 110,
+  "removed": 110,
+  "clinical_facts": 216,
+  "clinical_facts_damaged": 0,
+  "missed_kinds": {}
+ },
+ "gate": {
+  "passed": true,
+  "checks": [
+   {
+    "check": "Planted critical errors caught",
+    "value": 1.0,
+    "rule": ">=",
+    "limit": 0.95,
+    "passed": true
+   },
+   {
+    "check": "False alarms on harmless rewording",
+    "value": 0.0092,
+    "rule": "<=",
+    "limit": 0.1,
+    "passed": true
+   },
+   {
+    "check": "Clean cases wrongly flagged",
+    "value": 0,
+    "rule": "<=",
+    "limit": 0,
+    "passed": true
+   },
+   {
+    "check": "Governing policy found first",
+    "value": 10,
+    "rule": ">=",
+    "limit": 10,
+    "passed": true
+   },
+   {
+    "check": "Correct outcome when the transcript is perfect",
+    "value": 10,
+    "rule": ">=",
+    "limit": 10,
+    "passed": true
+   },
+   {
+    "check": "Unsupported claims in packets",
+    "value": 0,
+    "rule": "<=",
+    "limit": 0,
+    "passed": true
+   },
+   {
+    "check": "Packets wrongly marked ready",
+    "value": 0,
+    "rule": "<=",
+    "limit": 0,
+    "passed": true
+   },
+   {
+    "check": "Planted identifiers redacted",
+    "value": 1.0,
+    "rule": ">=",
+    "limit": 0.95,
+    "passed": true
+   }
+  ]
+ }
+}

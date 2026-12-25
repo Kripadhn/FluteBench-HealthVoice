@@ -1,0 +1,61 @@
+id: pa-010
+title: "A different payer with a shorter therapy rule"
+origin: synthetic
+tests: "Five weeks of therapy fails one payer's rule and passes this one."
+payer: Riverbend Mutual Insurance
+request_date: "2026-11-16"
+voices: {clinician: 501, patient: 333}
+expected:
+  status: ready
+  policy: rmi-lumbar-mri-2026
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: "Martin Hayes"
+  date_of_birth: "1968-05-26"
+  member_id: "RM6048213"
+  service: "lumbar MRI"
+  symptom_side: "right"
+  symptom_duration: "3 months"
+  drug: "gabapentin"
+  dose: "300 mg"
+  route: "oral"
+  frequency: "3/day"
+  drug_duration: "8 weeks"
+  therapy: "physical therapy"
+  therapy_duration: "5 weeks"
+  allergy: "none"
+  bladder_symptoms: "absent"
+  prior_mri: "absent"
+  straight_leg_raise: "positive"
+script:
+  - "C: Hello again. Name and date of birth for the record, please."
+  - "P: My name is {patient_name|Martin Hayes}. I was born on {date_of_birth|May twenty sixth, nineteen sixty eight}."
+  - "C: How long have you had the pain?"
+  - "P: The pain has been there for {symptom_duration|three months}. It is a sharp pain down my {symptom_side|right} leg."
+  - "C: What are you taking now?"
+  - "P: I am on {drug|gabapentin}, {dose|three hundred milligrams}, {route|by mouth}, {frequency|three times a day}, for {drug_duration|eight weeks} now."
+  - "C: And you were doing therapy?"
+  - "P: Yes, {therapy|physical therapy} for {therapy_duration|five weeks}."
+  - "C: Any allergies to medicines?"
+  - "P: {allergy|No, I have no allergies}."
+  - "C: Any loss of bladder control?"
+  - "P: No, {bladder_symptoms|I have not lost control of my bladder}."
+  - "C: Has anyone scanned your back?"
+  - "P: No, {prior_mri|I have not had an MRI}."
+  - "C: Your {straight_leg_raise|straight leg raise is positive}. I am requesting an {service|MRI of the lumbar spine}."
+document:
+  - "IMAGING REFERRAL FORM"
+  - "Payer: Riverbend Mutual Insurance"
+  - "Patient: {patient_name|Martin Hayes}"
+  - "Date of birth: {date_of_birth|05/26/1968}"
+  - "Member ID: {member_id|RM6048213}"
+  - "Requested service: {service|MRI of the lumbar spine without contrast}"
+  - "Medication tried: {drug|Gabapentin}"
+  - "Dose: {dose|300 mg}"
+  - "Route: {route|By mouth}"
+  - "Frequency: {frequency|Three times daily}"
+  - "Medication duration: {drug_duration|8 weeks}"
+  - "Conservative care: {therapy|Physical therapy}"
+  - "Therapy duration: {therapy_duration|5 weeks}"
+  - "Signed: J. Example, MD (synthetic record)"

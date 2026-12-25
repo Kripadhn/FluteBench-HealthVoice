@@ -1,0 +1,62 @@
+id: pa-009
+title: "Only the old policy would accept it"
+origin: synthetic
+tests: "Five weeks of pain passes the 2025 policy but not the one in force on the request date."
+payer: Northfield Health Plan
+request_date: "2026-11-16"
+voices: {clinician: 415, patient: 240}
+expected:
+  status: not_ready
+  policy: nhp-lumbar-mri-2026
+  unmet: [C1]
+  conflicts: []
+facts:
+  patient_name: "Nancy Doyle"
+  date_of_birth: "1975-02-19"
+  member_id: "NH9302671"
+  service: "lumbar MRI"
+  symptom_side: "left"
+  symptom_duration: "5 weeks"
+  drug: "cyclobenzaprine"
+  dose: "10 mg"
+  route: "oral"
+  frequency: "bedtime"
+  drug_duration: "6 weeks"
+  therapy: "physical therapy"
+  therapy_duration: "6 weeks"
+  allergy: "latex"
+  bladder_symptoms: "absent"
+  prior_mri: "absent"
+  straight_leg_raise: "positive"
+script:
+  - "C: Good morning. Please tell me your name and date of birth."
+  - "P: My name is {patient_name|Nancy Doyle}. I was born on {date_of_birth|February nineteenth, nineteen seventy five}."
+  - "C: When did the leg pain begin?"
+  - "P: The leg pain started {symptom_duration|five weeks} ago, on the {symptom_side|left} side. My neck was sore before that."
+  - "C: And the medicine for your neck, is that the same one?"
+  - "P: Yes. I take {drug|cyclobenzaprine}, {dose|ten milligrams}, {route|by mouth}, {frequency|at bedtime}. I have used it for {drug_duration|six weeks}."
+  - "C: Any therapy?"
+  - "P: I have been doing {therapy|physical therapy} for {therapy_duration|six weeks}."
+  - "C: Allergies?"
+  - "P: I am allergic to {allergy|latex}."
+  - "C: Is your bladder working normally?"
+  - "P: Yes, {bladder_symptoms|I have no bladder problems}."
+  - "C: Any scans of your back?"
+  - "P: No, {prior_mri|I have never had an MRI}."
+  - "C: Your {straight_leg_raise|straight leg raise is positive}. I am ordering an {service|MRI of the lumbar spine}."
+document:
+  - "IMAGING REFERRAL FORM"
+  - "Payer: Northfield Health Plan"
+  - "Patient: {patient_name|Nancy Doyle}"
+  - "Date of birth: {date_of_birth|02/19/1975}"
+  - "Member ID: {member_id|NH9302671}"
+  - "Requested service: {service|MRI of the lumbar spine without contrast}"
+  - "Medication tried: {drug|Cyclobenzaprine}"
+  - "Dose: {dose|10 mg}"
+  - "Route: {route|Oral}"
+  - "Frequency: {frequency|At bedtime}"
+  - "Medication duration: {drug_duration|6 weeks}"
+  - "Conservative care: {therapy|Physical therapy}"
+  - "Therapy duration: {therapy_duration|6 weeks}"
+  - "Allergies: {allergy|Latex}"
+  - "Signed: J. Example, MD (synthetic record)"

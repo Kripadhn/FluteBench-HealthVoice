@@ -1,0 +1,11 @@
+id: nhp-knee-mri-2026
+payer: Northfield Health Plan
+title: Knee MRI, outpatient, advanced imaging policy
+note: Synthetic policy written for testing. Northfield Health Plan does not exist.
+effective_from: "2026-07-01"
+effective_to: null
+criteria:
+  - id: C1
+    text: Knee pain has lasted at least 6 weeks.
+    rule: {type: min_weeks, slot: symptom_duration, weeks: 6}
+red_flags: []

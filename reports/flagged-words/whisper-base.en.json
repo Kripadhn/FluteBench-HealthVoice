@@ -1,0 +1,112 @@
+[
+ {
+  "case_id": "pa-001",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 167,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-002",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 138,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-003",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 146,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-004",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 132,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-005",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 140,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-006",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 125,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-007",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 127,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-008",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 130,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-009",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 130,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-010",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-base.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": false,
+  "total_words": 130,
+  "flagged_words": null,
+  "words": []
+ }
+]
