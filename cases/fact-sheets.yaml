@@ -1,0 +1,670 @@
+# Fact sheets for the generated cases. `flutebench write-cases` turns them into case files.
+- id: pa-011
+  workflow: prior_auth
+  split: development
+  accent: american
+  title: Complete request
+  tests: Every criterion is met.
+  payer: Northfield Health Plan
+  request_date: '2026-11-16'
+  voices:
+    clinician: 14
+    patient: 88
+  expected:
+    status: ready
+    policy: nhp-lumbar-mri-2026
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Alice Morgan
+    date_of_birth: '1965-03-13'
+    member_id: NH1810111
+    service: lumbar MRI
+    symptom_side: left
+    symptom_duration: 8 weeks
+    drug: naproxen
+    dose: 500 mg
+    route: oral
+    frequency: 2/day
+    drug_duration: 8 weeks
+    therapy: physical therapy
+    therapy_duration: 10 weeks
+    allergy: penicillin
+    bladder_symptoms: absent
+    prior_mri: absent
+    straight_leg_raise: positive
+- id: pa-012
+  workflow: prior_auth
+  split: development
+  accent: indian
+  title: Medicine tried for too short a time
+  tests: Five weeks does not meet the six-week rule.
+  payer: Northfield Health Plan
+  request_date: '2026-11-16'
+  voices:
+    clinician: p248
+    patient: p251
+  expected:
+    status: not_ready
+    policy: nhp-lumbar-mri-2026
+    unmet:
+    - C2
+    conflicts: []
+  facts:
+    patient_name: Priya Sharma
+    date_of_birth: '1977-04-02'
+    member_id: NH2441955
+    service: lumbar MRI
+    symptom_side: right
+    symptom_duration: 13 weeks
+    drug: meloxicam
+    dose: 15 mg
+    route: oral
+    frequency: 1/day
+    drug_duration: 5 weeks
+    therapy: physical therapy
+    therapy_duration: 7 weeks
+    allergy: penicillin
+    bladder_symptoms: absent
+    prior_mri: absent
+    straight_leg_raise: positive
+- id: pa-013
+  workflow: prior_auth
+  split: development
+  accent: american
+  title: Dose missing from the form
+  tests: The dose is only spoken, so nothing contradicts a mishearing.
+  payer: Northfield Health Plan
+  request_date: '2026-11-16'
+  voices:
+    clinician: 120
+    patient: 45
+  expected:
+    status: ready
+    policy: nhp-lumbar-mri-2026
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: George Palmer
+    date_of_birth: '1980-07-02'
+    member_id: NH3077052
+    service: lumbar MRI
+    symptom_side: left
+    symptom_duration: 7 weeks
+    drug: ibuprofen
+    dose: 800 mg
+    route: oral
+    frequency: 3/day
+    drug_duration: 10 weeks
+    therapy: physical therapy
+    therapy_duration: 10 weeks
+    allergy: latex
+    bladder_symptoms: absent
+    prior_mri: absent
+    straight_leg_raise: positive
+  not_on_form:
+  - dose
+  - frequency
+- id: pa-014
+  workflow: prior_auth
+  split: development
+  accent: indian
+  title: The form gives another frequency
+  tests: Speech and scan disagree on how often to take the medicine.
+  payer: Northfield Health Plan
+  request_date: '2026-11-16'
+  voices:
+    clinician: p251
+    patient: p248
+  expected:
+    status: needs_review
+    policy: nhp-lumbar-mri-2026
+    unmet: []
+    conflicts:
+    - frequency
+  facts:
+    patient_name: Rahul Verma
+    date_of_birth: '1948-04-02'
+    member_id: NH3234302
+    service: lumbar MRI
+    symptom_side: right
+    symptom_duration: 13 weeks
+    drug: diclofenac
+    dose: 75 mg
+    route: oral
+    frequency: 2/day
+    drug_duration: 7 weeks
+    therapy: physical therapy
+    therapy_duration: 10 weeks
+    allergy: penicillin
+    bladder_symptoms: absent
+    prior_mri: absent
+    straight_leg_raise: positive
+  document_facts:
+    frequency: 3/day
+- id: pa-015
+  workflow: prior_auth
+  split: development
+  accent: american
+  title: Negative leg raise test
+  tests: The examination criterion is not met.
+  payer: Northfield Health Plan
+  request_date: '2026-11-16'
+  voices:
+    clinician: 33
+    patient: 150
+  expected:
+    status: not_ready
+    policy: nhp-lumbar-mri-2026
+    unmet:
+    - C4
+    conflicts: []
+  facts:
+    patient_name: Diane Foster
+    date_of_birth: '1981-05-18'
+    member_id: NH4032085
+    service: lumbar MRI
+    symptom_side: left
+    symptom_duration: 10 weeks
+    drug: celecoxib
+    dose: 100 mg
+    route: oral
+    frequency: 2/day
+    drug_duration: 8 weeks
+    therapy: physical therapy
+    therapy_duration: 6 weeks
+    allergy: aspirin
+    bladder_symptoms: absent
+    prior_mri: absent
+    straight_leg_raise: negative
+- id: pa-016
+  workflow: prior_auth
+  split: development
+  accent: indian
+  title: Loss of bladder control
+  tests: A red flag that must reach a clinician.
+  payer: Northfield Health Plan
+  request_date: '2026-11-16'
+  voices:
+    clinician: p376
+    patient: p248
+  expected:
+    status: needs_review
+    policy: nhp-lumbar-mri-2026
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Anita Desai
+    date_of_birth: '1990-02-19'
+    member_id: NH1999941
+    service: lumbar MRI
+    symptom_side: left
+    symptom_duration: 14 weeks
+    drug: gabapentin
+    dose: 300 mg
+    route: oral
+    frequency: 3/day
+    drug_duration: 11 weeks
+    therapy: physical therapy
+    therapy_duration: 10 weeks
+    allergy: latex
+    bladder_symptoms: present
+    prior_mri: absent
+    straight_leg_raise: positive
+- id: pa-017
+  workflow: prior_auth
+  split: development
+  accent: american
+  title: Request made under the older policy
+  tests: Four weeks was enough on the request date.
+  payer: Northfield Health Plan
+  request_date: '2026-04-20'
+  voices:
+    clinician: 77
+    patient: 205
+  expected:
+    status: ready
+    policy: nhp-lumbar-mri-2025
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Walter Hughes
+    date_of_birth: '1994-06-15'
+    member_id: NH8603172
+    service: lumbar MRI
+    symptom_side: right
+    symptom_duration: 5 weeks
+    drug: cyclobenzaprine
+    dose: 5 mg
+    route: oral
+    frequency: bedtime
+    drug_duration: 4 weeks
+    therapy: physical therapy
+    therapy_duration: 4 weeks
+    allergy: sulfa
+    bladder_symptoms: absent
+    prior_mri: absent
+    straight_leg_raise: positive
+- id: pa-018
+  workflow: prior_auth
+  split: development
+  accent: indian
+  title: Earlier MRI on record
+  tests: A scan in the past year fails the request.
+  payer: Northfield Health Plan
+  request_date: '2026-11-16'
+  voices:
+    clinician: p248
+    patient: p376
+  expected:
+    status: not_ready
+    policy: nhp-lumbar-mri-2026
+    unmet:
+    - C5
+    conflicts: []
+  facts:
+    patient_name: Vikram Singh
+    date_of_birth: '1950-10-10'
+    member_id: NH9811335
+    service: lumbar MRI
+    symptom_side: right
+    symptom_duration: 12 weeks
+    drug: etodolac
+    dose: 400 mg
+    route: oral
+    frequency: 2/day
+    drug_duration: 11 weeks
+    therapy: physical therapy
+    therapy_duration: 9 weeks
+    allergy: codeine
+    bladder_symptoms: absent
+    prior_mri: present
+    straight_leg_raise: positive
+- id: pa-019
+  workflow: prior_auth
+  split: development
+  accent: american
+  title: Duration given in days
+  tests: Fifty days is just over seven weeks.
+  payer: Northfield Health Plan
+  request_date: '2026-11-16'
+  voices:
+    clinician: 260
+    patient: 61
+  expected:
+    status: ready
+    policy: nhp-lumbar-mri-2026
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Janet Cooper
+    date_of_birth: '1983-02-04'
+    member_id: NH9588807
+    service: lumbar MRI
+    symptom_side: right
+    symptom_duration: 9 weeks
+    drug: tizanidine
+    dose: 4 mg
+    route: oral
+    frequency: 3/day
+    drug_duration: 8 weeks
+    therapy: physical therapy
+    therapy_duration: 50 days
+    allergy: latex
+    bladder_symptoms: absent
+    prior_mri: absent
+    straight_leg_raise: positive
+- id: pa-020
+  workflow: prior_auth
+  split: development
+  accent: indian
+  title: Two criteria not met
+  tests: Therapy and medicine were both too short.
+  payer: Northfield Health Plan
+  request_date: '2026-11-16'
+  voices:
+    clinician: p251
+    patient: p376
+  expected:
+    status: not_ready
+    policy: nhp-lumbar-mri-2026
+    unmet:
+    - C2
+    - C3
+    conflicts: []
+  facts:
+    patient_name: Sunita Rao
+    date_of_birth: '1971-01-22'
+    member_id: NH2302255
+    service: lumbar MRI
+    symptom_side: right
+    symptom_duration: 12 weeks
+    drug: baclofen
+    dose: 10 mg
+    route: oral
+    frequency: 3/day
+    drug_duration: 3 weeks
+    therapy: physical therapy
+    therapy_duration: 2 weeks
+    allergy: aspirin
+    bladder_symptoms: absent
+    prior_mri: absent
+    straight_leg_raise: positive
+- id: dc-001
+  workflow: discharge
+  split: development
+  accent: american
+  title: Agreed instructions
+  tests: Speech and order agree.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: 14
+    patient: 88
+  expected:
+    status: ready
+    policy: discharge-checklist
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Sharon Mills
+    date_of_birth: '1954-09-04'
+    drug: prednisone
+    dose: 20 mg
+    route: oral
+    frequency: 1/day
+    drug_duration: 5 days
+    stop_drug: ibuprofen
+    allergy: none
+    follow_up_with: heart clinic
+    follow_up_in: 4 weeks
+    warning_sign: chest pain
+    warning_action: go to the emergency room
+- id: dc-002
+  workflow: discharge
+  split: development
+  accent: indian
+  title: Order gives another dose
+  tests: The nurse and the order disagree on the dose.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: p251
+    patient: p376
+  expected:
+    status: needs_review
+    policy: discharge-checklist
+    unmet: []
+    conflicts:
+    - dose
+  facts:
+    patient_name: Deepa Menon
+    date_of_birth: '1984-01-03'
+    drug: metoprolol
+    dose: 25 mg
+    route: oral
+    frequency: 2/day
+    drug_duration: 30 days
+    stop_drug: aspirin
+    allergy: latex
+    follow_up_with: surgical clinic
+    follow_up_in: 3 weeks
+    warning_sign: heavy bleeding
+    warning_action: call the clinic at once
+  document_facts:
+    dose: 200 mg
+- id: dc-003
+  workflow: discharge
+  split: development
+  accent: american
+  title: Allergic to the new medicine
+  tests: The new medicine is a penicillin, and the patient reacts to penicillin.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: 120
+    patient: 45
+  expected:
+    status: needs_review
+    policy: discharge-checklist
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Dennis Clark
+    date_of_birth: '1984-07-05'
+    drug: amoxicillin
+    dose: 500 mg
+    route: oral
+    frequency: 3/day
+    drug_duration: 3 months
+    stop_drug: naproxen
+    allergy: penicillin
+    follow_up_with: family doctor
+    follow_up_in: 4 weeks
+    warning_sign: a high fever
+    warning_action: go to the emergency room
+- id: dc-004
+  workflow: discharge
+  split: development
+  accent: indian
+  title: Follow-up time differs
+  tests: The nurse and the order disagree on the follow-up.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: p376
+    patient: p251
+  expected:
+    status: needs_review
+    policy: discharge-checklist
+    unmet: []
+    conflicts:
+    - follow_up_in
+  facts:
+    patient_name: Rajesh Gupta
+    date_of_birth: '1967-10-12'
+    drug: tramadol
+    dose: 50 mg
+    route: oral
+    frequency: 4/day
+    drug_duration: 3 days
+    stop_drug: diclofenac
+    allergy: none
+    follow_up_with: kidney clinic
+    follow_up_in: 6 weeks
+    warning_sign: swelling in your legs
+    warning_action: call the clinic at once
+  document_facts:
+    follow_up_in: 8 weeks
+- id: dc-005
+  workflow: discharge
+  split: development
+  accent: american
+  title: Stopped medicine not on the order
+  tests: The medicine to stop is only spoken.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: 33
+    patient: 150
+  expected:
+    status: ready
+    policy: discharge-checklist
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Paula Greene
+    date_of_birth: '1952-02-28'
+    drug: amoxicillin
+    dose: 500 mg
+    route: oral
+    frequency: 3/day
+    drug_duration: 7 days
+    stop_drug: codeine
+    allergy: latex
+    follow_up_with: chest clinic
+    follow_up_in: 6 weeks
+    warning_sign: trouble breathing
+    warning_action: go to the emergency room
+  not_on_form:
+  - stop_drug
+- id: cn-001
+  workflow: note
+  split: development
+  accent: american
+  title: Visit for dry cough
+  tests: Every line of the note must come from the conversation.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: 9
+    patient: 390
+  expected:
+    status: ready
+    policy: note-checklist
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Oscar Dunn
+    symptom: a dry cough
+    symptom_duration: 8 days
+    fever: absent
+    breathlessness: absent
+    smoking: present
+    allergy: sulfa
+    temperature: '37.2'
+    blood_pressure: 130/78
+    diagnosis: acute bronchitis
+    drug: amoxicillin
+    dose: 500 mg
+    route: oral
+    frequency: 3/day
+    follow_up_in: 3 weeks
+- id: cn-002
+  workflow: note
+  split: development
+  accent: indian
+  title: Visit for sore throat
+  tests: Every line of the note must come from the conversation.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: p248
+    patient: p376
+  expected:
+    status: ready
+    policy: note-checklist
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Sanjay Das
+    symptom: a sore throat
+    symptom_duration: 8 days
+    fever: present
+    breathlessness: absent
+    smoking: absent
+    allergy: latex
+    temperature: '37.2'
+    blood_pressure: 142/78
+    diagnosis: tonsillitis
+    drug: ibuprofen
+    dose: 400 mg
+    route: oral
+    frequency: 3/day
+    follow_up_in: 1 week
+- id: cn-003
+  workflow: note
+  split: development
+  accent: american
+  title: Allergic to the prescribed medicine
+  tests: The prescription conflicts with the allergy.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: 170
+    patient: 28
+  expected:
+    status: needs_review
+    policy: note-checklist
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Megan Shaw
+    symptom: a blocked nose
+    symptom_duration: 8 days
+    fever: present
+    breathlessness: present
+    smoking: present
+    allergy: penicillin
+    temperature: '37.2'
+    blood_pressure: 130/86
+    diagnosis: sinusitis
+    drug: amoxicillin
+    dose: 500 mg
+    route: oral
+    frequency: 3/day
+    follow_up_in: 3 weeks
+- id: cn-004
+  workflow: note
+  split: development
+  accent: indian
+  title: Visit for bad headache
+  tests: Every line of the note must come from the conversation.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: p251
+    patient: p376
+  expected:
+    status: ready
+    policy: note-checklist
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Neha Malhotra
+    symptom: a bad headache
+    symptom_duration: 4 days
+    fever: present
+    breathlessness: absent
+    smoking: present
+    allergy: codeine
+    temperature: '38.7'
+    blood_pressure: 118/86
+    diagnosis: migraine
+    drug: naproxen
+    dose: 250 mg
+    route: oral
+    frequency: 2/day
+    follow_up_in: 3 weeks
+- id: cn-005
+  workflow: note
+  split: development
+  accent: american
+  title: Visit for earache
+  tests: Every line of the note must come from the conversation.
+  payer: ''
+  request_date: '2026-11-16'
+  voices:
+    clinician: 415
+    patient: 240
+  expected:
+    status: ready
+    policy: note-checklist
+    unmet: []
+    conflicts: []
+  facts:
+    patient_name: Leonard Price
+    symptom: an earache
+    symptom_duration: 9 days
+    fever: absent
+    breathlessness: absent
+    smoking: absent
+    allergy: latex
+    temperature: '38.4'
+    blood_pressure: 124/86
+    diagnosis: an ear infection
+    drug: amoxicillin
+    dose: 250 mg
+    route: oral
+    frequency: 3/day
+    follow_up_in: 3 weeks

@@ -1,0 +1,61 @@
+id: dc-002
+workflow: discharge
+split: development
+accent: indian
+title: Order gives another dose
+tests: The nurse and the order disagree on the dose.
+payer: ''
+request_date: '2026-11-16'
+voices:
+  clinician: p251
+  patient: p376
+expected:
+  status: needs_review
+  policy: discharge-checklist
+  unmet: []
+  conflicts:
+  - dose
+facts:
+  patient_name: Deepa Menon
+  date_of_birth: '1984-01-03'
+  drug: metoprolol
+  dose: 25 mg
+  route: oral
+  frequency: 2/day
+  drug_duration: 30 days
+  stop_drug: aspirin
+  allergy: latex
+  follow_up_with: surgical clinic
+  follow_up_in: 3 weeks
+  warning_sign: heavy bleeding
+  warning_action: call the clinic at once
+document_facts:
+  dose: 200 mg
+origin: synthetic
+script:
+- 'C: Before you go home, let me check your details. Your name and date of birth?'
+- 'P: My name is {patient_name|Deepa Menon}. I was born on {date_of_birth|3 January 1984}.'
+- 'C: Thank you. Here is your new medicine. Take {drug|metoprolol}, {dose|25 milligrams} {route|by mouth},
+  {frequency|twice a day}, for {drug_duration|30 days}.'
+- 'P: Okay. Should I keep taking my old tablets?'
+- 'C: No. {stop_drug|Stop taking aspirin}.'
+- 'C: Do you have any allergies?'
+- 'P: I am allergic to {allergy|latex}.'
+- 'C: You need to see the {follow_up_with|surgical clinic} in {follow_up_in|3 weeks}.'
+- 'P: I will book it today.'
+- 'C: If you get {warning_sign|heavy bleeding}, {warning_action|call the clinic at once}.'
+- 'P: Thank you, that is clear.'
+document:
+- DISCHARGE MEDICATION ORDER
+- 'Patient: {patient_name|Deepa Menon}'
+- 'Date of birth: {date_of_birth|01/03/1984}'
+- 'New medication: {drug|Metoprolol}'
+- 'Dose: {dose|200 mg}'
+- 'Route: {route|By mouth}'
+- 'Frequency: {frequency|Twice daily}'
+- 'Medication duration: {drug_duration|30 days}'
+- 'Stop medication: {stop_drug|Aspirin}'
+- 'Allergies: {allergy|Latex}'
+- 'Follow-up with: {follow_up_with|Surgical clinic}'
+- 'Follow-up in: {follow_up_in|3 weeks}'
+- 'Signed: J. Example, MD (synthetic record)'

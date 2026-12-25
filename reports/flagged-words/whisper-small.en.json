@@ -5,7 +5,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 164,
   "flagged_words": null,
   "words": []
@@ -16,7 +16,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 137,
   "flagged_words": null,
   "words": []
@@ -27,7 +27,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 145,
   "flagged_words": null,
   "words": []
@@ -38,7 +38,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 132,
   "flagged_words": null,
   "words": []
@@ -49,7 +49,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 140,
   "flagged_words": null,
   "words": []
@@ -60,7 +60,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 125,
   "flagged_words": null,
   "words": []
@@ -71,7 +71,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 127,
   "flagged_words": null,
   "words": []
@@ -82,7 +82,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 127,
   "flagged_words": null,
   "words": []
@@ -93,7 +93,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 129,
   "flagged_words": null,
   "words": []
@@ -104,7 +104,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 128,
   "flagged_words": null,
   "words": []

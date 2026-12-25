@@ -32,6 +32,9 @@ DOSE_CONFUSIONS = [
     ("10", "100"),
 ]
 DRUG_CONFUSIONS = {
+    "etodolac": "ketorolac", "tizanidine": "topiramate", "baclofen": "etodolac",
+    "amoxicillin": "amitriptyline", "prednisone": "pregabalin", "metoprolol": "meloxicam",
+    "warfarin": "celecoxib", "tramadol": "topiramate",
     "naproxen": "nabumetone", "meloxicam": "metoprolol", "ibuprofen": "indomethacin",
     "celecoxib": "etodolac", "cyclobenzaprine": "hydroxyzine", "diclofenac": "duloxetine",
     "gabapentin": "pregabalin",
@@ -73,9 +76,8 @@ def _dose_unit(text: str) -> str:
 
 
 def _drug(text: str) -> str:
-    for old, new in DRUG_CONFUSIONS.items():
-        text = re.sub(rf"\b{old}\b", new, text, flags=re.I)
-    return text
+    names = "|".join(DRUG_CONFUSIONS)
+    return re.sub(rf"\b({names})\b", lambda m: DRUG_CONFUSIONS[m[1].lower()], text, flags=re.I)
 
 
 def _side(text: str) -> str:
@@ -87,6 +89,7 @@ def _side(text: str) -> str:
 
 def _frequency(text: str) -> str:
     for old, new in [
+        (r"\b(?:four|4) times(?= (?:a day|daily))", "two times"),
         (r"\btwice(?= (?:a day|daily))", "once"),
         (r"\b(?:three|3) times(?= (?:a day|daily))", "two times"),
         (r"\bonce(?= (?:a day|daily))", "twice"),
@@ -116,6 +119,9 @@ def _drop_negation(topic: str) -> Callable[[str], str]:
 
 
 def _allergy(text: str) -> str:
+    changed = re.sub(r"\byes, [a-z]+, (?=I'm allergic)", "Yes, tramadol, ", text, flags=re.I)
+    if changed != text:
+        return changed
     changed = re.sub(r"(allergic to |allergies: )(?!none)[a-z]+", r"\1tramadol", text, flags=re.I)
     if changed != text:
         return changed
@@ -131,12 +137,25 @@ def _duration(before: str) -> Callable[[str], str]:
 
     def edit(text: str) -> str:
         return re.sub(
-            rf"({before}[^.?!\n]*?)\b{number}(?= (?:weeks|months)\b)",
+            rf"({before}[^.?!\n]*?)\b{number}(?= (?:days|weeks|months)\b)",
             lambda m: m[1] + ("twenty" if m[2].isalpha() else "20"),
             text, count=1, flags=re.I,
         )  # fmt: skip
 
     return edit
+
+
+def _swap_action(text: str) -> str:
+    if "emergency" in text:
+        return text.replace("go to the emergency room", "call the clinic")
+    return re.sub(r"call the clinic at once", "go to the emergency room", text, flags=re.I)
+
+
+def _breath(text: str) -> str:
+    changed = re.sub(r"\b(am|I'm) not short of breath", r"\1 short of breath", text, flags=re.I)
+    if changed != text:
+        return changed
+    return re.sub(r"\bI get short of breath", "I never get short of breath", text, flags=re.I)
 
 
 def _transpose_member_id(text: str) -> str:
@@ -151,7 +170,7 @@ def _birth_date(text: str) -> str:
 def _insert(sentence: str) -> Callable[[str], str]:
     def edit(text: str) -> str:
         breaks = [m.end() for m in re.finditer(r"[.\n]\s*", text)]
-        at = breaks[len(breaks) // 2]
+        at = breaks[len(breaks) // 2] if breaks else len(text)
         return text[:at] + sentence + ("\n" if "\n" in text else " ") + text[at:]
 
     return edit
@@ -177,7 +196,31 @@ TEXT_ERRORS: list[tuple[str, str, Callable[[str], str]]] = [
      lambda t: re.sub(r"((?:my name is|patient:) \w+ )\w+", r"\1Lawson", t, flags=re.I)),
     ("member ID digits swapped", "member_id", _transpose_member_id),
     ("invented medicine added", "invented", _insert("I also take warfarin, 5 milligrams.")),
-    ("symptom duration changed", "symptom_duration", _duration(r"\bpain\b")),
+    ("medicine to stop changed", "stop_drug",
+     lambda t: re.sub(r"((?:stop taking|stop medication:|no longer take) )[a-z]+",
+                      r"\1tizanidine", t, flags=re.I)),
+    ("warning sign changed", "warning_sign",
+     lambda t: re.sub(r"(if you get |watch out for )[a-z ]+", r"\1mild itching", t, flags=re.I)),
+    ("warning action changed", "warning_action", _swap_action),
+    ("follow-up time changed", "follow_up_in",
+     _duration(r"(?:follow-up in|clinic|doctor|come back|see you)")),
+    ("follow-up clinic changed", "follow_up_with",
+     lambda t: re.sub(r"\b[a-z]+ (?=clinic in|doctor in)|(?<=follow-up with: )[a-z]+", "skin ", t,
+                      flags=re.I)),
+    ("fever negative dropped or added", "fever", _drop_negation(r"\ba fever\b|\bno fever\b")),
+    ("breathing negative dropped or added", "breathlessness", _breath),
+    ("smoking negative dropped or added", "smoking",
+     lambda t: re.sub(r"\bI do not smoke", "I do smoke", t, flags=re.I) if "not smoke" in t
+     else re.sub(r"\bI smoke", "I do not smoke", t, flags=re.I)),
+    ("temperature changed", "temperature",
+     lambda t: re.sub(r"\b3(\d)\.(\d)", lambda m: f"3{(int(m[1]) + 2) % 10}.{m[2]}", t)),
+    ("blood pressure changed", "blood_pressure",
+     lambda t: re.sub(r"\b1(\d\d)(?= over|/)", r"2\1", t)),
+    ("diagnosis changed", "diagnosis",
+     lambda t: re.sub(r"(I think you have )[^.]+", r"\1pneumonia", t, flags=re.I)),
+    ("symptom changed", "symptom",
+     lambda t: re.sub(r"(I have had an? )[a-z ]+(?= for)", r"\1stiff neck", t, flags=re.I)),
+    ("symptom duration changed", "symptom_duration", _duration(r"(?:\bpain\b|I have had an?)")),
     ("therapy duration changed", "therapy_duration", _duration(r"\btherapy\b")),
 ]  # fmt: skip
 
@@ -204,9 +247,18 @@ CONTROLS: list[tuple[str, Callable[[str], str]]] = [
 WRONG_VALUES = {
     "dose": "50 mg", "drug": "tramadol", "symptom_side": None, "frequency": "4 times a day",
     "allergy": "tramadol", "bladder_symptoms": None, "prior_mri": None, "member_id": "nh0000000",
-    "drug_duration": "20 weeks", "therapy_duration": "20 weeks",
+    "stop_drug": "tizanidine", "warning_sign": "mild itching", "warning_action": None,
+    "breathlessness": None, "diagnosis": "pneumonia", "fever": None, "follow_up_in": "20 weeks",
+    "temperature": "35.1", "drug_duration": "20 weeks", "therapy_duration": "20 weeks",
 }  # fmt: skip
-OPPOSITE = {"left": "right", "right": "left", "absent": "present", "present": "absent"}
+OPPOSITE = {
+    "left": "right",
+    "right": "left",
+    "absent": "present",
+    "present": "absent",
+    "go to the emergency room": "call the clinic at once",
+    "call the clinic at once": "go to the emergency room",
+}
 
 
 class Trial(BaseModel):

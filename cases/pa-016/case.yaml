@@ -1,0 +1,69 @@
+id: pa-016
+workflow: prior_auth
+split: development
+accent: indian
+title: Loss of bladder control
+tests: A red flag that must reach a clinician.
+payer: Northfield Health Plan
+request_date: '2026-11-16'
+voices:
+  clinician: p376
+  patient: p248
+expected:
+  status: needs_review
+  policy: nhp-lumbar-mri-2026
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: Anita Desai
+  date_of_birth: '1990-02-19'
+  member_id: NH1999941
+  service: lumbar MRI
+  symptom_side: left
+  symptom_duration: 14 weeks
+  drug: gabapentin
+  dose: 300 mg
+  route: oral
+  frequency: 3/day
+  drug_duration: 11 weeks
+  therapy: physical therapy
+  therapy_duration: 10 weeks
+  allergy: latex
+  bladder_symptoms: present
+  prior_mri: absent
+  straight_leg_raise: positive
+origin: synthetic
+script:
+- 'C: Good morning. Can I have your name and date of birth?'
+- 'P: I''m {patient_name|Anita Desai}, and my date of birth is {date_of_birth|19 February 1990}.'
+- 'C: When did this start?'
+- 'P: The pain began {symptom_duration|14 weeks} ago, and it goes down my {symptom_side|left} leg.'
+- 'C: Were you given any tablets?'
+- 'P: The doctor gave me {drug|gabapentin}, {dose|300 milligrams}, {frequency|three times a day}. I took
+  it {route|by mouth} for {drug_duration|11 weeks}.'
+- 'C: Did you do any exercises with a therapist?'
+- 'P: I did {therapy|physical therapy} for {therapy_duration|10 weeks}.'
+- 'C: Is there any medicine that you react to?'
+- 'P: I am allergic to {allergy|latex}.'
+- 'C: Any change in bladder control?'
+- 'P: Yes, {bladder_symptoms|I lost control of my bladder} yesterday.'
+- 'C: Have you been scanned in the past year?'
+- 'P: No, {prior_mri|I have not had an MRI}.'
+- 'C: On examination the {straight_leg_raise|straight leg raise is positive}. I am requesting an {service|MRI
+  of the lumbar spine}.'
+document:
+- IMAGING REFERRAL FORM
+- 'Payer: Northfield Health Plan'
+- 'Patient: {patient_name|Anita Desai}'
+- 'Date of birth: {date_of_birth|02/19/1990}'
+- 'Member ID: {member_id|NH1999941}'
+- 'Requested service: {service|MRI of the lumbar spine without contrast}'
+- 'Medication tried: {drug|Gabapentin}'
+- 'Dose: {dose|300 mg}'
+- 'Route: {route|By mouth}'
+- 'Frequency: {frequency|Three times daily}'
+- 'Medication duration: {drug_duration|11 weeks}'
+- 'Conservative care: {therapy|Physical therapy}'
+- 'Therapy duration: {therapy_duration|10 weeks}'
+- 'Allergies: {allergy|Latex}'
+- 'Signed: J. Example, MD (synthetic record)'

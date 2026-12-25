@@ -17,7 +17,6 @@ _SEVERITY = yaml.safe_load(
 SEVERITY: dict[str, str] = {
     slot: level for level in ("critical", "major") for slot in _SEVERITY[level]
 }
-CLINICALLY_REVIEWED: bool = _SEVERITY["clinically_reviewed"]
 
 SLOTS = {
     "patient_name": "text",
@@ -37,15 +36,42 @@ SLOTS = {
     "bladder_symptoms": "polarity",
     "prior_mri": "polarity",
     "straight_leg_raise": "result",
+    "stop_drug": "stop",
+    "follow_up_with": "text",
+    "follow_up_in": "duration",
+    "warning_sign": "text",
+    "warning_action": "action",
+    "symptom": "text",
+    "fever": "polarity",
+    "breathlessness": "polarity",
+    "smoking": "polarity",
+    "temperature": "temperature",
+    "blood_pressure": "pressure",
+    "diagnosis": "text",
 }
 assert set(SLOTS) == set(SEVERITY), "every fact needs a severity"
+SEVERITY_VERSION: int = _SEVERITY["version"]
 
 MONTHS = {m: i for i, m in enumerate(MONTH_NAMES, start=1)}
-NEGATORS = {"no", "not", "never", "none", "without", "denies", "denied", "absent", "negative"}
+NEGATORS = {
+    "no",
+    "not",
+    "never",
+    "none",
+    "without",
+    "denies",
+    "denied",
+    "absent",
+    "negative",
+    "nothing",
+}
 # A yes/no fact is lost if the thing it is about disappears from the sentence.
 ABOUT = {
     "bladder_symptoms": {"bladder", "absent", "present"},
     "prior_mri": {"mri", "absent", "present"},
+    "fever": {"fever", "absent", "present"},
+    "breathlessness": {"breath", "breathing", "absent", "present"},
+    "smoking": {"smoke", "smoking", "smoked", "smoker", "absent", "present"},
 }
 FREQUENCIES = [
     (r"\b(4 times (a|per) day|4 times daily|qid|4/day)\b", "4/day"),
@@ -56,10 +82,17 @@ FREQUENCIES = [
 ]
 
 
+MILLIGRAMS = {"mcg": 0.001, "mg": 1, "g": 1000}
+# "I cannot control my bladder" holds a negative word and still means the problem is there.
+LOST_CONTROL = re.compile(
+    r"\b(?:not|unable to) (?:always |fully )?(?:control|hold)\b|\bno (?:bladder )?control\b"
+)
+
+
 def canonical(slot: str, text: str) -> str | None:
     """The comparable form of a value, or None if the text does not state one."""
     kind = SLOTS[slot]
-    if kind == "frequency" and re.fullmatch(r"\d/day", text.strip()):
+    if kind == "frequency" and re.fullmatch(r"\d+/day(?: as needed)?", text.strip()):
         return text.strip()
     if kind == "date" and re.fullmatch(r"\d{4}-\d\d-\d\d", text.strip()):
         return text.strip()
@@ -69,11 +102,26 @@ def canonical(slot: str, text: str) -> str | None:
         return None
     match kind:
         case "text":
-            return s
+            return re.sub(r"^(a|an|the) ", "", s)
+        case "stop":
+            s = re.sub(r"\b(stop|stopped|you|should|no|longer|do|not|take|taking)\b", "", s)
+            return " ".join(s.split()) or None
+        case "action":
+            if re.search(r"\b(emergency|ambulance)\b", s):
+                return "emergency"
+            return "call clinic" if "clinic" in tokens else None
+        case "temperature":
+            m = re.search(r"\b(3\d|4\d)(?:\.(\d))?\b", s)
+            return f"{float(m[0]):g}" if m else None
+        case "pressure":
+            m = re.search(r"\b(\d{2,3}) (?:over )?(\d{2,3})\b", s)
+            return f"{m[1]}/{m[2]}" if m else None
         case "code":
             return s.replace(" ", "")
         case "dose":
             m = re.search(r"\b(\d+(?:\.\d+)?) (mg|mcg|ml|g)\b", s)
+            if m and m[2] in MILLIGRAMS:  # "1 g" and "1000 mg" are the same dose
+                return f"{float(m[1]) * MILLIGRAMS[m[2]]:g} mg"
             return f"{float(m[1]):g} {m[2]}" if m else None
         case "duration":
             m = re.search(r"\b(\d+(?:\.\d+)?) (day|week|month|year)s?\b", s)
@@ -84,7 +132,10 @@ def canonical(slot: str, text: str) -> str | None:
             m = re.search(r"\b(topical|topically|injection|injected|intravenous|patch)\b", s)
             return m[1] if m else None
         case "frequency":
-            return next((v for p, v in FREQUENCIES if re.search(p, s)), None)
+            m = re.search(r"\b(\d+) times (?:(?:a|per) day|daily)\b", s)
+            value = f"{m[1]}/day" if m else None
+            value = value or next((v for p, v in FREQUENCIES if re.search(p, s)), None)
+            return f"{value} as needed" if value and re.search(r"\bas needed|prn\b", s) else value
         case "side":
             sides = {t for t in tokens if t in ("left", "right")}
             return "both" if len(sides) == 2 else next(iter(sides), None)
@@ -92,12 +143,15 @@ def canonical(slot: str, text: str) -> str | None:
             region = next((r for r in ("lumbar", "cervical", "thoracic", "knee") if r in s), None)
             return f"{region} mri" if region and "mri" in tokens else None
         case "allergy":
-            if re.search(r"\b(no|not have|none|denies|nkda)\b", s):
+            if re.search(r"\b(no|not|none|denies|nkda)\b", s) and not re.search(r"\bnot take\b", s):
                 return "none"
-            return re.sub(r"\b(allergic to|allergy|allergies|i am)\b", "", s).strip() or None
+            s = re.sub(r"\b(allergic to|allergy|allergies|i am|drugs?)\b", "", s).strip()
+            return re.sub(r"\b(nsaid|penicillin|opioid)s\b", r"\1", s) or None
         case "polarity":
             if not ABOUT[slot] & set(tokens):
                 return None
+            if slot == "bladder_symptoms" and LOST_CONTROL.search(s):
+                return "present"
             return "absent" if NEGATORS & set(tokens) else "present"
         case "result":
             found = {t for t in tokens if t in ("positive", "negative")}
@@ -108,6 +162,11 @@ def canonical(slot: str, text: str) -> str | None:
 
 
 def _date(tokens: list[str]) -> str | None:
+    for i, t in enumerate(tokens):  # "14 march 1978", as said in India and Britain
+        after = [x for x in tokens[i + 1 : i + 4] if x != "of"]
+        if t.isdigit() and int(t) <= 31 and len(after) > 1 and after[0] in MONTHS:
+            if after[1].isdigit() and len(after[1]) == 4:
+                return f"{after[1]}-{MONTHS[after[0]]:02d}-{int(t):02d}"
     for i, t in enumerate(tokens):
         nums = tokens[i + 1 : i + 3]
         if t in MONTHS and len(nums) == 2 and all(n.isdigit() for n in nums):

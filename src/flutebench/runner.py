@@ -10,9 +10,15 @@ from flutepipe.trace import Stopped, Tracer, sha256
 from flutescribe.schema import Transcript
 
 from . import media
-from .cases import CASES, ROOT, load_cases
+from .cases import CASES, LOCKED, ROOT, Case, load_cases
 
 RUN = ROOT / "runs" / "baseline"
+LOCKED_RUN = LOCKED / "runs" / "baseline"  # beside the locked cases, never in the repository
+
+
+def _todo(run: Path, name: str, condition: str, split: str) -> list[Case]:
+    """Cases that have no saved output yet, so a stopped run can simply be started again."""
+    return [c for c in load_cases(split) if not output_path(run, name, condition, c.id).exists()]
 
 
 def output_path(run: Path, adapter: str, condition: str, case_id: str) -> Path:
@@ -23,7 +29,7 @@ def save(run: Path, adapter: str, t: Transcript) -> None:
     path = output_path(run, adapter, t.condition, t.case_id)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        json.dumps(t.model_dump(exclude_none=True), ensure_ascii=False) + "\n",
+        json.dumps(t.model_dump(exclude_defaults=True), ensure_ascii=False) + "\n",
         encoding="utf-8",
         newline="\n",
     )
@@ -51,50 +57,59 @@ def _attempt(tracer: Tracer, call, tries: int = 3, **fields):
     return None  # recorded as a failure, and the run goes on
 
 
-def run_speech(name: str, conditions, run: Path = RUN, budget_usd: float = 0.0) -> None:
+def _prices() -> dict:
+    return yaml.safe_load((CASES / "prices.yaml").read_text(encoding="utf-8"))
+
+
+def run_speech(
+    name: str, conditions, run: Path = RUN, budget_usd: float = 0.0, split: str = "development"
+) -> None:
     from flutescribe.speech import SPEECH
 
     adapter = SPEECH[name](media.MODELS)
-    cases = load_cases()
-    prices = yaml.safe_load((CASES / "prices.yaml").read_text(encoding="utf-8"))[
-        "usd_per_audio_minute"
-    ]
+    background = [c for c in load_cases() if "pa-001" <= c.id <= "pa-010"]
+    price = _prices()["usd_per_audio_minute"][name]
     tracer = Tracer(run / "traces" / f"{name}.jsonl", budget_usd)
     for condition in conditions:
-        for case in cases:
-            samples = media.degrade_audio(case, condition, cases)
+        for case in _todo(run, name, condition, split):
+            samples = media.degrade_audio(case, condition, background)
             digest, seconds = sha256(samples.tobytes()), len(samples) / media.RATE
             words = _attempt(
                 tracer,
                 lambda s=samples: adapter.transcribe(s),
                 trace_id=tracer.new_id(), case_id=case.id, stage="speech", adapter=name,
                 condition=condition, audio_seconds=round(seconds, 2), input_sha256=digest,
-                cost_usd=round(prices[name] * seconds / 60, 6),
+                cost_usd=round(price * seconds / 60, 6),
             )  # fmt: skip
             if words is not None:
                 save(run, name, Transcript(
                     case_id=case.id, source="speech", provider=adapter.provider,
-                    model=adapter.model, condition=condition, input_sha256=digest, words=words,
+                    model=adapter.model, condition=condition, input_sha256=digest, tokens=words,
                 ))  # fmt: skip
 
 
-def run_documents(name: str, conditions, run: Path = RUN) -> None:
+def run_documents(
+    name: str, conditions, run: Path = RUN, budget_usd: float = 0.0, split: str = "development"
+) -> None:
     from flutescribe.documents import DOCUMENTS
 
     adapter = DOCUMENTS[name]()
-    tracer = Tracer(run / "traces" / f"{name}.jsonl")
+    price = _prices()["usd_per_page"][name]
+    tracer = Tracer(run / "traces" / f"{name}.jsonl", budget_usd)
     for condition in conditions:
-        for case in load_cases():
+        for case in _todo(run, name, condition, split):
+            if not case.document:
+                continue
             page = media.degrade_scan(case, condition)
             digest = sha256(page.tobytes())
             result = _attempt(
                 tracer, lambda p=page: adapter.read(p),
                 trace_id=tracer.new_id(), case_id=case.id, stage="document", adapter=name,
-                condition=condition, input_sha256=digest,
+                condition=condition, input_sha256=digest, cost_usd=price,
             )  # fmt: skip
             if result is not None:
                 save(run, name, Transcript(
                     case_id=case.id, source="document", provider=adapter.provider,
                     model=adapter.model, condition=condition, input_sha256=digest,
-                    words=result[0], lines=result[1],
+                    tokens=result[0], lines=result[1],
                 ))  # fmt: skip

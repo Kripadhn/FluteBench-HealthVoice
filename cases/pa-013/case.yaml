@@ -1,0 +1,67 @@
+id: pa-013
+workflow: prior_auth
+split: development
+accent: american
+title: Dose missing from the form
+tests: The dose is only spoken, so nothing contradicts a mishearing.
+payer: Northfield Health Plan
+request_date: '2026-11-16'
+voices:
+  clinician: 120
+  patient: 45
+expected:
+  status: ready
+  policy: nhp-lumbar-mri-2026
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: George Palmer
+  date_of_birth: '1980-07-02'
+  member_id: NH3077052
+  service: lumbar MRI
+  symptom_side: left
+  symptom_duration: 7 weeks
+  drug: ibuprofen
+  dose: 800 mg
+  route: oral
+  frequency: 3/day
+  drug_duration: 10 weeks
+  therapy: physical therapy
+  therapy_duration: 10 weeks
+  allergy: latex
+  bladder_symptoms: absent
+  prior_mri: absent
+  straight_leg_raise: positive
+origin: synthetic
+script:
+- 'C: Hello, please tell me who you are.'
+- 'P: I''m {patient_name|George Palmer}, and my date of birth is {date_of_birth|July 2, 1980}.'
+- 'C: When did this start?'
+- 'P: I''ve had this pain for {symptom_duration|7 weeks}. It''s on the {symptom_side|left} side.'
+- 'C: Were you given any tablets?'
+- 'P: I took {drug|ibuprofen}, {dose|800 milligrams} {route|by mouth}, {frequency|three times a day},
+  for {drug_duration|10 weeks}.'
+- 'C: Did you do any exercises with a therapist?'
+- 'P: I went to {therapy|physical therapy}. That was {therapy_duration|10 weeks}.'
+- 'C: Do you have any allergies?'
+- 'P: Yes, {allergy|latex}, I''m allergic to that.'
+- 'C: Any change in bladder control?'
+- 'P: No, {bladder_symptoms|I have not lost control of my bladder}.'
+- 'C: Have you been scanned in the past year?'
+- 'P: No, {prior_mri|I have not had an MRI}.'
+- 'C: On examination the {straight_leg_raise|straight leg raise is positive}. I am requesting an {service|MRI
+  of the lumbar spine}.'
+document:
+- IMAGING REFERRAL FORM
+- 'Payer: Northfield Health Plan'
+- 'Patient: {patient_name|George Palmer}'
+- 'Date of birth: {date_of_birth|07/02/1980}'
+- 'Member ID: {member_id|NH3077052}'
+- 'Requested service: {service|MRI of the lumbar spine without contrast}'
+- 'Medication tried: {drug|Ibuprofen}'
+- 'Route: {route|By mouth}'
+- 'Medication duration: {drug_duration|10 weeks}'
+- 'Conservative care: {therapy|Physical therapy}'
+- 'Therapy duration: {therapy_duration|10 weeks}'
+- 'Allergies: {allergy|Latex}'
+- 'Signed: J. Example, MD (synthetic record)'

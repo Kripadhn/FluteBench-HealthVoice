@@ -1,0 +1,61 @@
+id: dc-004
+workflow: discharge
+split: development
+accent: indian
+title: Follow-up time differs
+tests: The nurse and the order disagree on the follow-up.
+payer: ''
+request_date: '2026-11-16'
+voices:
+  clinician: p376
+  patient: p251
+expected:
+  status: needs_review
+  policy: discharge-checklist
+  unmet: []
+  conflicts:
+  - follow_up_in
+facts:
+  patient_name: Rajesh Gupta
+  date_of_birth: '1967-10-12'
+  drug: tramadol
+  dose: 50 mg
+  route: oral
+  frequency: 4/day
+  drug_duration: 3 days
+  stop_drug: diclofenac
+  allergy: none
+  follow_up_with: kidney clinic
+  follow_up_in: 6 weeks
+  warning_sign: swelling in your legs
+  warning_action: call the clinic at once
+document_facts:
+  follow_up_in: 8 weeks
+origin: synthetic
+script:
+- 'C: Before you go home, let me check your details. Your name and date of birth?'
+- 'P: My name is {patient_name|Rajesh Gupta}. I was born on {date_of_birth|12 October 1967}.'
+- 'C: Thank you. Here is your new medicine. Take {drug|tramadol}, {dose|50 milligrams} {route|by mouth},
+  {frequency|four times a day}, for {drug_duration|3 days}.'
+- 'P: Okay. Should I keep taking my old tablets?'
+- 'C: No. {stop_drug|Stop taking diclofenac}.'
+- 'C: Is there any medicine that you react to?'
+- 'P: {allergy|No known allergies}.'
+- 'C: You need to see the {follow_up_with|kidney clinic} in {follow_up_in|6 weeks}.'
+- 'P: I will book it today.'
+- 'C: If you get {warning_sign|swelling in your legs}, {warning_action|call the clinic at once}.'
+- 'P: Thank you, that is clear.'
+document:
+- DISCHARGE MEDICATION ORDER
+- 'Patient: {patient_name|Rajesh Gupta}'
+- 'Date of birth: {date_of_birth|10/12/1967}'
+- 'New medication: {drug|Tramadol}'
+- 'Dose: {dose|50 mg}'
+- 'Route: {route|By mouth}'
+- 'Frequency: {frequency|Four times daily}'
+- 'Medication duration: {drug_duration|3 days}'
+- 'Stop medication: {stop_drug|Diclofenac}'
+- 'Allergies: {allergy|None}'
+- 'Follow-up with: {follow_up_with|Kidney clinic}'
+- 'Follow-up in: {follow_up_in|8 weeks}'
+- 'Signed: J. Example, MD (synthetic record)'

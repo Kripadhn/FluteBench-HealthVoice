@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>FluteBench review</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--soft:light-dark(#4b5760,#a9b7bf);--panel:light-dark(#e3ecf0,#1b2930);--line:light-dark(#c3d0d6,#33454e);--red:light-dark(#c90f08,#ff7a70);--redbg:light-dark(#fde4e2,#4a1d1a);--slate:light-dark(#1f5a78,#8cc4de);--amberbg:light-dark(#fdf0cf,#443613)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:28px}h2{font-size:20px}h3{font-size:16px}
+p{margin:8px 0;max-width:70ch}
+.soft{color:var(--soft);font-size:14px}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr) 400px;min-height:100vh}
+.app>*{padding:20px}
+nav{background:var(--panel)}
+aside{border-inline-start:1px solid var(--line)}
+button,input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);min-height:44px;padding:6px 12px}
+button{cursor:pointer}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--slate);outline-offset:1px}
+input,select{width:100%}
+label{display:block;margin-top:10px;font-size:14px}
+ul{list-style:none;margin:0;padding:0}
+nav form{display:grid;gap:8px;margin-block:16px}
+.job{width:100%;text-align:start;display:block;margin-bottom:6px;background:none;border-color:transparent}
+.job[aria-current=true]{background:var(--bg);border-color:var(--line)}
+.job span{display:block;font-size:14px;color:var(--soft)}
+.tag{font-weight:600}.tag.block{color:var(--red)}.tag.pass{color:var(--slate)}
+.notice{padding:12px 14px;margin-block:16px;background:var(--amberbg)}.notice.block{background:var(--redbg)}.notice.pass{background:var(--panel)}
+.notice ul{list-style:disc;padding-inline-start:20px}
+section{margin-top:22px}section h2{margin-bottom:6px}
+.fact{display:grid;grid-template-columns:12em minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;align-items:center}
+.fact.open{background:var(--amberbg)}.fact[aria-current=true]{outline:2px solid var(--ink);outline-offset:-2px}
+.fact .soft{text-align:end}
+blockquote{margin:8px 0;padding:10px 12px;background:var(--panel)}
+.scan{position:relative;margin-top:8px}.scan img{width:100%;display:block;border:1px solid var(--line)}.scan i{position:absolute;outline:3px solid var(--red)}
+audio{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.error{color:var(--red);min-height:1.5em}
+@media(max-width:1100px){.app{grid-template-columns:230px minmax(0,1fr)}aside{grid-column:1/-1;border:0;border-top:1px solid var(--line)}}
+@media(max-width:700px){.app{display:block}.fact{grid-template-columns:minmax(0,1fr) auto}.fact b{grid-column:1/-1;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Documents">
+<h1>Review</h1>
+<form id="add"><select id="case" aria-label="Case to draft"></select><button class="main">Draft this case</button></form>
+<ul id="jobs"></ul>
+</nav>
+<main id="doc"><p>Choose a case and draft it, or open a document from the list.</p></main>
+<aside id="side" aria-label="Evidence" hidden></aside>
+</div>
+<script>
+const token=new URLSearchParams(location.hash.slice(1)).get('token')||sessionStorage.getItem('token')||'';
+if(token)sessionStorage.setItem('token',token);history.replaceState(null,'',location.pathname);
+const $=id=>document.getElementById(id);
+// Text from a case is only ever added as text, never as HTML.
+function el(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props))k.startsWith('aria')?e.setAttribute(k,v):e[k]=v;e.append(...kids.filter(k=>k!=null));return e}
+async function call(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body&&{'Content-Type':'application/json'})},body:body&&JSON.stringify(body)});if(!r.ok){const d=(await r.json().catch(()=>({}))).detail;throw new Error(typeof d==='string'?d:'That request was not accepted.')}return r}
+const blobs={};
+const file=(id,kind)=>blobs[id+kind]??=call(`/api/cases/${id}/${kind}`).then(r=>r.blob()).then(b=>URL.createObjectURL(b));
+const name=s=>{const t=s.replaceAll('_',' ').replace(/\bmri\b/,'MRI').replace(/ id\b/,' ID');return t[0].toUpperCase()+t.slice(1)};
+const ACTION={pass:'No concerns',escalate:'Needs your decision',block:'Blocked'};
+const STATE={waiting:'Waiting',working:'Drafting',failed:'Could not be drafted'};
+const SOURCE={speech:'Recording',document:'Referral scan',reviewer:'Reviewer'};
+const REASON={conflict:'The sources disagree',unclear:'Stated more than once with different values, or not clearly',missing:'Not found in any source',low_confidence:'The model was unsure of these words'};
+let job=null,slot=null,signature='';
+
+async function jobs(){const list=await(await call('/api/jobs')).json();const now=JSON.stringify([list,job?.id]);if(now===signature)return;signature=now;
+$('jobs').replaceChildren(...list.toReversed().map(j=>{const c=j.closed&&JSON.parse(j.closed);
+return el('li',{},el('button',{type:'button',className:'job','aria-current':String(j.id===job?.id),disabled:j.state!=='done',onclick:()=>open(j.id)},el('b',{},j.case_id),el('span',{},j.title||''),el('span',{className:'tag '+(c?'':j.action||'')},c?(c.outcome==='accepted'?'Accepted':'Sent back'):j.action?ACTION[j.action]:STATE[j.state]))) }))}
+
+async function open(id){job=await(await call('/api/jobs/'+id)).json();slot=job.open[0]||null;draw()}
+
+function draw(){const r=job.result,p=r.packet,closed=r.closed;
+const concerns=r.ai_review?.concerns.filter(s=>!(s in r.settled))||[];
+const rules=r.hits.filter(h=>h.name);
+const listed=new Map;for(const h of rules){const k=h.name;listed.set(k,[...(listed.get(k)||[]),h.about in r.severity?name(h.about).replace(/^./,x=>x.toLowerCase()):null].filter(Boolean))}
+const sections=new Map;for(const s of job.open)if(!p.fields[s])sections.set('Not found',[...(sections.get('Not found')||[]),{slot:s,text:'Not found'}]);
+const order=[];for(const l of p.draft){let g=order.find(x=>x[0]===l.section);if(!g)order.push(g=[l.section,[]]);g[1].push(l)}
+if(sections.size)order.unshift(['Not found',sections.get('Not found')]);
+$('doc').replaceChildren(
+el('h1',{},r.output),el('p',{className:'soft'},`${p.case_id}. ${r.title}. Synthetic patient.`),
+el('div',{className:'notice '+(closed?'pass':job.action)},el('b',{},closed?`${closed.outcome==='accepted'?'Accepted':'Sent back'} by ${closed.who}`:ACTION[job.action]),
+!closed&&listed.size?el('ul',{},...[...listed].map(([k,v])=>el('li',{},v.length?`${k}: ${v.join(', ')}`:k))):null,
+el('p',{className:'soft'},r.ai_review?`${r.ai_review.label}. ${concerns.length?'It questions: '+concerns.map(s=>name(s).replace(/^./,x=>x.toLowerCase())).join(', ')+'.':'It raised nothing more.'}`:'No AI review has run on this document.'),
+...r.switches.map(s=>el('p',{className:'soft'},`${s.wanted} was not available, so ${s.used} was used.`))),
+...order.map(([title,lines])=>el('section',{},el('h2',{},title),...lines.map(l=>el('button',{type:'button',className:'fact'+(job.open.includes(l.slot)?' open':''),'aria-current':String(l.slot===slot),onclick:()=>{slot=l.slot;draw()}},el('b',{},name(l.slot)),el('span',{},l.text),el('span',{className:'soft'},r.settled[l.slot]?'Settled':job.open.includes(l.slot)?'Check':''))))),
+p.criteria.length?el('section',{},el('h2',{},'Policy check'),el('ul',{},...p.criteria.map(c=>el('li',{},el('b',{},c.met?'Met: ':c.met===null?'Not enough evidence: ':'Not met: '),c.text)))):null,
+closed?null:el('div',{className:'row'},el('button',{type:'button',className:'main',disabled:job.open.length>0||r.hits.some(h=>h.action==='block'),onclick:()=>act('close',{outcome:'accepted'})},'Accept document'),el('button',{type:'button',onclick:()=>act('close',{outcome:'sent back'})},'Send back')),
+el('div',{className:'row'},el('button',{type:'button',onclick:ledger},'Download the evidence for every fact')),
+el('p',{className:'error',id:'error',role:'alert'}),
+el('details',{},el('summary',{},'History'),el('ul',{},...job.history.map(h=>el('li',{className:'soft'},`${new Date(h.at*1000).toLocaleString()}: ${h.who} ${h.action}${h.detail.slot?' '+name(h.detail.slot).replace(/^./,x=>x.toLowerCase()):''}${h.detail.value?' to '+h.detail.value:''}${h.detail.why?'. '+h.detail.why:''}`)))));
+side();jobs()}
+async function ledger(){const u=URL.createObjectURL(await(await call(`/api/jobs/${job.id}/ledger`)).blob());el('a',{href:u,download:job.case_id+'-evidence.json'}).click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+
+async function side(){const box=$('side');box.hidden=!slot;if(!slot)return;const here=slot+job.id,r=job.result,p=r.packet,f=p.fields[slot];
+const why=[...new Set(p.reasons.filter(x=>x.slot===slot).map(x=>REASON[x.kind]))];
+const parts=[el('h2',{},name(slot)),...why.map(w=>el('p',{},w+'.'))];
+for(const e of f?.evidence||[]){const b=el('div',{},el('h3',{},`${SOURCE[e.source]}: ${e.value}`),el('blockquote',{},e.quote));
+if(e.place?.seconds){const a=el('audio',{controls:true,preload:'metadata'});file(p.case_id,'audio').then(u=>{a.src=u;a.onloadedmetadata=()=>{a.currentTime=Math.max(0,e.place.seconds[0]-.5)}});b.append(a)}
+if(e.place?.box){const i=el('img',{alt:'The referral scan, with the source line marked'}),m=el('i'),s=el('div',{className:'scan'},i,m);i.onload=()=>{const[x,y,X,Y]=e.place.box,w=i.naturalWidth,h=i.naturalHeight;Object.assign(m.style,{left:x/w*100-.6+'%',top:y/h*100-.6+'%',width:(X-x)/w*100+1.2+'%',height:(Y-y)/h*100+1.2+'%'})};file(p.case_id,'scan').then(u=>i.src=u);b.append(s)}
+parts.push(b)}
+if(!r.closed){const blocked=r.hits.some(h=>h.about===slot&&h.action==='block');const note=el('input',{maxLength:300,placeholder:'For example: listened to the recording'}),value=el('input',{maxLength:120});
+parts.push(el('label',{},'What you checked',note));if(f&&!blocked)parts.push(el('div',{className:'row'},el('button',{type:'button',className:'main',onclick:()=>act('facts',{slot,why:note.value})},`Confirm “${f.value}”`)));
+parts.push(el('label',{},'Or enter the correct value',value),el('div',{className:'row'},el('button',{type:'button',onclick:()=>value.value.trim()?act('facts',{slot,value:value.value,why:note.value}):value.focus()},'Save correction')),el('p',{className:'error',id:'side-error',role:'alert'}))}
+if(here===slot+job.id)box.replaceChildren(...parts)}
+
+async function act(path,body){try{job=await(await call(`/api/jobs/${job.id}/${path}`,body)).json();slot=job.open[0]||(path==='close'?null:slot);draw()}catch(e){$(path==='facts'?'side-error':'error').textContent=e.message}}
+
+$('add').onsubmit=async e=>{e.preventDefault();try{const{id}=await(await call('/api/jobs',{case_id:$('case').value,request_key:crypto.randomUUID()})).json();
+for(let i=0;i<40;i++){const j=await(await call('/api/jobs/'+id)).json();if(j.state==='done')return open(id);if(j.state==='failed')break;await new Promise(r=>setTimeout(r,250))}jobs()}catch(err){$('doc').replaceChildren(el('p',{className:'error',role:'alert'},err.message))}};
+(async()=>{try{const list=await(await call('/api/cases')).json();$('case').append(...list.map(c=>el('option',{value:c.id},`${c.id} ${c.title}`)));await jobs();setInterval(()=>jobs().catch(()=>{}),3000)}catch(e){$('doc').replaceChildren(el('p',{role:'alert'},e.message))}})();
+</script>
+</body>
+</html>

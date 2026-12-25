@@ -54,7 +54,7 @@ def case_views(bench: Bench) -> list[dict]:
             anchor = f"{case.id}-{model.replace('.', '-')}"
             runs.append({
                 "model": model, "anchor": anchor, "result": result, "packet": packet,
-                "words": speech.words,
+                "words": speech.tokens,
                 "flags": low_confidence_report(speech, f"index.html#{anchor}"),
             })  # fmt: skip
         views.append({"case": case, "runs": runs, "document": document.text if runs else ""})

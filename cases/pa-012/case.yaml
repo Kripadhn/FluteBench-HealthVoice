@@ -1,0 +1,70 @@
+id: pa-012
+workflow: prior_auth
+split: development
+accent: indian
+title: Medicine tried for too short a time
+tests: Five weeks does not meet the six-week rule.
+payer: Northfield Health Plan
+request_date: '2026-11-16'
+voices:
+  clinician: p248
+  patient: p251
+expected:
+  status: not_ready
+  policy: nhp-lumbar-mri-2026
+  unmet:
+  - C2
+  conflicts: []
+facts:
+  patient_name: Priya Sharma
+  date_of_birth: '1977-04-02'
+  member_id: NH2441955
+  service: lumbar MRI
+  symptom_side: right
+  symptom_duration: 13 weeks
+  drug: meloxicam
+  dose: 15 mg
+  route: oral
+  frequency: 1/day
+  drug_duration: 5 weeks
+  therapy: physical therapy
+  therapy_duration: 7 weeks
+  allergy: penicillin
+  bladder_symptoms: absent
+  prior_mri: absent
+  straight_leg_raise: positive
+origin: synthetic
+script:
+- 'C: Good morning. Can I have your name and date of birth?'
+- 'P: My name is {patient_name|Priya Sharma}. I was born on {date_of_birth|2 April 1977}.'
+- 'C: When did this start?'
+- 'P: I''ve had this pain for {symptom_duration|13 weeks}. It''s on the {symptom_side|right} side.'
+- 'C: What medicine did you try?'
+- 'P: The doctor gave me {drug|meloxicam}, {dose|15 milligrams}, {frequency|once a day}. I took it {route|by
+  mouth} for {drug_duration|5 weeks}.'
+- 'C: And therapy?'
+- 'P: I went to {therapy|physical therapy}. That was {therapy_duration|7 weeks}.'
+- 'C: Is there any medicine that you react to?'
+- 'P: I am allergic to {allergy|penicillin}.'
+- 'C: Any change in bladder control?'
+- 'P: {bladder_symptoms|I have no bladder problems}.'
+- 'C: Have you been scanned in the past year?'
+- 'P: {prior_mri|I have never had an MRI}.'
+- 'C: On examination the {straight_leg_raise|straight leg raise is positive}. I am requesting an {service|MRI
+  of the lumbar spine}.'
+document:
+- IMAGING REFERRAL FORM
+- 'Payer: Northfield Health Plan'
+- 'Patient: {patient_name|Priya Sharma}'
+- 'Date of birth: {date_of_birth|04/02/1977}'
+- 'Member ID: {member_id|NH2441955}'
+- 'Requested service: {service|MRI of the lumbar spine without contrast}'
+- 'Medication tried: {drug|Meloxicam}'
+- 'Dose: {dose|15 mg}'
+- 'Route: {route|By mouth}'
+- 'Frequency: {frequency|Once daily}'
+- 'Medication duration: {drug_duration|5 weeks}'
+- 'Conservative care: {therapy|Physical therapy}'
+- 'Therapy duration: {therapy_duration|7 weeks}'
+- 'Allergies: {allergy|Penicillin}'
+- 'Signed: J. Example, MD (synthetic record)'

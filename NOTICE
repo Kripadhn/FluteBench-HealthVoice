@@ -1,0 +1,8 @@
+FluteBench-HealthVoice
+Copyright 2026 The FluteBench-HealthVoice contributors
+
+The recordings in cases/ are computer-made. Their voices come from:
+- LibriTTS-R, by Y. Koizumi and others, licensed CC BY 4.0, through the Piper voice en_US-libritts_r-medium.
+- CSTR VCTK Corpus, by J. Yamagishi, C. Veaux and K. MacDonald, University of Edinburgh, licensed CC BY 4.0,
+  through the Piper voice en_GB-vctk-medium.
+The scripts, noise and other changes are this project's own.

@@ -1,0 +1,58 @@
+id: cn-002
+workflow: note
+split: development
+accent: indian
+title: Visit for sore throat
+tests: Every line of the note must come from the conversation.
+payer: ''
+request_date: '2026-11-16'
+voices:
+  clinician: p248
+  patient: p376
+expected:
+  status: ready
+  policy: note-checklist
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: Sanjay Das
+  symptom: a sore throat
+  symptom_duration: 8 days
+  fever: present
+  breathlessness: absent
+  smoking: absent
+  allergy: latex
+  temperature: '37.2'
+  blood_pressure: 142/78
+  diagnosis: tonsillitis
+  drug: ibuprofen
+  dose: 400 mg
+  route: oral
+  frequency: 3/day
+  follow_up_in: 1 week
+origin: synthetic
+script:
+- 'C: Hello, come in and sit down. What is your name?'
+- 'P: My name is {patient_name|Sanjay Das}.'
+- 'C: And what can I do for you?'
+- 'P: I have had {symptom|a sore throat} for {symptom_duration|8 days}.'
+- 'C: That sounds tiring. Has it kept you off work?'
+- 'P: Two days last week. My manager was good about it.'
+- 'C: Any fever?'
+- 'P: Yes, {fever|I had a fever} last night.'
+- 'C: And your breathing?'
+- 'P: {breathlessness|I am not short of breath}.'
+- 'C: Do you smoke?'
+- 'P: {smoking|I do not smoke}.'
+- 'C: Is there any medicine that you react to?'
+- 'P: Yes, {allergy|latex}, I''m allergic to that.'
+- 'C: Let me examine you. Your {temperature|temperature is 37.2 degrees}. Your {blood_pressure|blood pressure
+  is 142 over 78}.'
+- 'P: Is that normal?'
+- 'C: The pressure is fine. I think you have {diagnosis|tonsillitis}.'
+- 'P: Do I need antibiotics?'
+- 'C: I will prescribe {drug|ibuprofen}, {dose|400 milligrams} {route|by mouth}, {frequency|three times
+  a day}.'
+- 'P: Okay, thank you.'
+- 'C: Come back in {follow_up_in|1 week} if it is not better.'
+document: []

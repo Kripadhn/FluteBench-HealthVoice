@@ -20,6 +20,7 @@ from flutescribe.normalize import normalize
         ("M R I", "mri"),
         ("fifteen", "15"),
         ("fifty", "50"),
+        ("Take .5 mg", "take 0.5 mg"),
     ],
 )
 def test_normalize(text, expected):
@@ -35,6 +36,9 @@ def test_normalize(text, expected):
         ("date_of_birth", "March fourteenth, nineteen seventy eight", "03/14/1978"),
         ("allergy", "No, I have no drug allergies", "None"),
         ("bladder_symptoms", "I have not lost control of my bladder", "no bladder problems"),
+        ("bladder_symptoms", "I cannot control my bladder", "I lost control of my bladder"),
+        ("dose", "1 g", "1000 mg"),
+        ("allergy", "I am allergic to penicillins", "Penicillin"),
     ],
 )
 def test_same_meaning(slot, a, b):
@@ -54,6 +58,8 @@ def test_same_meaning(slot, a, b):
             "I lost control of my bladder",
         ),
         ("symptom_duration", "5 weeks", "5 months"),
+        ("frequency", "5 times daily", "once daily"),
+        ("frequency", "once daily as needed", "once daily"),
     ],
 )
 def test_different_meaning(slot, a, b):

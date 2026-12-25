@@ -99,6 +99,7 @@ def normalize(text: str) -> list[str]:
         s = re.sub(pattern, new, s)
     s = re.sub(r"\b(?:[a-z]\.){2,}", lambda m: m[0].replace(".", ""), s)  # p.o. -> po
     s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)  # 1,000 -> 1000
+    s = re.sub(r"(?:(?<=\s)|^)\.(?=\d)", "0.", s)  # ".5 mg" is not 5 mg
     s = re.sub(r"(\d)(mg|mcg|ml|g|milligrams?|micrograms?)\b", r"\1 \2", s)  # 500mg -> 500 mg
     s = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b", r"\1", s)
     s = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", s)  # keep only decimal points

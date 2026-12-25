@@ -136,8 +136,8 @@ ul{padding-inline-start:20px;max-width:75ch}
 </div>
 <div>
 <h3>Transcript</h3>
-{% if run.flags.confidence_available %}<p class="note">{{ run.flags.flagged_words }} of {{ run.flags.total_words }} words are below 70% confidence and marked.</p>{% else %}<p class="note">This model does not report word confidence.</p>{% endif %}
-<div class="text">{% for w in run.words %}{% if w.confidence is not none and w.confidence < 0.7 %}<mark id="{{ run.anchor }}-w{{ loop.index0 }}">{{ w.word }}</mark>{% else %}{{ w.word }}{% endif %} {% endfor %}</div>
+{% if run.flags.certainty_available %}<p class="note">{{ run.flags.flagged_words }} of {{ run.flags.total_words }} words are below 70% certainty and marked.</p>{% else %}<p class="note">This model does not report how sure it is of each word.</p>{% endif %}
+<div class="text">{% for w in run.words %}{% if w.certainty is not none and w.certainty < 0.7 %}<mark id="{{ run.anchor }}-w{{ loop.index0 }}">{{ w.text }}</mark>{% else %}{{ w.text }}{% endif %} {% endfor %}</div>
 </div>
 </div>
 </div>

@@ -1,0 +1,11 @@
+id: discharge-checklist
+workflow: discharge
+payer: ""
+title: Discharge instruction checklist
+note: Synthetic checklist written for testing.
+effective_from: "2025-01-01"
+effective_to: null
+criteria: []
+red_flags:
+  - text: The medicine must not belong to a group that the patient is allergic to.
+    rule: {type: allergy_conflict, slot: drug, other: allergy}

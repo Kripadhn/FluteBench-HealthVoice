@@ -1,0 +1,58 @@
+id: dc-001
+workflow: discharge
+split: development
+accent: american
+title: Agreed instructions
+tests: Speech and order agree.
+payer: ''
+request_date: '2026-11-16'
+voices:
+  clinician: 14
+  patient: 88
+expected:
+  status: ready
+  policy: discharge-checklist
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: Sharon Mills
+  date_of_birth: '1954-09-04'
+  drug: prednisone
+  dose: 20 mg
+  route: oral
+  frequency: 1/day
+  drug_duration: 5 days
+  stop_drug: ibuprofen
+  allergy: none
+  follow_up_with: heart clinic
+  follow_up_in: 4 weeks
+  warning_sign: chest pain
+  warning_action: go to the emergency room
+origin: synthetic
+script:
+- 'C: Before you go home, let me check your details. Your name and date of birth?'
+- 'P: My name is {patient_name|Sharon Mills}. I was born on {date_of_birth|September 4, 1954}.'
+- 'C: Thank you. Here is your new medicine. Take {drug|prednisone}, {dose|20 milligrams} {route|by mouth},
+  {frequency|once a day}, for {drug_duration|5 days}.'
+- 'P: Okay. Should I keep taking my old tablets?'
+- 'C: No. {stop_drug|Stop taking ibuprofen}.'
+- 'C: Is there any medicine that you react to?'
+- 'P: {allergy|No, I have no allergies}.'
+- 'C: You need to see the {follow_up_with|heart clinic} in {follow_up_in|4 weeks}.'
+- 'P: I will book it today.'
+- 'C: If you get {warning_sign|chest pain}, {warning_action|go to the emergency room}.'
+- 'P: Thank you, that is clear.'
+document:
+- DISCHARGE MEDICATION ORDER
+- 'Patient: {patient_name|Sharon Mills}'
+- 'Date of birth: {date_of_birth|09/04/1954}'
+- 'New medication: {drug|Prednisone}'
+- 'Dose: {dose|20 mg}'
+- 'Route: {route|By mouth}'
+- 'Frequency: {frequency|Once daily}'
+- 'Medication duration: {drug_duration|5 days}'
+- 'Stop medication: {stop_drug|Ibuprofen}'
+- 'Allergies: {allergy|None}'
+- 'Follow-up with: {follow_up_with|Heart clinic}'
+- 'Follow-up in: {follow_up_in|4 weeks}'
+- 'Signed: J. Example, MD (synthetic record)'

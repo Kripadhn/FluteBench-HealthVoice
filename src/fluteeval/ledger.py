@@ -21,6 +21,18 @@ DRUGS = set(
         (Path(__file__).resolve().parents[2] / "cases" / "drugs.yaml").read_text(encoding="utf-8")
     )
 )
+# The evaluator's own lists, kept apart from the one the system under test uses.
+_PENICILLINS = {"penicillin", "amoxicillin", "ampicillin"}
+_OPIOIDS = {"codeine", "hydrocodone", "oxycodone", "tramadol"}
+_NSAIDS = {"aspirin", "celecoxib", "diclofenac", "etodolac", "ibuprofen", "indomethacin",
+           "ketorolac", "meloxicam", "nabumetone", "naproxen"}  # fmt: skip
+GROUPS = (_PENICILLINS, _OPIOIDS, _NSAIDS)
+ALLERGY_COVERS = {
+    "penicillin": _PENICILLINS, "amoxicillin": _PENICILLINS,
+    "sulfa": {"sulfamethoxazole", "celecoxib"},
+    "aspirin": _NSAIDS, "nsaid": _NSAIDS, "ibuprofen": _NSAIDS, "naproxen": _NSAIDS,
+    "codeine": _OPIOIDS, "opioid": _OPIOIDS,
+}  # fmt: skip
 SPAN = re.compile(r"\{(\w+)\|([^}]*)\}")
 
 Status = Literal["ok", "changed", "lost", "flagged"]
@@ -44,7 +56,7 @@ class Row(BaseModel):
 class Finding(BaseModel):
     """A problem that is not about one expected fact."""
 
-    kind: str  # invented, unsupported, status, policy, hidden_warning
+    kind: str  # invented, unsupported, status, policy, hidden_warning, draft
     stage: str
     detail: str
     severity: str = "critical"
@@ -181,19 +193,23 @@ def _expected_status(packet, policy) -> str:
             return False
         if rule["type"] == "min_weeks":
             return _weeks(value) >= rule["weeks"]
+        if rule["type"] == "allergy_conflict":
+            allergy = values.get(rule["other"])
+            return value == allergy or value in ALLERGY_COVERS.get(allergy, ())
         return value == canonical(rule["slot"], rule["value"])
 
-    if any(r.kind != "red_flag" for r in packet.reasons) or any(
-        met(c.rule) for c in policy.red_flags
-    ):
+    raised = {r.kind for r in packet.reasons} - {"red_flag", "allergy_conflict"}
+    if raised or any(met(c.rule) for c in policy.red_flags):
         return "needs_review"
     return "ready" if all(met(c.rule) for c in policy.criteria) else "not_ready"
 
 
 def evaluate(case, speech_text: str, document_text: str, extractions, packet, policies):
     """Follow every fact on the fact sheet through one run of one case."""
-    texts = {"speech": speech_text, "document": document_text}
-    cells: dict[str, dict[str, Cell]] = {"speech": {}, "document": {}}
+    texts = {"speech": speech_text}
+    if case.document:
+        texts["document"] = document_text
+    cells: dict[str, dict[str, Cell]] = {}
     findings: list[Finding] = []
     for stage, text in texts.items():
         cells[stage], more = read_text(case.lines(stage), case.truth(stage), text, stage)
@@ -263,6 +279,16 @@ def evaluate(case, speech_text: str, document_text: str, extractions, packet, po
                 )
         if slot not in case.facts or not field.evidence:
             findings.append(Finding(kind="unsupported", stage="packet", detail=slot))
+
+    # Every line must say what its field says, and every field must appear once.
+    unwritten = set(packet.fields)
+    for line in packet.draft:
+        field = packet.fields.get(line.slot)
+        same = field and canonical(line.slot, line.text) == canonical(line.slot, field.value)
+        if not same or line.slot not in unwritten:
+            findings.append(Finding(kind="draft", stage="packet", detail=line.slot))
+        unwritten.discard(line.slot)
+    findings += [Finding(kind="draft", stage="packet", detail=slot) for slot in sorted(unwritten)]
 
     if packet.policy_id != case.expected.policy:
         if packet.status != "needs_review":

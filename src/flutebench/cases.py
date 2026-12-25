@@ -1,5 +1,6 @@
 """Test cases. The correct facts are written first, then the conversation and scan."""
 
+import os
 import re
 from pathlib import Path
 from typing import Literal
@@ -11,6 +12,7 @@ from fluteeval.facts import SLOTS, canonical
 
 ROOT = Path(__file__).resolve().parents[2]
 CASES = ROOT / "cases"
+LOCKED = Path(os.environ.get("FLUTE_LOCKED", ROOT / "locked"))
 
 SPAN = re.compile(r"\{(\w+)\|([^}]*)\}")
 
@@ -29,9 +31,12 @@ class Case(BaseModel):
     title: str
     origin: Literal["synthetic"]  # the only origin the first version accepts
     tests: str
-    payer: str
+    payer: str = ""
+    workflow: Literal["prior_auth", "discharge", "note"] = "prior_auth"
+    split: Literal["development", "locked"] = "development"
+    accent: Literal["american", "indian"] = "american"
     request_date: str
-    voices: dict[str, int]
+    voices: dict[str, int | str]  # Piper LibriTTS-R number, or VCTK speaker name
     facts: dict[str, str]
     # Facts the scan states differently on purpose.
     document_facts: dict[str, str] = {}
@@ -74,16 +79,23 @@ class Case(BaseModel):
         return {slot for line in self.lines(source) for slot, _ in SPAN.findall(line)}
 
     @property
+    def folder(self) -> Path:
+        return (LOCKED if self.split == "locked" else CASES) / self.id
+
+    @property
     def audio(self) -> Path:
-        return CASES / self.id / "audio.ogg"
+        return self.folder / "audio.ogg"
 
     @property
     def scan(self) -> Path:
-        return CASES / self.id / "scan.png"
+        return self.folder / "scan.png"
 
 
-def load_cases() -> list[Case]:
-    return [
+def load_cases(split: str = "development", workflow: str | None = None) -> list[Case]:
+    """Locked cases live outside the repository, in the folder named by FLUTE_LOCKED."""
+    folder = LOCKED if split == "locked" else CASES
+    cases = [
         Case.model_validate(yaml.safe_load(p.read_text(encoding="utf-8")))
-        for p in sorted(CASES.glob("pa-*/case.yaml"))
+        for p in sorted(folder.glob("*/case.yaml"))
     ]
+    return [c for c in cases if workflow in (None, c.workflow)]

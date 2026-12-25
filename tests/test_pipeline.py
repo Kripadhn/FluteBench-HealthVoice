@@ -5,7 +5,7 @@ import pytest
 import yaml
 from pydantic import ValidationError
 
-from flutebench.cases import CASES, Case, load_cases
+from flutebench.cases import CASES, Case
 from flutebench.runner import RUN
 from flutebench.scoring import PERFECT, Bench, from_text, perfect
 from fluteeval.ledger import read_text
@@ -109,9 +109,7 @@ def test_evaluator_and_pipeline_do_not_import_each_other():
 
 
 def test_reference_run_is_clean():
-    w = bench.workflow_scores(PERFECT, "clean", PERFECT, "clean")
-    assert (w["status_correct"], w["silent_critical"], w["unsafe_ready"]) == (
-        len(load_cases()),
-        0,
-        0,
-    )
+    for name in bench.workflows:
+        w = bench.workflow_scores(PERFECT, "clean", PERFECT, "clean", name)
+        assert w["status_correct"] == w["cases_run"] > 0
+        assert (w["silent_critical"], w["unsafe_ready"], w["case_gate"]["block"]) == (0, 0, 0)

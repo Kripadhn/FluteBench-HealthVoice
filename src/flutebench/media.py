@@ -2,6 +2,7 @@
 
 import hashlib
 import io
+import json
 import os
 from pathlib import Path
 
@@ -20,17 +21,24 @@ def _rng(*parts: str) -> np.random.Generator:
     return np.random.default_rng(int.from_bytes(digest[:8], "big"))
 
 
+VOICES = {
+    "american": "vits-piper-en_US-libritts_r-medium",
+    # Recordings of 109 people. The cases use only its three speakers of Indian English.
+    "indian": "vits-piper-en_GB-vctk-medium",
+}
+
+
 def build_audio(case: Case) -> None:
     import sherpa_onnx
     import soundfile as sf
     from scipy.signal import resample_poly
 
-    voice = MODELS / "vits-piper-en_US-libritts_r-medium"
+    voice = MODELS / VOICES[case.accent]
     tts = sherpa_onnx.OfflineTts(
         sherpa_onnx.OfflineTtsConfig(
             model=sherpa_onnx.OfflineTtsModelConfig(
                 vits=sherpa_onnx.OfflineTtsVitsModelConfig(
-                    model=str(voice / "en_US-libritts_r-medium.onnx"),
+                    model=str(next(voice.glob("*.onnx"))),
                     tokens=str(voice / "tokens.txt"),
                     data_dir=str(voice / "espeak-ng-data"),
                 ),
@@ -38,12 +46,14 @@ def build_audio(case: Case) -> None:
             )
         )
     )
+    names = json.loads(next(voice.glob("*.onnx.json")).read_text(encoding="utf-8"))
+    sid = {k: names["speaker_id_map"].get(v, v) for k, v in case.voices.items()}
     rng = _rng(case.id, "pauses")
     # This voice slurs "MRI" into one word, which no speaker does. Spell the letter names out.
     parts = [np.zeros(RATE // 4, dtype=np.float32)]
     for raw, line in zip(case.script, case.plain("speech"), strict=True):
         speaker = "clinician" if raw.startswith("C:") else "patient"
-        audio = tts.generate(line.replace("MRI", "em are eye"), sid=case.voices[speaker], speed=1.0)
+        audio = tts.generate(line.replace("MRI", "em are eye"), sid=sid[speaker], speed=1.0)
         samples = np.asarray(audio.samples, dtype=np.float32)
         parts.append(resample_poly(samples, RATE, audio.sample_rate).astype(np.float32))
         parts.append(np.zeros(int(RATE * rng.uniform(0.3, 0.7)), dtype=np.float32))

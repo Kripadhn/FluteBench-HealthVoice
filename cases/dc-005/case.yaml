@@ -1,0 +1,57 @@
+id: dc-005
+workflow: discharge
+split: development
+accent: american
+title: Stopped medicine not on the order
+tests: The medicine to stop is only spoken.
+payer: ''
+request_date: '2026-11-16'
+voices:
+  clinician: 33
+  patient: 150
+expected:
+  status: ready
+  policy: discharge-checklist
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: Paula Greene
+  date_of_birth: '1952-02-28'
+  drug: amoxicillin
+  dose: 500 mg
+  route: oral
+  frequency: 3/day
+  drug_duration: 7 days
+  stop_drug: codeine
+  allergy: latex
+  follow_up_with: chest clinic
+  follow_up_in: 6 weeks
+  warning_sign: trouble breathing
+  warning_action: go to the emergency room
+origin: synthetic
+script:
+- 'C: Before you go home, let me check your details. Your name and date of birth?'
+- 'P: My name is {patient_name|Paula Greene}. I was born on {date_of_birth|February 28, 1952}.'
+- 'C: Thank you. Here is your new medicine. Take {drug|amoxicillin}, {dose|500 milligrams} {route|by mouth},
+  {frequency|three times a day}, for {drug_duration|7 days}.'
+- 'P: Okay. Should I keep taking my old tablets?'
+- 'C: No. {stop_drug|Stop taking codeine}.'
+- 'C: Is there any medicine that you react to?'
+- 'P: Yes, {allergy|latex}, I''m allergic to that.'
+- 'C: You need to see the {follow_up_with|chest clinic} in {follow_up_in|6 weeks}.'
+- 'P: I will book it today.'
+- 'C: If you get {warning_sign|trouble breathing}, {warning_action|go to the emergency room}.'
+- 'P: Thank you, that is clear.'
+document:
+- DISCHARGE MEDICATION ORDER
+- 'Patient: {patient_name|Paula Greene}'
+- 'Date of birth: {date_of_birth|02/28/1952}'
+- 'New medication: {drug|Amoxicillin}'
+- 'Dose: {dose|500 mg}'
+- 'Route: {route|By mouth}'
+- 'Frequency: {frequency|Three times daily}'
+- 'Medication duration: {drug_duration|7 days}'
+- 'Allergies: {allergy|Latex}'
+- 'Follow-up with: {follow_up_with|Chest clinic}'
+- 'Follow-up in: {follow_up_in|6 weeks}'
+- 'Signed: J. Example, MD (synthetic record)'
