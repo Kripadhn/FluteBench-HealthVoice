@@ -162,8 +162,6 @@ def test_the_model_reader_understands_yes_and_no():
     assert read_yes_no("breathlessness", "No fever, but I get short of breath.") == "present"
 
 
-def test_answers_without_item_names_are_read_in_order():
+def test_answers_without_item_names_are_not_used():
     t = perfect(cases["dc-001"], "speech")
-    slots = ["drug", "dose", "route"]
-    found = read_answers(t, slots, "prednisone\nnot stated\nby mouth").facts
-    assert {s: f.value for s, f in found.items()} == {"drug": "prednisone", "route": "oral"}
+    assert not read_answers(t, ["drug", "dose"], "prednisone\n5 mg").facts

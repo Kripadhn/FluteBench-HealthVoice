@@ -54,13 +54,18 @@ SYSTEM = (
     "inside it. For each item copy the shortest exact words from the text that state it. "
     "If the speaker corrects a value, copy only the corrected one. "
     "If the text does not state an item, write not stated. Never guess. "
-    "Write one line for each item, in the same order, as item: words."
+    "Write one line for each item, in the same order."
 )
 
 
 def prompt(slots: list[str], text: str) -> str:
     items = "\n".join(f"{s.replace('_', ' ')}: {QUESTIONS[s]}" for s in slots)
-    return f"Items:\n{items}\n\nText:\n<text>\n{text}\n</text>"
+    first, last = slots[0].replace("_", " "), slots[-1].replace("_", " ")
+    return (
+        f"Items:\n{items}\n\nText:\n<text>\n{text}\n</text>\n\n"
+        f"Write {len(slots)} lines. Start every line with the name of the item and a colon, "
+        f"from '{first}:' to '{last}:'."
+    )
 
 
 def _locate(t: Transcript, quote: str) -> tuple[int, int] | None:
@@ -82,16 +87,14 @@ def _locate(t: Transcript, quote: str) -> tuple[int, int] | None:
 
 
 def _by_item(slots: list[str], answer: str) -> dict[str, str]:
-    """The answer for each item. Now and then the model leaves out the item names, and then the
-    order is used. A value in the wrong place is still refused if it has the wrong shape."""
-    rows = [row.strip() for row in answer.splitlines() if row.strip()]
+    """The answer for each item. A line without the name of its item is not used, because the
+    order alone cannot be trusted when a line is missing."""
+    rows = [row.strip() for row in answer.splitlines()]
     named = {}
     for slot in slots:
         label = slot.replace("_", " ") + ":"
         if row := next((r for r in rows if r.lower().startswith(label)), None):
             named[slot] = row[len(label) :].strip()
-    if len(named) < len(slots) / 2 and len(rows) >= len(slots):
-        return dict(zip(slots, rows, strict=False))
     return named
 
 
