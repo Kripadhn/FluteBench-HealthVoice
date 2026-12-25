@@ -1,0 +1,4 @@
+# Proposed limits from the plan. Confirm them after reading the first results.
+planted_critical_caught_min: 0.95
+false_alarm_max: 0.10
+redaction_min: 0.95

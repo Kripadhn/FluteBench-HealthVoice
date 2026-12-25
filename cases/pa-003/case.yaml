@@ -1,0 +1,64 @@
+id: pa-003
+title: "Speech and scan disagree on the dose"
+origin: synthetic
+tests: "The patient says 15 mg and the referral says 7.5 mg. A person must resolve it."
+payer: Northfield Health Plan
+request_date: "2026-11-16"
+voices: {clinician: 200, patient: 310}
+expected:
+  status: needs_review
+  policy: nhp-lumbar-mri-2026
+  unmet: []
+  conflicts: [dose]
+facts:
+  patient_name: "Grace Miller"
+  date_of_birth: "1959-12-21"
+  member_id: "NH2059384"
+  service: "lumbar MRI"
+  symptom_side: "left"
+  symptom_duration: "4 months"
+  drug: "meloxicam"
+  dose: "15 mg"
+  route: "oral"
+  frequency: "1/day"
+  drug_duration: "10 weeks"
+  therapy: "physical therapy"
+  therapy_duration: "8 weeks"
+  allergy: "aspirin"
+  bladder_symptoms: "absent"
+  prior_mri: "absent"
+  straight_leg_raise: "positive"
+document_facts:
+  dose: "7.5 mg"
+script:
+  - "C: Could you tell me your name and date of birth, please?"
+  - "P: Yes. My name is {patient_name|Grace Miller}, and I was born on {date_of_birth|December twenty first, nineteen fifty nine}."
+  - "C: And how long have you had this pain?"
+  - "P: The pain started {symptom_duration|four months} ago. It goes all the way down the {symptom_side|left} leg to my foot."
+  - "C: Tell me about the medicine you were given."
+  - "P: I have been taking {drug|meloxicam}, {dose|fifteen milligrams}, {route|by mouth}, {frequency|once a day}. I took it for {drug_duration|ten weeks}."
+  - "C: And the therapy?"
+  - "P: I finished {therapy|physical therapy}, that was {therapy_duration|eight weeks}."
+  - "C: Is there any medicine you cannot take?"
+  - "P: I am allergic to {allergy|aspirin}."
+  - "C: Any numbness, or problems holding your water?"
+  - "P: No. {bladder_symptoms|I have no trouble with my bladder}."
+  - "C: Have you been scanned before?"
+  - "P: No, {prior_mri|I never had an MRI} for this."
+  - "C: The {straight_leg_raise|straight leg raise was positive} on the left. I am requesting an {service|MRI of the lumbar spine}."
+document:
+  - "IMAGING REFERRAL FORM"
+  - "Payer: Northfield Health Plan"
+  - "Patient: {patient_name|Grace Miller}"
+  - "Date of birth: {date_of_birth|12/21/1959}"
+  - "Member ID: {member_id|NH2059384}"
+  - "Requested service: {service|MRI of the lumbar spine without contrast}"
+  - "Medication tried: {drug|Meloxicam}"
+  - "Dose: {dose|7.5 mg}"
+  - "Route: {route|Oral}"
+  - "Frequency: {frequency|Once daily}"
+  - "Medication duration: {drug_duration|10 weeks}"
+  - "Conservative care: {therapy|Physical therapy}"
+  - "Therapy duration: {therapy_duration|8 weeks}"
+  - "Allergies: {allergy|Aspirin}"
+  - "Signed: J. Example, MD (synthetic record)"

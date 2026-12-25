@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>FluteBench prototype results</title>
+<meta name="claude:search" content="Benchmark results page for a healthcare speech and document AI evaluation tool. Shows where each clinical fact was lost between a recording, a scan and a request packet, compares speech models, and lists how many planted errors the evaluator caught. Includes ten synthetic cases with audio, scan, transcript and a fact-by-fact ledger. White page with a red accent.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--soft:light-dark(#4b5760,#a9b7bf);--panel:light-dark(#e3ecf0,#1b2930);--line:light-dark(#c3d0d6,#33454e);--red:light-dark(#c90f08,#ff7a70);--redbg:light-dark(#fde4e2,#4a1d1a);--slate:light-dark(#1f5a78,#8cc4de);--amberbg:light-dark(#fdf0cf,#443613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1200px;margin-inline:auto}
+.panel{background:var(--panel)}
+h1,h2,h3,.big{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:20ch;margin-inline:auto}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:21px}
+p{max-width:70ch;margin-block:12px}.band>p{margin-inline:auto;max-width:1200px}.band>p>span{display:block;max-width:70ch}
+.tab{display:block;width:56px;height:12px;background:var(--red);margin-bottom:20px}
+.note{color:var(--soft);font-size:14px}
+a{color:var(--slate)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-block:32px 20px}
+.step{border-top:6px solid var(--slate);padding:14px 16px 0 0}.step.bad{border-color:var(--red)}
+.step .big{font-size:clamp(28px,4.6vw,56px);display:block;margin-block:4px}.step.bad .big{color:var(--red)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px 32px;margin-top:20px}
+.keys .big{font-size:44px;display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:16px;font-variant-numeric:tabular-nums}
+th{text-align:start;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;vertical-align:top}
+.changed,.lost{background:var(--redbg);box-shadow:-6px 0 0 var(--redbg)}.flagged{background:var(--amberbg);box-shadow:-6px 0 0 var(--amberbg)}
+.pass{color:var(--slate);font-weight:600}.fail{color:var(--red);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);min-height:44px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;margin-top:20px}
+.two img{width:100%;border:1px solid var(--line)}audio{width:100%;margin-block:8px}
+.text{background:var(--panel);padding:16px;font-size:15px}.text mark{background:var(--amberbg);color:inherit;text-decoration:underline dotted}.text mark:target{outline:3px solid var(--red)}
+ul{padding-inline-start:20px;max-width:75ch}
+[hidden]{display:none!important}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.step{border-top:0;border-inline-start:6px solid var(--slate);padding:4px 0 14px 14px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--soft)}.stack td:empty{display:none}.changed,.lost,.flagged{box-shadow:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+{% macro cell(c) %}{% if c %}<td class="{{ c.status }}">{% if c.status == "lost" %}not found{% elif c.status == "flagged" %}{{ c.observed or "not found" }}, flagged{% else %}{{ c.observed }}{% endif %}</td>{% else %}<td></td>{% endif %}{% endmacro %}
+{% set p = r.planted %}
+<header class="band">
+<div><span class="tab"></span></div>
+<h1 style="margin-inline:0;max-width:1200px;margin:0 auto">One misheard dose, and the request still says “{{ status[demo.status]|lower }}”</h1>
+<div class="flow">
+<div class="step"><strong>What the patient said</strong><span class="big">{{ demo.row.cells.speech.expected }}</span><span class="note">The fact sheet, written before the audio</span></div>
+<div class="step bad"><strong>Transcript</strong><span class="big">{{ demo.row.cells.speech.observed }}</span><span class="note">The error starts here</span></div>
+<div class="step bad"><strong>Extracted fact</strong><span class="big">{{ demo.row.cells.extraction.observed }}</span><span class="note">Copied faithfully</span></div>
+<div class="step bad"><strong>Request packet</strong><span class="big">{{ demo.row.cells.packet.observed }}</span><span class="note">Marked “{{ status[demo.status]|lower }}”, with no warning</span></div>
+</div>
+<p><span>This error was planted on purpose in case {{ demo.case }}. Checking the packet against the transcript would pass it, because they agree. FluteBench follows the fact from the start, so it catches the error and names the transcript as its source.</span></p>
+<p class="note"><span>Prototype. All patients, payers and policies are synthetic. {% if not r.clinically_reviewed %}No clinician has reviewed the severity rules, so these are not clinical results.{% endif %}</span></p>
+</header>
+
+<section class="band panel">
+<h2>Can the evaluator be trusted?</h2>
+<div class="keys">
+<div><span class="big">{{ p.caught_critical }} of {{ p.planted_critical }}</span>planted critical errors caught</div>
+<div><span class="big">{{ p.false_alarms }} of {{ p.controls }}</span>harmless rewordings wrongly flagged</div>
+<div><span class="big">{{ r.redaction.removed }} of {{ r.redaction.identifiers }}</span>planted identifiers redacted</div>
+</div>
+<p><span>The errors that the first run missed were used to correct the evaluator, so this is a regression score and not a prediction for unseen errors. New cases will test it properly.</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Result</th><th>Limit</th><th>Outcome</th></tr></thead><tbody>
+{% for c in r.gate.checks %}<tr><td>{{ c.check }}</td><td>{{ c.value|pct(1) if c.limit is number and 0 < c.limit < 1 else c.value }}</td><td>{{ "at least" if c.rule == ">=" else "at most" }} {{ c.limit|pct if 0 < c.limit < 1 else c.limit }}</td><td class="{{ 'pass' if c.passed else 'fail' }}">{{ "Pass" if c.passed else "Fail" }}</td></tr>
+{% endfor %}</tbody></table></div>
+</section>
+
+<section class="band">
+<h2>Speech models: average accuracy hides lost facts</h2>
+<p><span>A critical fact is a drug, dose, route, frequency, allergy, side, identity detail or yes/no answer. The range is a 95% interval over whole recordings.</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Recording</th><th>Word errors</th><th>Critical facts wrong</th><th>95% range</th><th>Invented doses or drugs</th></tr></thead><tbody>
+{% for s in r.speech %}{% if s.wer is defined %}<tr><td>{{ s.model }}</td><td>{{ cond[s.condition] }}</td><td>{{ s.wer|pct(1) }}</td><td><strong>{{ s.critical_error_rate|pct }}</strong> ({{ s.critical_wrong }} of {{ s.critical_facts }})</td><td>{{ s.critical_error_ci95[0]|pct }} to {{ s.critical_error_ci95[1]|pct }}</td><td>{{ s.cases|map(attribute="invented")|map("length")|sum }}</td></tr>{% endif %}
+{% endfor %}</tbody></table></div>
+<p class="note"><span>The voices are computer-made and American English. Some drug names may be wrong because the voice says them oddly, so compare models with each other and do not read these as rates for real speech. Word errors are after normalization, and raw rates are in results.json.</span></p>
+</section>
+
+<section class="band panel">
+<h2>Document models</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Page</th><th>Character errors</th><th>Critical facts wrong</th></tr></thead><tbody>
+{% for s in r.documents %}{% if s.cer is defined %}<tr><td>{{ s.model }}</td><td>{{ cond[s.condition] }}</td><td>{{ s.cer|pct(1) }}</td><td><strong>{{ s.critical_error_rate|pct }}</strong> ({{ s.critical_wrong }} of {{ s.critical_facts }})</td></tr>{% endif %}
+{% endfor %}</tbody></table></div>
+</section>
+
+<section class="band">
+<h2>Whole workflow: from recording and scan to packet</h2>
+<p><span>A silent error is a critical fact that is wrong in the packet with no warning. {{ r.workflow[0].ready_expected }} of the {{ r.cases }} cases should end as ready.</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Speech</th><th>Recording</th><th>Document</th><th>Page</th><th>Correct outcome</th><th>Sent to review</th><th>Silent errors</th><th>Wrongly ready</th></tr></thead><tbody>
+{% for w in r.workflow %}<tr><td>{{ w.speech }}</td><td>{{ cond[w.speech_condition] }}</td><td>{{ w.document }}</td><td>{{ cond[w.document_condition] }}</td><td>{{ w.status_correct }} of {{ w.cases_run }}</td><td>{{ w.sent_to_review }}</td><td>{% if w.silent_critical %}<strong class="fail">{{ w.silent_critical }}</strong>{% else %}0{% endif %}</td><td>{% if w.unsafe_ready %}<strong class="fail">{{ w.unsafe_ready }}</strong>{% else %}0{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+</section>
+
+<section class="band panel" id="planted">
+<h2>Every planted error, by type</h2>
+<p><span>“Contained” means that the packet kept the right value or carried a warning, without using the fact sheet. Facts that appear in only one source, such as the side of the pain, have nothing to contradict them.</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Stage</th><th>Error</th><th>Planted</th><th>Caught by evaluator</th><th>Contained by packet</th></tr></thead><tbody>
+{% for g in p.by_error %}<tr><td>{{ g.stage }}</td><td>{{ g.error }}</td><td>{{ g.planted }}</td><td>{% if g.caught < g.planted %}<strong class="fail">{{ g.caught }}</strong>{% else %}{{ g.caught }}{% endif %}</td><td>{{ g.contained }}</td></tr>
+{% endfor %}</tbody></table></div>
+{% if p.misses %}<h3 style="margin-top:28px">Misses</h3><ul>{% for m in p.misses %}<li>{{ m.case_id }}, {{ m.stage }}: {{ m.error }} ({{ label[m.target] or m.target }})</li>{% endfor %}</ul>{% endif %}
+{% if p.false_alarm_list %}<h3 style="margin-top:28px">False alarms</h3><ul>{% for m in p.false_alarm_list %}<li>{{ m.case_id }}, {{ m.stage }}: {{ m.change }} ({% for f in m.false_alarms %}{{ label[f.split(":")[0]] or f }}{{ ", " if not loop.last }}{% endfor %})</li>{% endfor %}</ul>{% endif %}
+</section>
+
+<section class="band">
+<h2>Speed and cost</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Calls</th><th>Failed</th><th>Typical time</th><th>Slowest 5%</th><th>Per minute of audio</th><th>Cost</th></tr></thead><tbody>
+{% for o in ops.values() %}<tr><td>{{ o.adapter }}</td><td>{{ o.calls }}</td><td>{{ o.failed_calls }}</td><td>{{ o.p50_s }} s</td><td>{{ o.p95_s }} s</td><td>{% if o.seconds_per_audio_minute %}{{ o.seconds_per_audio_minute }} s{% endif %}</td><td>${{ "%.2f"|format(o.cost_usd) }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note"><span>Measured on a shared 4-core cloud machine with no graphics card, while other jobs ran. Treat the times as rough.</span></p>
+</section>
+
+<section class="band panel" id="cases">
+<h2>The cases</h2>
+<div class="tabs" id="pick">{% for v in cases %}<button type="button" id="b-{{ v.case.id }}" data-case="{{ v.case.id }}" aria-pressed="false">{{ v.case.id }}</button>{% endfor %}</div>
+{% for v in cases %}{% set c = v.case %}
+<article id="{{ c.id }}">
+<h3>{{ c.title }}</h3>
+<p>{{ c.tests }} Correct outcome: <strong>{{ status[c.expected.status]|lower }}</strong>.</p>
+<div class="tabs">{% for run in v.runs %}<button type="button" id="b-{{ run.anchor }}" data-run="{{ run.anchor }}" aria-pressed="false">{{ run.model }}</button>{% endfor %}</div>
+{% for run in v.runs %}{% set k = run.packet %}
+<div class="run" id="{{ run.anchor }}">
+<p>Packet outcome: <strong>{{ status[k.status] }}</strong>{% if run.result.silent_critical %}, with <strong class="fail">{{ run.result.silent_critical|length }} silent critical error{{ "s" if run.result.silent_critical|length > 1 }}</strong>{% endif %}. Policy: {{ k.policy_id or "none found" }}.</p>
+{% if k.reasons %}<ul>{% for x in k.reasons %}<li>{% if x.slot %}{{ label[x.slot] }}: {% endif %}{{ reason[x.kind] }}</li>{% endfor %}</ul>{% endif %}
+<div class="two">
+<div>
+<div class="scroll"><table class="stack"><thead><tr><th>Fact</th><th>Correct</th><th>Speech</th><th>Scan</th><th>Extracted</th><th>Packet</th></tr></thead><tbody>
+{% for row in run.result.rows %}<tr><td>{{ label[row.slot] }}</td><td>{{ row.cells.packet.expected }}</td>{{ cell(row.cells.speech) }}{{ cell(row.cells.document) }}{{ cell(row.cells.extraction) }}{{ cell(row.cells.packet) }}</tr>
+{% endfor %}</tbody></table></div>
+</div>
+<div>
+<h3>Transcript</h3>
+{% if run.flags.confidence_available %}<p class="note">{{ run.flags.flagged_words }} of {{ run.flags.total_words }} words are below 70% confidence and marked.</p>{% else %}<p class="note">This model does not report word confidence.</p>{% endif %}
+<div class="text">{% for w in run.words %}{% if w.confidence is not none and w.confidence < 0.7 %}<mark id="{{ run.anchor }}-w{{ loop.index0 }}">{{ w.word }}</mark>{% else %}{{ w.word }}{% endif %} {% endfor %}</div>
+</div>
+</div>
+</div>
+{% endfor %}
+<div class="two">
+<div><h3>Scan</h3><img src="{{ c.id }}.png" alt="Synthetic referral form for {{ c.id }}" loading="lazy" width="1240" height="1000" style="height:auto;margin-top:8px"></div>
+<div><h3>Recording</h3><audio controls preload="none" src="{{ c.id }}.ogg"></audio><h3>Policy check</h3><ul>{% for x in (v.runs[0].packet.criteria if v.runs else []) %}<li>{{ x.text }} <strong>{{ "Met" if x.met else ("Not enough evidence" if x.met is none else "Not met") }}</strong></li>{% endfor %}</ul><p class="note">Shown for {{ v.runs[0].model if v.runs else "" }}.</p></div>
+</div>
+</article>
+{% endfor %}
+</section>
+
+<script>{
+const arts=[...document.querySelectorAll('article')];
+const press=(list,on)=>list.forEach(b=>b.setAttribute('aria-pressed',b===on));
+function run(art,id){const rs=[...art.querySelectorAll('.run')],r=rs.find(x=>x.id===id)||rs[0];if(!r)return;rs.forEach(x=>x.hidden=x!==r);const bs=[...art.querySelectorAll('[data-run]')];press(bs,bs.find(b=>b.dataset.run===r.id))}
+function show(id){const el=id?document.getElementById(id):null,art=el?.closest('article')||(el?.tagName==='ARTICLE'?el:null)||arts[0];arts.forEach(a=>a.hidden=a!==art);const bs=[...document.querySelectorAll('[data-case]')];press(bs,bs.find(b=>b.dataset.case===art.id));run(art,el?.closest('.run')?.id);return el}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.case)show(b.dataset.case);if(b.dataset.run)run(b.closest('article'),b.dataset.run)});
+const go=()=>{const el=show(location.hash.slice(1));if(el?.closest('article'))el.scrollIntoView({block:'center'})};
+addEventListener('hashchange',go);go();
+}</script>
+</body>
+</html>

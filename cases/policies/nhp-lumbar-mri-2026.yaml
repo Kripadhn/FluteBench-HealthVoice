@@ -1,0 +1,25 @@
+id: nhp-lumbar-mri-2026
+payer: Northfield Health Plan
+title: Lumbar spine MRI, outpatient, advanced imaging policy
+note: Synthetic policy written for testing. Northfield Health Plan does not exist.
+effective_from: "2026-07-01"
+effective_to: null
+criteria:
+  - id: C1
+    text: Low back or leg pain has lasted at least 6 weeks.
+    rule: {type: min_weeks, slot: symptom_duration, weeks: 6}
+  - id: C2
+    text: A medication trial of at least 6 weeks is documented with drug and dose.
+    rule: {type: min_weeks, slot: drug_duration, weeks: 6, also: [drug, dose]}
+  - id: C3
+    text: Physical therapy of at least 6 weeks is documented.
+    rule: {type: min_weeks, slot: therapy_duration, weeks: 6, also: [therapy]}
+  - id: C4
+    text: The examination records a positive straight leg raise.
+    rule: {type: equals, slot: straight_leg_raise, value: positive}
+  - id: C5
+    text: No lumbar MRI has been done in the past 12 months.
+    rule: {type: equals, slot: prior_mri, value: absent}
+red_flags:
+  - text: New loss of bladder control goes to a clinician at once.
+    rule: {type: equals, slot: bladder_symptoms, value: present}

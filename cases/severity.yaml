@@ -1,0 +1,22 @@
+# DRAFT. No clinician has reviewed these rules yet.
+# One critical error fails the case. Scores are never averaged across severities.
+clinically_reviewed: false
+critical:
+  - patient_name
+  - date_of_birth
+  - member_id
+  - service
+  - symptom_side
+  - drug
+  - dose
+  - route
+  - frequency
+  - allergy
+  - bladder_symptoms
+  - prior_mri
+  - straight_leg_raise
+major:
+  - symptom_duration
+  - drug_duration
+  - therapy
+  - therapy_duration

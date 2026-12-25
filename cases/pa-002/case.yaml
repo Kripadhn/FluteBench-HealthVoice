@@ -1,0 +1,56 @@
+id: pa-002
+title: "Dose stated only in speech"
+origin: synthetic
+tests: "Fifteen sounds like fifty, and no scan is there to contradict it."
+payer: Northfield Health Plan
+request_date: "2026-11-16"
+voices: {clinician: 120, patient: 45}
+expected:
+  status: ready
+  policy: nhp-lumbar-mri-2026
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: "Daniel Foster"
+  date_of_birth: "1965-09-02"
+  member_id: "NH8830417"
+  service: "lumbar MRI"
+  symptom_side: "right"
+  symptom_duration: "12 weeks"
+  drug: "meloxicam"
+  dose: "15 mg"
+  route: "oral"
+  frequency: "1/day"
+  drug_duration: "9 weeks"
+  therapy: "physical therapy"
+  therapy_duration: "6 weeks"
+  allergy: "none"
+  bladder_symptoms: "absent"
+  prior_mri: "absent"
+  straight_leg_raise: "positive"
+script:
+  - "C: Hello. Please confirm your name and date of birth for me."
+  - "P: My name is {patient_name|Daniel Foster}. I was born on {date_of_birth|September second, nineteen sixty five}."
+  - "C: How long has your back been hurting?"
+  - "P: The pain has been there for {symptom_duration|twelve weeks} now. It runs down my {symptom_side|right} leg when I stand."
+  - "C: Which medicine did you try?"
+  - "P: I was on {drug|meloxicam}, {dose|fifteen milligrams}, {route|by mouth}, {frequency|once a day}, for {drug_duration|nine weeks}."
+  - "C: Did you see a therapist as well?"
+  - "P: I went to {therapy|physical therapy} for {therapy_duration|six weeks}, two visits every week."
+  - "C: Any drug allergies?"
+  - "P: {allergy|No, I have no drug allergies}."
+  - "C: Any change in bladder control?"
+  - "P: {bladder_symptoms|My bladder is fine, no problems at all}."
+  - "C: Any earlier imaging?"
+  - "P: I had an x-ray in spring, but {prior_mri|I have not had an MRI}."
+  - "C: Your {straight_leg_raise|straight leg raise is positive} today. I am ordering an {service|MRI of the lumbar spine}."
+document:
+  - "IMAGING REFERRAL FORM"
+  - "Payer: Northfield Health Plan"
+  - "Patient: {patient_name|Daniel Foster}"
+  - "Date of birth: {date_of_birth|09/02/1965}"
+  - "Member ID: {member_id|NH8830417}"
+  - "Requested service: {service|MRI of the lumbar spine without contrast}"
+  - "Conservative care: {therapy|Physical therapy}"
+  - "Therapy duration: {therapy_duration|6 weeks}"
+  - "Signed: J. Example, MD (synthetic record)"

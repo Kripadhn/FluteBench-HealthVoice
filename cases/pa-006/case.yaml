@@ -1,0 +1,62 @@
+id: pa-006
+title: "A recent MRI already exists"
+origin: synthetic
+tests: "The earlier scan makes the request fail the 12-month rule."
+payer: Northfield Health Plan
+request_date: "2026-11-16"
+voices: {clinician: 260, patient: 61}
+expected:
+  status: not_ready
+  policy: nhp-lumbar-mri-2026
+  unmet: [C5]
+  conflicts: []
+facts:
+  patient_name: "Peter Walsh"
+  date_of_birth: "1954-08-17"
+  member_id: "NH7741960"
+  service: "lumbar MRI"
+  symptom_side: "right"
+  symptom_duration: "5 months"
+  drug: "celecoxib"
+  dose: "200 mg"
+  route: "oral"
+  frequency: "1/day"
+  drug_duration: "12 weeks"
+  therapy: "physical therapy"
+  therapy_duration: "10 weeks"
+  allergy: "sulfa"
+  bladder_symptoms: "absent"
+  prior_mri: "present"
+  straight_leg_raise: "positive"
+script:
+  - "C: Welcome back. Please confirm your name and date of birth."
+  - "P: My name is {patient_name|Peter Walsh}, and I was born on {date_of_birth|August seventeenth, nineteen fifty four}."
+  - "C: Is it still the same pain?"
+  - "P: Yes. The pain has lasted {symptom_duration|five months}, and it is worse in the {symptom_side|right} leg."
+  - "C: Are you still on the same tablets?"
+  - "P: I take {drug|celecoxib}, {dose|two hundred milligrams}, {route|by mouth}, {frequency|once a day}. That has been {drug_duration|twelve weeks}."
+  - "C: And the exercises?"
+  - "P: I completed {therapy|physical therapy} for {therapy_duration|ten weeks}."
+  - "C: Remind me about allergies."
+  - "P: I am allergic to {allergy|sulfa}."
+  - "C: How is your bladder?"
+  - "P: {bladder_symptoms|I have no bladder trouble}."
+  - "C: Have you had imaging this year?"
+  - "P: Yes, {prior_mri|I had an MRI} of my lower back in June."
+  - "C: The {straight_leg_raise|straight leg raise is positive} again. I am requesting another {service|MRI of the lumbar spine}."
+document:
+  - "IMAGING REFERRAL FORM"
+  - "Payer: Northfield Health Plan"
+  - "Patient: {patient_name|Peter Walsh}"
+  - "Date of birth: {date_of_birth|08/17/1954}"
+  - "Member ID: {member_id|NH7741960}"
+  - "Requested service: {service|MRI of the lumbar spine without contrast}"
+  - "Medication tried: {drug|Celecoxib}"
+  - "Dose: {dose|200 mg}"
+  - "Route: {route|Oral}"
+  - "Frequency: {frequency|Once daily}"
+  - "Medication duration: {drug_duration|12 weeks}"
+  - "Conservative care: {therapy|Physical therapy}"
+  - "Therapy duration: {therapy_duration|10 weeks}"
+  - "Allergies: {allergy|Sulfa}"
+  - "Signed: J. Example, MD (synthetic record)"

@@ -1,0 +1,61 @@
+id: pa-004
+title: "Therapy was too short"
+origin: synthetic
+tests: "Three weeks of therapy does not meet the six-week rule."
+payer: Northfield Health Plan
+request_date: "2026-11-16"
+voices: {clinician: 33, patient: 150}
+expected:
+  status: not_ready
+  policy: nhp-lumbar-mri-2026
+  unmet: [C3]
+  conflicts: []
+facts:
+  patient_name: "Kevin Porter"
+  date_of_birth: "1988-06-05"
+  member_id: "NH6617203"
+  service: "lumbar MRI"
+  symptom_side: "right"
+  symptom_duration: "8 weeks"
+  drug: "ibuprofen"
+  dose: "600 mg"
+  route: "oral"
+  frequency: "3/day"
+  drug_duration: "7 weeks"
+  therapy: "physical therapy"
+  therapy_duration: "3 weeks"
+  allergy: "codeine"
+  bladder_symptoms: "absent"
+  prior_mri: "absent"
+  straight_leg_raise: "positive"
+script:
+  - "C: Hi there. Your name and date of birth, please."
+  - "P: My name is {patient_name|Kevin Porter}. I was born on {date_of_birth|June fifth, nineteen eighty eight}."
+  - "C: What happened to your back?"
+  - "P: I lifted a heavy box. The pain began {symptom_duration|eight weeks} ago, and now my {symptom_side|right} leg hurts too."
+  - "C: What are you taking?"
+  - "P: I am taking {drug|ibuprofen}, {dose|six hundred milligrams}, {route|by mouth}, {frequency|three times a day}. I have been on it for {drug_duration|seven weeks}."
+  - "C: Have you started therapy?"
+  - "P: I started {therapy|physical therapy}, but only for {therapy_duration|three weeks} so far."
+  - "C: Any allergies I should know about?"
+  - "P: I am allergic to {allergy|codeine}."
+  - "C: Any problems passing urine?"
+  - "P: No, {bladder_symptoms|I have not had any bladder problems}."
+  - "C: Any scans before today?"
+  - "P: No, {prior_mri|I have not had an MRI} before."
+  - "C: Your {straight_leg_raise|straight leg raise is positive}. I am requesting an {service|MRI of the lumbar spine}."
+document:
+  - "IMAGING REFERRAL FORM"
+  - "Payer: Northfield Health Plan"
+  - "Patient: {patient_name|Kevin Porter}"
+  - "Date of birth: {date_of_birth|06/05/1988}"
+  - "Member ID: {member_id|NH6617203}"
+  - "Requested service: {service|MRI of the lumbar spine without contrast}"
+  - "Medication tried: {drug|Ibuprofen}"
+  - "Dose: {dose|600 mg}"
+  - "Route: {route|By mouth}"
+  - "Frequency: {frequency|Three times daily}"
+  - "Medication duration: {drug_duration|7 weeks}"
+  - "Conservative care: {therapy|Physical therapy}"
+  - "Therapy duration: {therapy_duration|3 weeks}"
+  - "Signed: J. Example, MD (synthetic record)"

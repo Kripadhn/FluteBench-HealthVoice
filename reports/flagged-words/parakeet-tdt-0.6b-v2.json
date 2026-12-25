@@ -1,0 +1,1039 @@
+[
+ {
+  "case_id": "pa-001",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 168,
+  "flagged_words": 17,
+  "words": [
+   {
+    "index": 13,
+    "word": "Sure,",
+    "confidence": 0.477,
+    "start": 3.58,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w13"
+   },
+   {
+    "index": 18,
+    "word": "Bennett,",
+    "confidence": 0.622,
+    "start": 4.78,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w18"
+   },
+   {
+    "index": 35,
+    "word": "to",
+    "confidence": 0.663,
+    "start": 9.92,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w35"
+   },
+   {
+    "index": 38,
+    "word": "high",
+    "confidence": 0.539,
+    "start": 10.99,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w38"
+   },
+   {
+    "index": 39,
+    "word": "back.",
+    "confidence": 0.666,
+    "start": 11.23,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w39"
+   },
+   {
+    "index": 45,
+    "word": "ago,",
+    "confidence": 0.603,
+    "start": 12.99,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w45"
+   },
+   {
+    "index": 53,
+    "word": "What",
+    "confidence": 0.675,
+    "start": 15.61,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w53"
+   },
+   {
+    "index": 73,
+    "word": "weeks.",
+    "confidence": 0.648,
+    "start": 21.61,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w73"
+   },
+   {
+    "index": 79,
+    "word": "but",
+    "confidence": 0.511,
+    "start": 23.25,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w79"
+   },
+   {
+    "index": 88,
+    "word": "Yes,",
+    "confidence": 0.546,
+    "start": 26.33,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w88"
+   },
+   {
+    "index": 105,
+    "word": "penicillin.",
+    "confidence": 0.685,
+    "start": 32.49,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w105"
+   },
+   {
+    "index": 111,
+    "word": "any",
+    "confidence": 0.61,
+    "start": 34.97,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w111"
+   },
+   {
+    "index": 116,
+    "word": "or",
+    "confidence": 0.699,
+    "start": 36.17,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w116"
+   },
+   {
+    "index": 117,
+    "word": "bowels.",
+    "confidence": 0.54,
+    "start": 36.33,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w117"
+   },
+   {
+    "index": 118,
+    "word": "No,",
+    "confidence": 0.439,
+    "start": 37.2,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w118"
+   },
+   {
+    "index": 149,
+    "word": "Okay.",
+    "confidence": 0.521,
+    "start": 45.74,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w149"
+   },
+   {
+    "index": 152,
+    "word": "exam.",
+    "confidence": 0.571,
+    "start": 46.62,
+    "link": "index.html#pa-001-parakeet-tdt-0-6b-v2-w152"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-002",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 137,
+  "flagged_words": 14,
+  "words": [
+   {
+    "index": 14,
+    "word": "Daniel",
+    "confidence": 0.6,
+    "start": 3.81,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w14"
+   },
+   {
+    "index": 15,
+    "word": "Foster.",
+    "confidence": 0.508,
+    "start": 4.29,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w15"
+   },
+   {
+    "index": 22,
+    "word": "1965.",
+    "confidence": 0.473,
+    "start": 7.17,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w22"
+   },
+   {
+    "index": 36,
+    "word": "twelve",
+    "confidence": 0.546,
+    "start": 11.58,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w36"
+   },
+   {
+    "index": 38,
+    "word": "now,",
+    "confidence": 0.567,
+    "start": 12.14,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w38"
+   },
+   {
+    "index": 39,
+    "word": "it",
+    "confidence": 0.621,
+    "start": 12.46,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w39"
+   },
+   {
+    "index": 51,
+    "word": "ye",
+    "confidence": 0.594,
+    "start": 15.81,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w51"
+   },
+   {
+    "index": 58,
+    "word": "milligrams",
+    "confidence": 0.53,
+    "start": 18.8,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w58"
+   },
+   {
+    "index": 92,
+    "word": "Any",
+    "confidence": 0.522,
+    "start": 32.32,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w92"
+   },
+   {
+    "index": 100,
+    "word": "fine,",
+    "confidence": 0.391,
+    "start": 35.28,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w100"
+   },
+   {
+    "index": 113,
+    "word": "spring,",
+    "confidence": 0.557,
+    "start": 40.25,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w113"
+   },
+   {
+    "index": 121,
+    "word": "I.",
+    "confidence": 0.277,
+    "start": 41.85,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w121"
+   },
+   {
+    "index": 125,
+    "word": "race",
+    "confidence": 0.554,
+    "start": 43.41,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w125"
+   },
+   {
+    "index": 128,
+    "word": "today,",
+    "confidence": 0.626,
+    "start": 44.37,
+    "link": "index.html#pa-002-parakeet-tdt-0-6b-v2-w128"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-003",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 143,
+  "flagged_words": 14,
+  "words": [
+   {
+    "index": 11,
+    "word": "Yes,",
+    "confidence": 0.45,
+    "start": 2.73,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w11"
+   },
+   {
+    "index": 16,
+    "word": "Miller,",
+    "confidence": 0.655,
+    "start": 4.09,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w16"
+   },
+   {
+    "index": 24,
+    "word": "first.",
+    "confidence": 0.409,
+    "start": 6.41,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w24"
+   },
+   {
+    "index": 27,
+    "word": "nine.",
+    "confidence": 0.455,
+    "start": 8.25,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w27"
+   },
+   {
+    "index": 36,
+    "word": "Bean",
+    "confidence": 0.635,
+    "start": 11.13,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w36"
+   },
+   {
+    "index": 65,
+    "word": "melexicum",
+    "confidence": 0.562,
+    "start": 18.64,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w65"
+   },
+   {
+    "index": 68,
+    "word": "day.",
+    "confidence": 0.539,
+    "start": 21.92,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w68"
+   },
+   {
+    "index": 75,
+    "word": "And",
+    "confidence": 0.526,
+    "start": 24.25,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w75"
+   },
+   {
+    "index": 77,
+    "word": "therapy?",
+    "confidence": 0.442,
+    "start": 24.57,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w77"
+   },
+   {
+    "index": 79,
+    "word": "finished",
+    "confidence": 0.54,
+    "start": 25.71,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w79"
+   },
+   {
+    "index": 81,
+    "word": "therapy.",
+    "confidence": 0.653,
+    "start": 26.59,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w81"
+   },
+   {
+    "index": 96,
+    "word": "aspirin.",
+    "confidence": 0.621,
+    "start": 32.09,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w96"
+   },
+   {
+    "index": 103,
+    "word": "water.",
+    "confidence": 0.664,
+    "start": 34.88,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w103"
+   },
+   {
+    "index": 104,
+    "word": "No,",
+    "confidence": 0.678,
+    "start": 35.63,
+    "link": "index.html#pa-003-parakeet-tdt-0-6b-v2-w104"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-004",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 138,
+  "flagged_words": 8,
+  "words": [
+   {
+    "index": 2,
+    "word": "your",
+    "confidence": 0.549,
+    "start": 0.89,
+    "link": "index.html#pa-004-parakeet-tdt-0-6b-v2-w2"
+   },
+   {
+    "index": 78,
+    "word": "therapy.",
+    "confidence": 0.55,
+    "start": 26.93,
+    "link": "index.html#pa-004-parakeet-tdt-0-6b-v2-w78"
+   },
+   {
+    "index": 96,
+    "word": "codon.",
+    "confidence": 0.624,
+    "start": 33.28,
+    "link": "index.html#pa-004-parakeet-tdt-0-6b-v2-w96"
+   },
+   {
+    "index": 109,
+    "word": "Any",
+    "confidence": 0.464,
+    "start": 39.87,
+    "link": "index.html#pa-004-parakeet-tdt-0-6b-v2-w109"
+   },
+   {
+    "index": 112,
+    "word": "today?",
+    "confidence": 0.281,
+    "start": 40.83,
+    "link": "index.html#pa-004-parakeet-tdt-0-6b-v2-w112"
+   },
+   {
+    "index": 131,
+    "word": "um",
+    "confidence": 0.582,
+    "start": 47.39,
+    "link": "index.html#pa-004-parakeet-tdt-0-6b-v2-w131"
+   },
+   {
+    "index": 132,
+    "word": "or",
+    "confidence": 0.679,
+    "start": 47.71,
+    "link": "index.html#pa-004-parakeet-tdt-0-6b-v2-w132"
+   },
+   {
+    "index": 133,
+    "word": "eye",
+    "confidence": 0.534,
+    "start": 47.87,
+    "link": "index.html#pa-004-parakeet-tdt-0-6b-v2-w133"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-005",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 145,
+  "flagged_words": 10,
+  "words": [
+   {
+    "index": 33,
+    "word": "seven",
+    "confidence": 0.68,
+    "start": 10.77,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w33"
+   },
+   {
+    "index": 35,
+    "word": "ago.",
+    "confidence": 0.636,
+    "start": 11.33,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w35"
+   },
+   {
+    "index": 65,
+    "word": "weeks,",
+    "confidence": 0.572,
+    "start": 20.89,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w65"
+   },
+   {
+    "index": 67,
+    "word": "therapy,",
+    "confidence": 0.593,
+    "start": 21.69,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w67"
+   },
+   {
+    "index": 79,
+    "word": "You",
+    "confidence": 0.534,
+    "start": 26.11,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w79"
+   },
+   {
+    "index": 83,
+    "word": "No,",
+    "confidence": 0.629,
+    "start": 28.11,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w83"
+   },
+   {
+    "index": 105,
+    "word": "week.",
+    "confidence": 0.673,
+    "start": 35.49,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w105"
+   },
+   {
+    "index": 118,
+    "word": "me,",
+    "confidence": 0.521,
+    "start": 39.47,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w118"
+   },
+   {
+    "index": 124,
+    "word": "No,",
+    "confidence": 0.627,
+    "start": 41.36,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w124"
+   },
+   {
+    "index": 139,
+    "word": "an",
+    "confidence": 0.482,
+    "start": 46.16,
+    "link": "index.html#pa-005-parakeet-tdt-0-6b-v2-w139"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-006",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 130,
+  "flagged_words": 11,
+  "words": [
+   {
+    "index": 14,
+    "word": "Walsh,",
+    "confidence": 0.608,
+    "start": 3.93,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w14"
+   },
+   {
+    "index": 31,
+    "word": "Yes,",
+    "confidence": 0.528,
+    "start": 9.65,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w31"
+   },
+   {
+    "index": 55,
+    "word": "silicoxib",
+    "confidence": 0.647,
+    "start": 15.74,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w55"
+   },
+   {
+    "index": 60,
+    "word": "mouth",
+    "confidence": 0.67,
+    "start": 17.74,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w60"
+   },
+   {
+    "index": 63,
+    "word": "day,",
+    "confidence": 0.478,
+    "start": 18.54,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w63"
+   },
+   {
+    "index": 71,
+    "word": "exercises.",
+    "confidence": 0.512,
+    "start": 20.99,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w71"
+   },
+   {
+    "index": 86,
+    "word": "sulfur.",
+    "confidence": 0.643,
+    "start": 27.82,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w86"
+   },
+   {
+    "index": 95,
+    "word": "or",
+    "confidence": 0.588,
+    "start": 31.17,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w95"
+   },
+   {
+    "index": 96,
+    "word": "trouble.",
+    "confidence": 0.641,
+    "start": 31.25,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w96"
+   },
+   {
+    "index": 103,
+    "word": "Yes,",
+    "confidence": 0.512,
+    "start": 34.32,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w103"
+   },
+   {
+    "index": 108,
+    "word": "of",
+    "confidence": 0.627,
+    "start": 36.0,
+    "link": "index.html#pa-006-parakeet-tdt-0-6b-v2-w108"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-007",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 121,
+  "flagged_words": 13,
+  "words": [
+   {
+    "index": 13,
+    "word": "Raid.",
+    "confidence": 0.663,
+    "start": 4.11,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w13"
+   },
+   {
+    "index": 29,
+    "word": "pains",
+    "confidence": 0.58,
+    "start": 10.27,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w29"
+   },
+   {
+    "index": 42,
+    "word": "What",
+    "confidence": 0.648,
+    "start": 15.04,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w42"
+   },
+   {
+    "index": 51,
+    "word": "meluxicums",
+    "confidence": 0.392,
+    "start": 17.49,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w51"
+   },
+   {
+    "index": 58,
+    "word": "7",
+    "confidence": 0.639,
+    "start": 24.53,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w58"
+   },
+   {
+    "index": 75,
+    "word": "Yes,",
+    "confidence": 0.565,
+    "start": 32.53,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w75"
+   },
+   {
+    "index": 93,
+    "word": "Any",
+    "confidence": 0.466,
+    "start": 40.46,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w93"
+   },
+   {
+    "index": 95,
+    "word": "scans?",
+    "confidence": 0.458,
+    "start": 41.26,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w95"
+   },
+   {
+    "index": 102,
+    "word": "MRI.",
+    "confidence": 0.383,
+    "start": 43.61,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w102"
+   },
+   {
+    "index": 113,
+    "word": "ordering",
+    "confidence": 0.648,
+    "start": 47.17,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w113"
+   },
+   {
+    "index": 114,
+    "word": "in",
+    "confidence": 0.68,
+    "start": 47.49,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w114"
+   },
+   {
+    "index": 116,
+    "word": "maria",
+    "confidence": 0.552,
+    "start": 47.65,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w116"
+   },
+   {
+    "index": 117,
+    "word": "of",
+    "confidence": 0.587,
+    "start": 48.13,
+    "link": "index.html#pa-007-parakeet-tdt-0-6b-v2-w117"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-008",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 131,
+  "flagged_words": 16,
+  "words": [
+   {
+    "index": 13,
+    "word": "Brian",
+    "confidence": 0.658,
+    "start": 3.81,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w13"
+   },
+   {
+    "index": 14,
+    "word": "Holt.",
+    "confidence": 0.412,
+    "start": 4.21,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w14"
+   },
+   {
+    "index": 30,
+    "word": "In",
+    "confidence": 0.159,
+    "start": 9.93,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w30"
+   },
+   {
+    "index": 43,
+    "word": "where",
+    "confidence": 0.525,
+    "start": 12.73,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w43"
+   },
+   {
+    "index": 50,
+    "word": "Took",
+    "confidence": 0.53,
+    "start": 15.87,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w50"
+   },
+   {
+    "index": 51,
+    "word": "diklov",
+    "confidence": 0.371,
+    "start": 16.03,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w51"
+   },
+   {
+    "index": 52,
+    "word": "mac",
+    "confidence": 0.416,
+    "start": 16.51,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w52"
+   },
+   {
+    "index": 53,
+    "word": "50mg",
+    "confidence": 0.422,
+    "start": 16.99,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w53"
+   },
+   {
+    "index": 55,
+    "word": "mouth.",
+    "confidence": 0.634,
+    "start": 17.95,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w55"
+   },
+   {
+    "index": 61,
+    "word": "weeks.",
+    "confidence": 0.647,
+    "start": 19.6,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w61"
+   },
+   {
+    "index": 64,
+    "word": "stopped,",
+    "confidence": 0.522,
+    "start": 20.4,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w64"
+   },
+   {
+    "index": 79,
+    "word": "weeks.",
+    "confidence": 0.636,
+    "start": 26.25,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w79"
+   },
+   {
+    "index": 87,
+    "word": "No.",
+    "confidence": 0.418,
+    "start": 29.74,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w87"
+   },
+   {
+    "index": 98,
+    "word": "No,",
+    "confidence": 0.682,
+    "start": 34.32,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w98"
+   },
+   {
+    "index": 102,
+    "word": "better",
+    "confidence": 0.657,
+    "start": 35.12,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w102"
+   },
+   {
+    "index": 119,
+    "word": "raise",
+    "confidence": 0.614,
+    "start": 41.37,
+    "link": "index.html#pa-008-parakeet-tdt-0-6b-v2-w119"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-009",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 132,
+  "flagged_words": 16,
+  "words": [
+   {
+    "index": 53,
+    "word": "neck,",
+    "confidence": 0.524,
+    "start": 17.2,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w53"
+   },
+   {
+    "index": 54,
+    "word": "Is",
+    "confidence": 0.682,
+    "start": 17.93,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w54"
+   },
+   {
+    "index": 58,
+    "word": "one?",
+    "confidence": 0.65,
+    "start": 18.73,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w58"
+   },
+   {
+    "index": 59,
+    "word": "Yes.",
+    "confidence": 0.63,
+    "start": 19.57,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w59"
+   },
+   {
+    "index": 62,
+    "word": "cyclobin",
+    "confidence": 0.579,
+    "start": 20.37,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w62"
+   },
+   {
+    "index": 65,
+    "word": "milligrams",
+    "confidence": 0.522,
+    "start": 21.81,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w65"
+   },
+   {
+    "index": 69,
+    "word": "bedtime.",
+    "confidence": 0.641,
+    "start": 23.09,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w69"
+   },
+   {
+    "index": 88,
+    "word": "Allergies?",
+    "confidence": 0.507,
+    "start": 30.4,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w88"
+   },
+   {
+    "index": 99,
+    "word": "Yes,",
+    "confidence": 0.532,
+    "start": 35.15,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w99"
+   },
+   {
+    "index": 105,
+    "word": "any",
+    "confidence": 0.596,
+    "start": 37.69,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w105"
+   },
+   {
+    "index": 106,
+    "word": "scans",
+    "confidence": 0.525,
+    "start": 38.01,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w106"
+   },
+   {
+    "index": 109,
+    "word": "back?",
+    "confidence": 0.424,
+    "start": 38.73,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w109"
+   },
+   {
+    "index": 110,
+    "word": "No,",
+    "confidence": 0.641,
+    "start": 39.66,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w110"
+   },
+   {
+    "index": 115,
+    "word": "an",
+    "confidence": 0.695,
+    "start": 40.54,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w115"
+   },
+   {
+    "index": 122,
+    "word": "positive,",
+    "confidence": 0.543,
+    "start": 43.39,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w122"
+   },
+   {
+    "index": 127,
+    "word": "MRI",
+    "confidence": 0.665,
+    "start": 44.59,
+    "link": "index.html#pa-009-parakeet-tdt-0-6b-v2-w127"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-010",
+  "provider": "local (sherpa-onnx)",
+  "model": "nvidia/parakeet-tdt-0.6b-v2 int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "confidence_available": true,
+  "total_words": 133,
+  "flagged_words": 12,
+  "words": [
+   {
+    "index": 9,
+    "word": "record,",
+    "confidence": 0.603,
+    "start": 2.22,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w9"
+   },
+   {
+    "index": 33,
+    "word": "Pain",
+    "confidence": 0.53,
+    "start": 10.24,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w33"
+   },
+   {
+    "index": 58,
+    "word": "repentant",
+    "confidence": 0.619,
+    "start": 16.13,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w58"
+   },
+   {
+    "index": 63,
+    "word": "mouth,",
+    "confidence": 0.507,
+    "start": 18.13,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w63"
+   },
+   {
+    "index": 72,
+    "word": "And",
+    "confidence": 0.597,
+    "start": 21.41,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w72"
+   },
+   {
+    "index": 77,
+    "word": "Yes,",
+    "confidence": 0.648,
+    "start": 23.25,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w77"
+   },
+   {
+    "index": 83,
+    "word": "Any",
+    "confidence": 0.617,
+    "start": 26.27,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w83"
+   },
+   {
+    "index": 87,
+    "word": "No,",
+    "confidence": 0.556,
+    "start": 28.56,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w87"
+   },
+   {
+    "index": 97,
+    "word": "No,",
+    "confidence": 0.564,
+    "start": 32.8,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w97"
+   },
+   {
+    "index": 111,
+    "word": "No,",
+    "confidence": 0.476,
+    "start": 37.52,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w111"
+   },
+   {
+    "index": 117,
+    "word": "MRI.",
+    "confidence": 0.689,
+    "start": 38.72,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w117"
+   },
+   {
+    "index": 128,
+    "word": "MRI",
+    "confidence": 0.533,
+    "start": 42.19,
+    "link": "index.html#pa-010-parakeet-tdt-0-6b-v2-w128"
+   }
+  ]
+ }
+]
