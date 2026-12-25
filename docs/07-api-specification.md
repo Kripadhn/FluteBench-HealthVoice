@@ -4,7 +4,7 @@
 
 | Command | What it does |
 |---|---|
-| `flutebench demo` | Scores, builds and serves the results page |
+| `flutebench demo` | Builds and serves the results page |
 | `flutebench review` | Opens the review screen. `--port`, `--workers`, `--data` |
 | `flutebench check` | Checks every case against its fact sheet |
 | `flutebench write-cases` | Writes the generated cases again from their fact sheets |

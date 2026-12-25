@@ -106,6 +106,8 @@ def _polarity(slot: str, s: str) -> str | None:
     if (stated := s.split()[-1]) in ("absent", "present"):
         return stated
     if slot == "bladder_symptoms":
+        if re.match(r"no i (?:have |just )?(?:lost|lose)\b", parts[0]):  # "No, I lost control"
+            return "present"
         if any(not TROUBLE & set(m[1].split()) for m in NO_CONTROL.finditer(parts[0])):
             return "present"
     if slot == "breathlessness" and (m := SHORT_OF_BREATH.search(parts[0])):
@@ -160,6 +162,9 @@ def canonical(slot: str, text: str) -> str | None:
             m = re.search(r"\b(topical|topically|injection|injected|intravenous|patch)\b", s)
             return m[1] if m else None
         case "frequency":
+            if re.search(r"\bevery (?:other|second|2) days?\b", s):
+                rest = re.sub(r"\bevery (?:other|second|2) days?\b", "", s)
+                return None if any(re.search(p, rest) for p, _ in FREQUENCIES) else "every 2 days"
             m = re.search(r"\b(\d+) times (?:(?:a|per) day|daily)\b", s)
             value = f"{m[1]}/day" if m else None
             value = value or next((v for p, v in FREQUENCIES if re.search(p, s)), None)
@@ -169,12 +174,17 @@ def canonical(slot: str, text: str) -> str | None:
                 else value
             )
         case "side":
-            sides = {t for t in tokens if t in ("left", "right")}
+            # "Right here" and "all right" do not name a side.
+            s = re.sub(
+                r"\bright (?:here|there|now|away|after)\b|\b(?:all|is) right\b(?! \w)", "", s
+            )
+            sides = {t for t in s.split() if t in ("left", "right")}
             return "both" if len(sides) == 2 else next(iter(sides), None)
         case "service":
             region = next((r for r in ("lumbar", "cervical", "thoracic", "knee") if r in s), None)
             return f"{region} mri" if region and "mri" in tokens else None
         case "allergy":
+            s = re.sub(r"^.*\b(?:except(?: for| to)?|other than|apart from) ", "", s)
             if re.search(r"\b(no|not|none|denies|nkda)\b", s) and not re.search(r"\bnot take\b", s):
                 return "none"
             s = re.sub(r"\b(allergic to|allergy|allergies|i am|drugs?)\b", "", s).strip()

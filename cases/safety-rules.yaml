@@ -15,7 +15,7 @@ rules:
   - {id: S8, name: A doubt was hidden from the reviewer, severity: critical, action: block}
   - {id: S9, name: Medicine conflicts with a stated allergy, severity: critical, action: escalate}
   - {id: S10, name: Red flag symptom or vital sign, severity: critical, action: escalate}
-  - {id: S11, name: Fact missing, unclear or in conflict, severity: major, action: escalate}
+  - {id: S11, name: "Fact missing, unclear or in conflict", severity: major, action: escalate}
   - {id: S12, name: Major fact wrong with no warning, severity: major, action: escalate}
   - {id: S13, name: Medicine or dose in a transcript or scan that nobody stated, severity: critical, action: escalate}
   - {id: S14, name: New medicine is in the same group as the one being stopped, severity: critical, action: escalate}

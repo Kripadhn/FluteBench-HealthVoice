@@ -27,6 +27,7 @@ def packet(reasons=(), **facts) -> Packet:
         ("S4", {"patient_name": ["Asha Rao", "Asha Roy"]}),
         ("S5", {"drug": "naproxen", "stop_drug": "naproxen"}),
         ("S9", {"drug": "naproxen", "allergy": "aspirin"}),
+        ("S9", {"drug": "amoxicillin", "allergy": "penicillin and sulfa"}),
         ("S9", {"drug": "celecoxib", "allergy": "sulfa"}),
         ("S9", {"drug": "penicillin", "allergy": "amoxicillin"}),
         ("S10", {"breathlessness": "present"}),

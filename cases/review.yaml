@@ -3,13 +3,14 @@
 - reviewer_type: ai
   reviewer: Claude Sonnet, given only the files. The rules were written with Claude Opus.
   date: "2026-12-25"
-  rules_sha256: 4a9e992a1a88a1afdd4e9517984303540ddfed50c86a9fd2e7683aa10876141d
+  rules_sha256: 6feaaf4f980a55fa1c35a702d8d301a91a62b04116ea66df5641c76db99103c6
   outcome: changes requested
   summary: >-
-    Third of three reviews. It called the rule files a reasonable draft for a clinician. The
-    changes it asked for were in how the program reads wordings, and each is now fixed and has
-    a test. It has not read the program again since then.
+    Fourth of four reviews. The rule files are consistent and every rule is read as written. The
+    changes it asked for were in how the program reads seven wordings, such as "seven fifty
+    milligrams". Each is now fixed and has a test. It has not read the program again since then.
   concerns:
+    - "For a clinician: whether heart rate and oxygen saturation need limits too."
     - "For a clinician: whether a penicillin allergy should also cover cephalexin."
     - "For a clinician: whether an opioid allergy should cover other opioids, including fentanyl."
     - "For a clinician: whether a sulfa allergy should cover celecoxib."

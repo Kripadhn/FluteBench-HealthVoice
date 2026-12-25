@@ -83,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--condition", default="clean")
     sub.add_parser("gate", help="score, then fail if any release check fails")
     sub.add_parser("report", help="build the results page")
-    d = sub.add_parser("demo", help="score, build the page and serve it")
+    d = sub.add_parser("demo", help="build the results page and serve it")
     d.add_argument("--port", type=int, default=8000)
     d.add_argument("--host", default="127.0.0.1")
     r = sub.add_parser("review", help="open the review screen on this computer")
@@ -170,12 +170,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command in ("report", "demo"):
         from .report import build
 
-        results = (
-            _score(args.run)
-            if args.command == "demo"
-            else json.loads(RESULTS.read_text(encoding="utf-8"))
-        )
-        print(build(args.run, results, SITE))
+        # `gate` scores the saved outputs again, and CI fails if the saved results differ.
+        print(build(args.run, json.loads(RESULTS.read_text(encoding="utf-8")), SITE))
         if args.command == "demo":
             print(f"Open http://localhost:{args.port} (Ctrl+C stops it)", flush=True)
             handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=SITE)

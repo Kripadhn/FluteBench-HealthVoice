@@ -56,7 +56,8 @@ def document_hits(packet) -> list[Hit]:
         hits.append(Hit(rule="S5", about="drug"))
     elif any(drugs & group and stopped & group for group in GROUPS):
         hits.append(Hit(rule="S14", about="drug"))
-    covered = {d for a in values.get("allergy", ()) for d in ALLERGY_COVERS.get(a, {a})}
+    allergies = {a for v in values.get("allergy", ()) for a in v.split(" and ")}
+    covered = {d for a in allergies for d in ALLERGY_COVERS.get(a, {a})}
     if drugs & covered:
         hits.append(Hit(rule="S9", about="drug"))
 

@@ -30,6 +30,7 @@ ROUTE = {
     r"injection": "injection",
 }
 FREQUENCY = {
+    r"every (?:other|second|2) days?": "every other day",
     r"(?:4 times|four times) (?:a|per) day|(?:4|four) times daily": "4 times a day",
     r"(?:3 times|three times) (?:a|per) day|(?:3|three) times daily": "3 times a day",
     r"(?:twice|2 times) (?:a|per) day|(?:twice|2 times) daily": "twice a day",
@@ -95,6 +96,21 @@ def _lookup(table: dict[str, str], s: str) -> list[tuple[str, str]]:
     return []
 
 
+def _frequency(s: str) -> list[tuple[str, str]]:
+    """How often. "Twice a day every other day" has no single answer, so it gives none."""
+    found = _lookup(FREQUENCY, s)
+    if (
+        found
+        and found[0][0] == "every other day"
+        and _lookup(FREQUENCY, s.replace(found[0][1], ""))
+    ):
+        return []
+    return found
+
+
+EXCEPTION = re.compile(r"\b(?:except|other than|apart from)\b")
+
+
 def _cannot_control(clause: str) -> bool:
     """ "I cannot control it" is a problem. "I have not lost control" and "no trouble" are not."""
     hits = re.finditer(
@@ -102,6 +118,8 @@ def _cannot_control(clause: str) -> bool:
         r"have no|without)(.*?)\b(?:control|hold)\b",
         clause,
     )
+    if re.match(r"no i (?:have |just )?(?:lost|lose)\b", clause):  # "No, I lost control"
+        return True
     return any(
         not re.search(r"\b(?:los[st]\w*|trouble|problems?|issues?|diff\w+)\b", m[1]) for m in hits
     )
@@ -225,7 +243,7 @@ def extract_speech(t: Transcript, threshold: float = 0.7) -> Extraction:
                 corrected.add("dose")
             for value, surface in _lookup(ROUTE, n):
                 add("route", value, surface, s)
-            for value, surface in _lookup(FREQUENCY, n):
+            for value, surface in _frequency(n):
                 add("frequency", value + _as_needed(n), surface, s)
             if _as_needed(n) and not _lookup(FREQUENCY, n) and "frequency" in found:
                 last = found["frequency"][-1]  # "Twice a day. Only if needed."
@@ -248,6 +266,8 @@ def extract_speech(t: Transcript, threshold: float = 0.7) -> Extraction:
                 n,
             ):
                 several.add("allergy")  # one field cannot hold two, so a person must look
+            elif EXCEPTION.search(n):
+                several.add("allergy")  # "No allergies except to penicillin."
             elif re.search(r"\bno (?:drug |known )?allerg", n):
                 add("allergy", "none", "no allergies", s)
             elif m := re.search(r"\b([a-z]+) i am allergic to that\b", n) or re.search(
@@ -401,12 +421,14 @@ def read_value(slot: str, s: str) -> str | None:
         case "route":
             return next((v for v, _ in _lookup(ROUTE, s)), None)
         case "frequency":
-            return next((v + _as_needed(s) for v, _ in _lookup(FREQUENCY, s)), None)
+            return next((v + _as_needed(s) for v, _ in _frequency(s)), None)
         case "drug" | "stop_drug":
             return next((w for w in s.split() if w in DRUGS), None)
         case "therapy":
             return "physical therapy" if "physical therapy" in s else None
         case "allergy":
+            if EXCEPTION.search(s):
+                return None
             if NEGATION.search(s):
                 return "none"
             words = re.sub(r"\b(?:i am|allerg\w+|to|drugs?|yes)\b", "", s).split()

@@ -10,9 +10,10 @@ from flutebench.cases import CASES, Case
 from flutebench.runner import RUN
 from flutebench.scoring import PERFECT, Bench, compare, from_text, lower_bound, perfect
 from fluteeval.ledger import read_text
-from flutepipe.extract import extract_speech, read_yes_no
+from flutepipe.extract import extract_speech, read_value, read_yes_no
 from flutepipe.extract_llm import merge, read_answers
 from flutepipe.policy import load_policies, retrieve
+from flutescribe.normalize import normalize
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 bench = Bench(RUN)
@@ -165,3 +166,14 @@ def test_the_model_reader_understands_yes_and_no():
 def test_answers_without_item_names_are_not_used():
     t = perfect(cases["dc-001"], "speech")
     assert not read_answers(t, ["drug", "dose"], "prednisone\n5 mg").facts
+
+
+def test_wordings_that_the_reader_must_not_simplify():
+    def value(slot, text):
+        return read_value(slot, " ".join(normalize(text)))
+
+    assert value("allergy", "I'm not allergic to anything except penicillin") is None
+    assert value("frequency", "twice a day every other day") is None
+    assert value("frequency", "every other day") == "every other day"
+    assert value("dose", "seven fifty milligrams") == "750 mg"
+    assert read_yes_no("bladder_symptoms", "No, I lost control of my bladder.") == "present"
