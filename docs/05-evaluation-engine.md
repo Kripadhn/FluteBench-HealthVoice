@@ -32,7 +32,7 @@ They are reported apart. The unit is a whole case, because errors in one recordi
 
 ## Locked cases
 
-They were first scored with perfect text, before any change was made because of them. The evaluator read every fact correctly in the new wording. The rules extractor found 142 of 310 facts (46%), and no document was wrongly marked ready. That total led to the local-model extractor. The model was then adjusted on the development cases only. So the locked cases have influenced one design choice, and never a rule or a wording.
+They were first scored with perfect text, before any change was made because of them. The evaluator read every fact correctly in the new wording. The rules extractor found 142 of 310 facts (46%), and no document was wrongly marked ready. That total led to the local-model extractor. The model was then adjusted on the development cases only. So the locked cases have influenced one design choice, and never a rule or a wording. After that the readers were changed once more, for wordings that an AI review of the rules found, before the locked recordings were scored.
 
 ## AI review
 
