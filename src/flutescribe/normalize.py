@@ -26,6 +26,7 @@ UNITS = {
     "microgram": "mcg", "micrograms": "mcg", "ug": "mcg",
     "milliliter": "ml", "milliliters": "ml", "gram": "g", "grams": "g",
 }  # fmt: skip
+PILLS = {"tablet", "tablets", "capsule", "capsules", "pill", "pills"}
 MONTH_NAMES = (
     "january february march april may june july august september october november december"
 ).split()
@@ -54,7 +55,11 @@ def _merge_numbers(tokens: list[str]) -> list[str]:
             i += 1
             continue
         value, i = _read_below_100(tokens, i)
-        if i < len(tokens) and tokens[i] == "hundred":
+        if t in ONES and 1 <= value < 19 and _is_short_hundreds(tokens, i, out):
+            # "one ninety" is 190, "seven fifty" is 750 and "one oh five" is 105.
+            rest, i = _read_below_100(tokens, i + (tokens[i] == "oh"))
+            value = value * 100 + rest
+        elif i < len(tokens) and tokens[i] == "hundred":
             value, i = value * 100, i + 1
             j = i + 1 if i < len(tokens) and tokens[i] == "and" else i
             if j < len(tokens) and (tokens[j] in ONES or tokens[j] in TENS):
@@ -73,6 +78,20 @@ def _merge_numbers(tokens: list[str]) -> list[str]:
         else:
             out.append(str(value))
     return out
+
+
+def _is_short_hundreds(tokens: list[str], i: int, before: list[str]) -> bool:
+    """Whether the number goes on, as in "seven" + "fifty". Not in "march five nineteen eighty"
+    (a day and a year) or "one fifty mg tablet" (one tablet of 50 mg)."""
+    if i >= len(tokens) or (before and before[-1] in MONTH_NAMES):
+        return False
+    if tokens[i] == "oh":
+        return i + 1 < len(tokens) and 1 <= ONES.get(tokens[i + 1], 0) <= 9
+    if not _starts_two_digits(tokens[i]):
+        return False
+    _, end = _read_below_100(tokens, i)
+    return not (tokens[end : end + 1] and tokens[end] in UNITS.values()
+                and tokens[end + 1 : end + 2] and tokens[end + 1] in PILLS)  # fmt: skip
 
 
 def _starts_two_digits(t: str) -> bool:
@@ -99,6 +118,7 @@ def normalize(text: str) -> list[str]:
         s = re.sub(pattern, new, s)
     s = re.sub(r"\b(?:[a-z]\.){2,}", lambda m: m[0].replace(".", ""), s)  # p.o. -> po
     s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)  # 1,000 -> 1000
+    s = re.sub(r"(?:(?<=\s)|^)\.(?=\d)", "0.", s)  # ".5 mg" is not 5 mg
     s = re.sub(r"(\d)(mg|mcg|ml|g|milligrams?|micrograms?)\b", r"\1 \2", s)  # 500mg -> 500 mg
     s = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b", r"\1", s)
     s = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", s)  # keep only decimal points

@@ -1,0 +1,13 @@
+# An allergy to the name on the left is taken to cover the medicines on the right.
+# DRAFT, and deliberately wide: a match only sends the document to a person. Related reactions
+# between opioids, and between sulfa medicines and celecoxib, are for a clinician to settle.
+penicillin: [penicillin, amoxicillin, ampicillin]
+amoxicillin: [penicillin, amoxicillin, ampicillin]
+sulfa: [sulfamethoxazole, celecoxib]
+aspirin: &nsaid [aspirin, celecoxib, diclofenac, etodolac, ibuprofen, indomethacin, ketorolac,
+  meloxicam, nabumetone, naproxen]
+nsaid: *nsaid
+ibuprofen: *nsaid
+naproxen: *nsaid
+codeine: &opioid [codeine, morphine, hydrocodone, oxycodone, tramadol]
+opioid: *opioid

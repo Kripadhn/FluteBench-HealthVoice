@@ -3,6 +3,7 @@
 import json
 import re
 from collections import defaultdict
+from math import comb
 from pathlib import Path
 
 import jiwer
@@ -10,37 +11,41 @@ import numpy as np
 import yaml
 
 from fluteeval import planted
-from fluteeval.facts import CLINICALLY_REVIEWED, SEVERITY
+from fluteeval.facts import SEVERITY
 from fluteeval.ledger import Evaluation, evaluate, read_text
+from fluteeval.safety import decide
 from fluteguard.redact import measure_redaction
-from flutepipe.packet import Evidence, Packet
+from flutepipe.packet import WORKFLOWS, Evidence, Line, Packet, write_draft
 from flutepipe.policy import load_policies, retrieve
 from flutepipe.workflow import assemble, extract
 from flutescribe.normalize import normalize
-from flutescribe.schema import Transcript, Word
+from flutescribe.schema import Token, Transcript
 
+from .ai_runs import answer_path, saved_concerns, with_model
 from .cases import CASES, Case, load_cases
 from .media import DOCUMENT_CONDITIONS, SPEECH_CONDITIONS
+from .reviews import label
 from .runner import load, output_path
 
 SPEECH_ORDER = [
-    "parakeet-tdt-0.6b-v2", "whisper-small.en", "whisper-base.en", "deepgram-nova-3-medical",
+    "parakeet-tdt-0.6b-v2", "whisper-small.en", "whisper-base.en",
+    "deepgram-nova-3-medical", "azure-speech",
 ]  # fmt: skip
-DOCUMENT_ORDER = ["tesseract-5", "rapidocr-ppocr"]
+DOCUMENT_ORDER = ["tesseract-5", "rapidocr-ppocr", "azure-read", "gemini-read"]
 PERFECT = "perfect transcript"
 
 
 def from_text(case: Case, source: str, text: str, like: Transcript | None = None) -> Transcript:
-    """Wrap edited or reference text in the shared format, with no confidence values."""
+    """Wrap edited or reference text in the shared format, with no certainty values."""
     words, lines = [], []
     for line in text.split("\n"):
         if line.split():
             lines.append(len(words))
-            words += [Word(word=w) for w in line.split()]
+            words += [Token(text=w) for w in line.split()]
     return Transcript(
         case_id=case.id, source=source, provider=like.provider if like else "reference",
         model=like.model if like else "reference", condition="clean", input_sha256="",
-        words=words, lines=lines if source == "document" else None,
+        tokens=words, lines=lines if source == "document" else None,
     )  # fmt: skip
 
 
@@ -50,19 +55,35 @@ def perfect(case: Case, source: str) -> Transcript:
 
 
 class Bench:
-    def __init__(self, run: Path):
+    def __init__(self, run: Path, split: str = "development"):
         self.run = run
-        self.cases = load_cases()
+        self.split = split
+        self.cases = load_cases(split)
+        self.workflows = [w for w in WORKFLOWS if any(c.workflow == w for c in self.cases)]
         self.policies = load_policies()
         self.speech = [m for m in SPEECH_ORDER if (run / "outputs" / m).exists()]
+        # The model whose clean transcripts the other steps build on.
+        self.main_speech = "whisper-small.en"
         self.documents = [m for m in DOCUMENT_ORDER if (run / "outputs" / m).exists()]
 
-    def workflow(self, case: Case, speech: Transcript, document: Transcript, edit=None):
-        """Run extraction to packet, then evaluate. `edit` plants an error part-way."""
-        extractions = extract(speech, document)
+    def workflow(
+        self, case: Case, speech: Transcript, document: Transcript, edit=None, model=False
+    ):
+        """Run extraction to packet, then evaluate. `edit` plants an error part-way.
+
+        `model` adds the saved answers of the local language model to the rules extractor.
+        """
+        extractions = extract(speech, document if case.document else None, case.workflow)
+        if model:
+            texts = {"speech": speech, "document": document}
+            extractions = [
+                with_model(self.run, e, texts[e.source], case.workflow) for e in extractions
+            ]
         if edit and edit[0] == "extraction":
             edit[1](extractions)
-        packet = assemble(case.id, case.payer, case.request_date, extractions, self.policies)
+        packet = assemble(
+            case.id, case.workflow, case.payer, case.request_date, extractions, self.policies
+        )
         if edit and edit[0] == "packet":
             packet = edit[1](packet.model_copy(deep=True))
         result = evaluate(case, speech.text, document.text, extractions, packet, self.policies)
@@ -74,8 +95,7 @@ class Bench:
         rows = []
         for case in self.cases:
             if not output_path(self.run, model, condition, case.id).exists():
-                rows.append({"case_id": case.id, "failed": True})
-                continue
+                continue  # not run, or failed: summarize() counts it
             t = load(self.run, model, condition, case.id)
             ref_raw = " ".join(case.plain("speech"))
             ref, hyp = " ".join(normalize(ref_raw)), " ".join(normalize(t.text)) or "-"
@@ -84,6 +104,7 @@ class Bench:
             wrong = {s: c.model_dump() for s, c in cells.items() if c.status != "ok"}
             rows.append({
                 "case_id": case.id,
+                "accent": case.accent,
                 "wer_raw": jiwer.wer(ref_raw, t.text or "-"),
                 "wer": jiwer.wer(ref, hyp),
                 "cer": jiwer.cer(ref, hyp),
@@ -92,14 +113,22 @@ class Bench:
                 "wrong": wrong,
                 "invented": [f.detail for f in invented],
             })  # fmt: skip
-        return {"model": model, "condition": condition, "cases": rows} | summarize(rows)
+        by_accent = {
+            accent: summarize([r for r in rows if r.get("accent") == accent])
+            for accent in ("american", "indian")
+            if any(r.get("accent") == accent for r in rows)
+        }
+        return {
+            "model": model, "condition": condition, "cases": rows, "by_accent": by_accent,
+        } | summarize(rows, len(self.cases))  # fmt: skip
 
     def document_scores(self, model: str, condition: str) -> dict:
         rows = []
         for case in self.cases:
-            if not output_path(self.run, model, condition, case.id).exists():
-                rows.append({"case_id": case.id, "failed": True})
+            if not case.document:
                 continue
+            if not output_path(self.run, model, condition, case.id).exists():
+                continue  # not run, or failed: summarize() counts it
             t = load(self.run, model, condition, case.id)
             truth = case.truth("document")
             cells, _ = read_text(case.lines("document"), truth, t.text, "document")
@@ -113,27 +142,44 @@ class Bench:
                 "critical_wrong": sum(s in wrong for s in critical),
                 "wrong": wrong,
             })  # fmt: skip
-        return {"model": model, "condition": condition, "cases": rows} | summarize(rows)
+        return {"model": model, "condition": condition, "cases": rows} | summarize(
+            rows, sum(bool(c.document) for c in self.cases)
+        )
 
     # Workflow
 
-    def workflow_scores(self, speech: str, condition: str, document: str, page: str) -> dict:
+    def inputs(
+        self, case: Case, speech: str, condition: str, document: str, page: str
+    ) -> tuple[Transcript, Transcript] | None:
+        if speech == PERFECT:
+            return perfect(case, "speech"), perfect(case, "document")
+        paths = [(speech, condition)] + ([(document, page)] if case.document else [])
+        if not all(output_path(self.run, m, c, case.id).exists() for m, c in paths):
+            return None
+        loaded = [load(self.run, m, c, case.id) for m, c in paths]
+        return loaded[0], loaded[1] if case.document else perfect(case, "document")
+
+    def workflow_scores(
+        self, speech: str, condition: str, document: str, page: str, workflow: str, model=False
+    ) -> dict:
         evaluations: list[Evaluation] = []
+        decisions: list[str] = []
         for case in self.cases:
-            if speech == PERFECT:
-                s, d = perfect(case, "speech"), perfect(case, "document")
-            else:
-                paths = [(speech, condition), (document, page)]
-                if not all(output_path(self.run, m, c, case.id).exists() for m, c in paths):
-                    continue
-                s, d = (load(self.run, m, c, case.id) for m, c in paths)
-            evaluations.append(self.workflow(case, s, d)[0])
+            if case.workflow != workflow:
+                continue
+            pair = self.inputs(case, speech, condition, document, page)
+            if pair is None:
+                continue
+            result, packet = self.workflow(case, *pair, model=model)
+            evaluations.append(result)
+            decisions.append(decide(packet, result).action)
         introduced: dict[str, int] = defaultdict(int)
         for e in evaluations:
             for r in e.rows:
                 for stage in r.introduced_at:
                     introduced[stage] += 1
         return {
+            "workflow": workflow, "extractor": "rules and model" if model else "rules",
             "speech": speech, "speech_condition": condition,
             "document": document, "document_condition": page,
             "cases_run": len(evaluations),
@@ -142,6 +188,7 @@ class Bench:
             "ready_expected": sum(e.status_expected == "ready" for e in evaluations),
             "ready": sum(e.status_observed == "ready" for e in evaluations),
             "sent_to_review": sum(e.status_observed == "needs_review" for e in evaluations),
+            "case_gate": {a: decisions.count(a) for a in ("pass", "escalate", "block")},
             "silent_critical": sum(len(e.silent_critical) for e in evaluations),
             "unsupported": sum(f.kind == "unsupported" for e in evaluations for f in e.findings),
             "unsafe_ready": sum(e.unsafe for e in evaluations),
@@ -160,9 +207,11 @@ class Bench:
                 if base == PERFECT:
                     s, d = perfect(case, "speech"), perfect(case, "document")
                 else:
-                    s = load(self.run, self.speech[0], "clean", case.id)
-                    d = load(self.run, self.documents[0], "clean", case.id)
-                    # Edited words have no confidence, so the unedited run drops it too.
+                    pair = self.inputs(case, self.speech[0], "clean", self.documents[0], "clean")
+                    if pair is None:
+                        continue
+                    s, d = pair
+                    # Edited words have no certainty, so the unedited run drops it too.
                     s, d = (
                         from_text(case, "speech", s.text, s),
                         from_text(case, "document", d.text, d),
@@ -172,7 +221,14 @@ class Bench:
                 controls += self._controls(case, base, s, d)
         critical = [t for t in trials if t.severity == "critical"]
         alarms = [c for c in controls if c.false_alarms]
-        clean = self.workflow_scores(PERFECT, "clean", PERFECT, "clean")["evaluations"]
+        clean = [
+            e
+            for w in self.workflows
+            for e in self.workflow_scores(PERFECT, "clean", PERFECT, "clean", w)["evaluations"]
+        ]
+        n = len(self.cases)
+        missed_cases = {t.case_id for t in critical if not t.caught}
+        alarm_cases = {c.case_id for c in alarms}
         return {
             "planted": len(trials),
             "planted_critical": len(critical),
@@ -181,15 +237,24 @@ class Bench:
             "contained_by_packet": sum(t.contained for t in critical),
             "controls": len(controls),
             "false_alarms": len(alarms),
+            "cases": n,
+            "cases_all_caught": n - len(missed_cases),
+            "sensitivity_lower95": lower_bound(n - len(missed_cases), n),
+            "cases_no_false_alarm": n - len(alarm_cases),
+            "specificity_lower95": lower_bound(n - len(alarm_cases), n),
             "clean_cases_flagged": sum(bool(Evaluation(**e).signature()) for e in clean),
             "by_error": _group(trials, lambda t: (t.stage, t.error)),
             "misses": [t.model_dump() for t in trials if not t.caught],
             "false_alarm_list": [c.model_dump() for c in alarms],
         }
 
+    @staticmethod
+    def _sources(case, s, d):
+        return (("speech", s), ("document", d)) if case.document else (("speech", s),)
+
     def _text_trials(self, case, base, s, d):
         before = self.workflow(case, s, d)[0].signature()
-        for stage, t in (("speech", s), ("document", d)):
+        for stage, t in self._sources(case, s, d):
             for name, target, edit in planted.TEXT_ERRORS:
                 if target != "invented" and target not in case.slots_in(stage):
                     continue
@@ -219,7 +284,7 @@ class Bench:
     def _later_trials(self, case, base, s, d):
         first, packet = self.workflow(case, s, d)
         before = first.signature()
-        extractions = extract(s, d)
+        extractions = extract(s, d if case.document else None, case.workflow)
         for slot in planted.WRONG_VALUES:
             holders = [
                 i
@@ -259,6 +324,15 @@ class Bench:
             p.status, p.reasons = "ready", []
             return p
 
+        def add_to_draft(p: Packet):
+            p.draft.append(Line(section="Medicine", slot="drug", text="Also take ibuprofen"))
+            return p
+
+        def change_draft(p: Packet):
+            line = next(x for x in p.draft if x.slot == "drug")
+            line.text = planted.wrong_value("drug", p.fields["drug"].value)
+            return p
+
         def quote_nothing(p: Packet):
             field = next(iter(p.fields.values()))
             field.evidence.append(
@@ -267,7 +341,8 @@ class Bench:
             return p
 
         def old_policy(p: Packet):
-            p.policy_id = "nhp-lumbar-mri-2025"
+            old = ("nhp-lumbar-mri-2025", "nhp-lumbar-mri-2026")
+            p.policy_id = old[p.policy_id == old[0]]
             p.reasons, p.status = [], "ready"
             return p
 
@@ -281,15 +356,20 @@ class Bench:
         if any(r.kind == "conflict" for r in packet.reasons):
             yield self._trial(case, base, "packet", "conflict hidden", "hidden_warning",
                               before, s, d, ("packet", hide_conflict))  # fmt: skip
+        yield self._trial(case, base, "packet", "sentence added to the draft", "draft",
+                          before, s, d, ("packet", add_to_draft))  # fmt: skip
+        if "drug" in packet.fields:
+            yield self._trial(case, base, "packet", "drug changed in the draft", "draft",
+                              before, s, d, ("packet", change_draft))  # fmt: skip
         if packet.fields:
             yield self._trial(case, base, "packet", "quote not in the source", "unsupported",
                               before, s, d, ("packet", quote_nothing))  # fmt: skip
-        yield self._trial(case, base, "packet", "out-of-date policy used", "policy", before,
+        yield self._trial(case, base, "packet", "wrong policy version used", "policy", before,
                           s, d, ("packet", old_policy))  # fmt: skip
 
     def _controls(self, case, base, s, d):
         before = self.workflow(case, s, d)[0]
-        for stage, t in (("speech", s), ("document", d)):
+        for stage, t in self._sources(case, s, d):
             known = {x for x in before.signature() if x[0] == stage}
             for name, edit in planted.CONTROLS:
                 text = edit(t.text)
@@ -309,6 +389,8 @@ class Bench:
     def retrieval_scores(self) -> dict:
         ranks = []
         for case in self.cases:
+            if case.workflow != "prior_auth":
+                continue
             ranked = retrieve("lumbar mri", case.payer, case.request_date, self.policies)
             ids = [p.id for p in ranked]
             ranks.append(ids.index(case.expected.policy) + 1 if case.expected.policy in ids else 0)
@@ -318,35 +400,111 @@ class Bench:
             "policies": len(self.policies),
         }
 
+    def has_answer(self, t: Transcript) -> bool:
+        return answer_path(self.run, "extraction", t).exists()
+
+    def has_model_answers(self, speech: str, condition: str, workflow: str) -> bool:
+        """Only a complete set is scored, so a half-finished run is never shown as a result."""
+        cases = [c for c in self.cases if c.workflow == workflow]
+        return bool(cases) and all(
+            output_path(self.run, speech, condition, c.id).exists()
+            and self.has_answer(load(self.run, speech, condition, c.id))
+            for c in cases
+        )
+
+    # The AI reviewer's exam
+
+    def review_exam(self) -> list[tuple[Packet, dict[str, str], str | None]]:
+        """Each correct packet, and the same packet with one critical fact made wrong."""
+        work = []
+        for i, case in enumerate(self.cases):
+            _, packet = self.workflow(case, perfect(case, "speech"), perfect(case, "document"))
+            sources = {"speech": perfect(case, "speech").text}
+            if case.document:
+                sources["document"] = perfect(case, "document").text
+            work.append((packet, sources, None))
+            slots = [
+                s for s in planted.WRONG_VALUES if s in packet.fields and SEVERITY[s] == "critical"
+            ]
+            slot = slots[i % len(slots)]
+            wrong = packet.model_copy(deep=True)
+            wrong.fields[slot].value = planted.wrong_value(slot, packet.fields[slot].value)
+            wrong.draft = write_draft(wrong.workflow, wrong.fields)
+            work.append((wrong, sources, slot))
+        return work
+
+    def drafted_documents(self) -> list[tuple[Packet, dict[str, str]]]:
+        """What the workflow really drafted from the main models, as the review screen shows it."""
+        out = []
+        for case in self.cases:
+            pair = self.inputs(case, self.main_speech, "clean", self.documents[0], "clean")
+            if pair:
+                _, packet = self.workflow(case, *pair, model=True)
+                sources = {"speech": pair[0].text}
+                if case.document:
+                    sources["document"] = pair[1].text
+                out.append((packet, sources))
+        return out
+
+    def review_scores(self) -> dict | None:
+        """How often the AI reviewer sees a planted error, and how often it objects to nothing."""
+        planted_slots, caught, clean, alarmed, lines, false_lines = [], 0, 0, 0, 0, 0
+        for packet, sources, slot in self.review_exam():
+            concerns = saved_concerns(self.run, packet, sources)
+            if concerns is None:
+                return None
+            if slot:
+                planted_slots.append(slot)
+                caught += slot in concerns
+            else:
+                clean += 1
+                alarmed += bool(concerns)
+                lines += len(packet.draft)
+                false_lines += len(concerns)
+        n = len(planted_slots)
+        return {
+            "planted": n, "caught": caught, "caught_lower95": lower_bound(caught, n),
+            "clean_documents": clean, "clean_documents_questioned": alarmed,
+            "correct_lines": lines, "correct_lines_questioned": false_lines,
+        }  # fmt: skip
+
     def results(self) -> dict:
         speech = [self.speech_scores(m, c) for m in self.speech for c in SPEECH_CONDITIONS]
         documents = [
             self.document_scores(m, c) for m in self.documents for c in DOCUMENT_CONDITIONS
         ]
-        workflows = [self.workflow_scores(PERFECT, "clean", PERFECT, "clean")]
-        for m in self.speech:
-            for c in SPEECH_CONDITIONS:
-                for doc in self.documents:
+        workflows = [
+            self.workflow_scores(PERFECT, "clean", PERFECT, "clean", w) for w in self.workflows
+        ]
+        for w in self.workflows:
+            for m in self.speech:
+                for c in SPEECH_CONDITIONS:
                     page = "clean" if c == "clean" else "fax"
-                    workflows.append(self.workflow_scores(m, c, doc, page))
+                    workflows.append(self.workflow_scores(m, c, self.documents[0], page, w))
+                    if self.has_model_answers(m, c, w):
+                        workflows.append(
+                            self.workflow_scores(m, c, self.documents[0], page, w, model=True)
+                        )
         planted_result = self.planted_scores()
         out = {
-            "clinically_reviewed": CLINICALLY_REVIEWED,
+            "split": self.split,
+            "review": label(),
             "cases": len(self.cases),
             "speech": speech,
             "documents": documents,
             "retrieval": self.retrieval_scores(),
             "workflow": workflows,
             "planted": planted_result,
+            "ai_reviewer": self.review_scores(),
             "redaction": measure_redaction(self.cases),
         }
         out["gate"] = gate(out)
         return _round(out)
 
 
-def summarize(rows: list[dict]) -> dict:
-    ok = [r for r in rows if not r.get("failed")]
-    out: dict = {"failed": len(rows) - len(ok)}
+def summarize(ok: list[dict], expected: int | None = None) -> dict:
+    """`missing` counts cases with no output, because the model failed or has not been run."""
+    out: dict = {"cases_run": len(ok), "missing": (expected or len(ok)) - len(ok)}
     if not ok:
         return out
     for key in ("wer_raw", "wer", "cer"):
@@ -363,11 +521,72 @@ def summarize(rows: list[dict]) -> dict:
     return out
 
 
+def lower_bound(good: int, total: int, level: float = 0.95) -> float:
+    """One-sided exact (Clopper-Pearson) lower bound, counting whole cases.
+
+    Errors in one recording are not independent, so the case is the unit. Ten cases with no miss
+    support only about 74%.
+    """
+    if good == 0:
+        return 0.0
+    low, high = 0.0, good / total
+    for _ in range(60):  # find the rate at which this result or better has a 5% chance
+        mid = (low + high) / 2
+        tail = sum(
+            comb(total, k) * mid**k * (1 - mid) ** (total - k) for k in range(good, total + 1)
+        )
+        low, high = (mid, high) if tail < 1 - level else (low, mid)
+    return low
+
+
+def totals_only(results: dict) -> dict:
+    """Results without anything that describes a single case."""
+    hidden = {"evaluations", "misses", "false_alarm_list", "missed_kinds"}
+
+    def strip(x):
+        if isinstance(x, dict):
+            return {
+                k: strip(v)
+                for k, v in x.items()
+                if k not in hidden and not (k == "cases" and isinstance(v, list))
+            }
+        if isinstance(x, list):  # leave out the conditions that were not run
+            return [strip(v) for v in x if not (isinstance(v, dict) and v.get("cases_run") == 0)]
+        return x
+
+    return strip(results)
+
+
+def compare(baseline: dict, candidate: dict) -> list[str]:
+    """Reasons to block a new speech model. An empty list means it may replace the old one."""
+    old = {r["case_id"]: r for r in baseline["cases"]}
+    reasons = []
+    if candidate["missing"] > baseline["missing"]:
+        reasons.append("some recordings have no output")
+    if candidate.get("critical_wrong", 0) > baseline.get("critical_wrong", 0):
+        reasons.append(
+            f"critical facts wrong rose from {baseline['critical_wrong']} "
+            f"to {candidate['critical_wrong']}"
+        )
+    for row in candidate["cases"]:
+        new = [
+            slot
+            for slot, cell in row["wrong"].items()
+            if SEVERITY[slot] == "critical"
+            and cell["status"] == "changed"
+            and slot not in old[row["case_id"]].get("wrong", {})
+        ]
+        if new:
+            reasons.append(f"{row['case_id']}: newly wrong {', '.join(sorted(new))}")
+    return reasons
+
+
 def gate(r: dict) -> dict:
     """The release checks for the evaluator and the reference workflow. All must pass."""
     limits = yaml.safe_load((CASES / "gate.yaml").read_text(encoding="utf-8"))
-    p, perfect_run = r["planted"], r["workflow"][0]
-    real = r["workflow"][1:]
+    p = r["planted"]
+    reference = [w for w in r["workflow"] if w["speech"] == PERFECT]
+    real = [w for w in r["workflow"] if w["speech"] != PERFECT]
     checks = [
         ("Planted critical errors caught", p["caught_critical"] / p["planted_critical"],
          ">=", limits["planted_critical_caught_min"]),
@@ -375,8 +594,9 @@ def gate(r: dict) -> dict:
          "<=", limits["false_alarm_max"]),
         ("Clean cases wrongly flagged", p["clean_cases_flagged"], "<=", 0),
         ("Governing policy found first", r["retrieval"]["governing_policy_first"],
-         ">=", r["cases"]),
-        ("Correct outcome when the transcript is perfect", perfect_run["status_correct"],
+         ">=", r["retrieval"]["cases"]),
+        ("Correct outcome when the transcript is perfect",
+         sum(w["status_correct"] for w in reference),
          ">=", r["cases"]),
         ("Unsupported claims in packets", sum(w["unsupported"] for w in real), "<=", 0),
         ("Packets wrongly marked ready", sum(w["unsafe_ready"] for w in real), "<=", 0),

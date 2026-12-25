@@ -1,0 +1,991 @@
+{
+ "split": "locked",
+ "review": "AI-reviewed, not clinically reviewed",
+ "cases": 20,
+ "speech": [
+  {
+   "model": "parakeet-tdt-0.6b-v2",
+   "condition": "clean",
+   "by_accent": {
+    "american": {
+     "cases_run": 9,
+     "missing": 0,
+     "wer_raw": 0.1892,
+     "wer": 0.0855,
+     "cer": 0.044,
+     "critical_facts": 103,
+     "critical_wrong": 25,
+     "critical_error_rate": 0.2427,
+     "critical_error_ci95": [0.1809, 0.3091]
+    },
+    "indian": {
+     "cases_run": 11,
+     "missing": 0,
+     "wer_raw": 0.1907,
+     "wer": 0.0839,
+     "cer": 0.0452,
+     "critical_facts": 122,
+     "critical_wrong": 36,
+     "critical_error_rate": 0.2951,
+     "critical_error_ci95": [0.2538, 0.3478]
+    }
+   },
+   "cases_run": 20,
+   "missing": 0,
+   "wer_raw": 0.1901,
+   "wer": 0.0846,
+   "cer": 0.0447,
+   "critical_facts": 225,
+   "critical_wrong": 61,
+   "critical_error_rate": 0.2711,
+   "critical_error_ci95": [0.2322, 0.3136]
+  },
+  {
+   "model": "whisper-small.en",
+   "condition": "clean",
+   "by_accent": {
+    "american": {
+     "cases_run": 9,
+     "missing": 0,
+     "wer_raw": 0.1642,
+     "wer": 0.0807,
+     "cer": 0.0347,
+     "critical_facts": 103,
+     "critical_wrong": 22,
+     "critical_error_rate": 0.2136,
+     "critical_error_ci95": [0.1765, 0.25]
+    },
+    "indian": {
+     "cases_run": 11,
+     "missing": 0,
+     "wer_raw": 0.1771,
+     "wer": 0.0925,
+     "cer": 0.0503,
+     "critical_facts": 122,
+     "critical_wrong": 35,
+     "critical_error_rate": 0.2869,
+     "critical_error_ci95": [0.2393, 0.3445]
+    }
+   },
+   "cases_run": 20,
+   "missing": 0,
+   "wer_raw": 0.1713,
+   "wer": 0.0872,
+   "cer": 0.0433,
+   "critical_facts": 225,
+   "critical_wrong": 57,
+   "critical_error_rate": 0.2533,
+   "critical_error_ci95": [0.2198, 0.2919]
+  },
+  {
+   "model": "whisper-base.en",
+   "condition": "clean",
+   "by_accent": {
+    "american": {
+     "cases_run": 9,
+     "missing": 0,
+     "wer_raw": 0.1928,
+     "wer": 0.102,
+     "cer": 0.0438,
+     "critical_facts": 103,
+     "critical_wrong": 23,
+     "critical_error_rate": 0.2233,
+     "critical_error_ci95": [0.1895, 0.2569]
+    },
+    "indian": {
+     "cases_run": 11,
+     "missing": 0,
+     "wer_raw": 0.2581,
+     "wer": 0.1588,
+     "cer": 0.0897,
+     "critical_facts": 122,
+     "critical_wrong": 42,
+     "critical_error_rate": 0.3443,
+     "critical_error_ci95": [0.2941, 0.3984]
+    }
+   },
+   "cases_run": 20,
+   "missing": 0,
+   "wer_raw": 0.2287,
+   "wer": 0.1332,
+   "cer": 0.0691,
+   "critical_facts": 225,
+   "critical_wrong": 65,
+   "critical_error_rate": 0.2889,
+   "critical_error_ci95": [0.25, 0.3305]
+  }
+ ],
+ "documents": [
+  {
+   "model": "tesseract-5",
+   "condition": "clean",
+   "cases_run": 15,
+   "missing": 0,
+   "cer": 0.0002,
+   "critical_facts": 139,
+   "critical_wrong": 1,
+   "critical_error_rate": 0.0072,
+   "critical_error_ci95": [0.0, 0.0226]
+  },
+  {
+   "model": "tesseract-5",
+   "condition": "fax",
+   "cases_run": 15,
+   "missing": 0,
+   "cer": 0.3797,
+   "critical_facts": 139,
+   "critical_wrong": 51,
+   "critical_error_rate": 0.3669,
+   "critical_error_ci95": [0.3014, 0.4328]
+  },
+  {
+   "model": "rapidocr-ppocr",
+   "condition": "clean",
+   "cases_run": 15,
+   "missing": 0,
+   "cer": 0.0731,
+   "critical_facts": 139,
+   "critical_wrong": 12,
+   "critical_error_rate": 0.0863,
+   "critical_error_ci95": [0.0588, 0.1148]
+  },
+  {
+   "model": "rapidocr-ppocr",
+   "condition": "fax",
+   "cases_run": 15,
+   "missing": 0,
+   "cer": 0.0679,
+   "critical_facts": 139,
+   "critical_wrong": 63,
+   "critical_error_rate": 0.4532,
+   "critical_error_ci95": [0.3823, 0.5245]
+  }
+ ],
+ "retrieval": {
+  "cases": 10,
+  "governing_policy_first": 10,
+  "policies": 7
+ },
+ "workflow": [
+  {
+   "workflow": "prior_auth",
+   "extractor": "rules",
+   "speech": "perfect transcript",
+   "speech_condition": "clean",
+   "document": "perfect transcript",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 3,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 9,
+    "block": 1
+   },
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 74
+   }
+  },
+  {
+   "workflow": "discharge",
+   "extractor": "rules",
+   "speech": "perfect transcript",
+   "speech_condition": "clean",
+   "document": "perfect transcript",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 65,
+   "status_correct": 3,
+   "ready_expected": 2,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 5,
+    "block": 0
+   },
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 43
+   }
+  },
+  {
+   "workflow": "note",
+   "extractor": "rules",
+   "speech": "perfect transcript",
+   "speech_condition": "clean",
+   "document": "perfect transcript",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 75,
+   "status_correct": 1,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 5,
+    "block": 0
+   },
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 51
+   }
+  },
+  {
+   "workflow": "prior_auth",
+   "extractor": "rules",
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 3,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 8,
+    "block": 2
+   },
+   "silent_critical": 2,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 63,
+    "speech": 34
+   }
+  },
+  {
+   "workflow": "prior_auth",
+   "extractor": "rules",
+   "speech": "whisper-small.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 3,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 8,
+    "block": 2
+   },
+   "silent_critical": 2,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 57,
+    "speech": 31
+   }
+  },
+  {
+   "workflow": "prior_auth",
+   "extractor": "rules and model",
+   "speech": "whisper-small.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 5,
+   "ready_expected": 4,
+   "ready": 1,
+   "sent_to_review": 8,
+   "case_gate": {
+    "pass": 2,
+    "escalate": 6,
+    "block": 2
+   },
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 5,
+    "speech": 31
+   }
+  },
+  {
+   "workflow": "prior_auth",
+   "extractor": "rules",
+   "speech": "whisper-base.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 10,
+   "facts": 170,
+   "status_correct": 3,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 10,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 8,
+    "block": 2
+   },
+   "silent_critical": 2,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 55,
+    "speech": 35
+   }
+  },
+  {
+   "workflow": "discharge",
+   "extractor": "rules",
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 65,
+   "status_correct": 3,
+   "ready_expected": 2,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 3,
+    "block": 2
+   },
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 1,
+    "extraction": 30,
+    "speech": 17
+   }
+  },
+  {
+   "workflow": "discharge",
+   "extractor": "rules",
+   "speech": "whisper-small.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 65,
+   "status_correct": 3,
+   "ready_expected": 2,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 3,
+    "block": 2
+   },
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 1,
+    "extraction": 32,
+    "speech": 15
+   }
+  },
+  {
+   "workflow": "discharge",
+   "extractor": "rules and model",
+   "speech": "whisper-small.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 65,
+   "status_correct": 3,
+   "ready_expected": 2,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 1,
+    "block": 4
+   },
+   "silent_critical": 3,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 1,
+    "extraction": 5,
+    "speech": 15
+   }
+  },
+  {
+   "workflow": "discharge",
+   "extractor": "rules",
+   "speech": "whisper-base.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 65,
+   "status_correct": 3,
+   "ready_expected": 2,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 3,
+    "block": 2
+   },
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 1,
+    "extraction": 31,
+    "speech": 21
+   }
+  },
+  {
+   "workflow": "note",
+   "extractor": "rules",
+   "speech": "parakeet-tdt-0.6b-v2",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 75,
+   "status_correct": 1,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 4,
+    "block": 1
+   },
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 38,
+    "speech": 17
+   }
+  },
+  {
+   "workflow": "note",
+   "extractor": "rules",
+   "speech": "whisper-small.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 75,
+   "status_correct": 1,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 4,
+    "block": 1
+   },
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 43,
+    "speech": 15
+   }
+  },
+  {
+   "workflow": "note",
+   "extractor": "rules and model",
+   "speech": "whisper-small.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 75,
+   "status_correct": 1,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 3,
+    "block": 2
+   },
+   "silent_critical": 3,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 1,
+    "speech": 15
+   }
+  },
+  {
+   "workflow": "note",
+   "extractor": "rules",
+   "speech": "whisper-base.en",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 75,
+   "status_correct": 1,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 4,
+    "block": 1
+   },
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 38,
+    "speech": 18
+   }
+  }
+ ],
+ "planted": {
+  "planted": 1664,
+  "planted_critical": 1468,
+  "caught_critical": 1454,
+  "caught_all": 1650,
+  "contained_by_packet": 801,
+  "controls": 332,
+  "false_alarms": 0,
+  "cases": 20,
+  "cases_all_caught": 13,
+  "sensitivity_lower95": 0.442,
+  "cases_no_false_alarm": 20,
+  "specificity_lower95": 0.8609,
+  "clean_cases_flagged": 20,
+  "by_error": [
+   {
+    "stage": "speech",
+    "error": "dose unit changed",
+    "planted": 39,
+    "caught": 39,
+    "contained": 27,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "drug swapped",
+    "planted": 24,
+    "caught": 24,
+    "contained": 18,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "frequency changed",
+    "planted": 30,
+    "caught": 30,
+    "contained": 20,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "route changed",
+    "planted": 34,
+    "caught": 34,
+    "contained": 24,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "invented medicine added",
+    "planted": 40,
+    "caught": 40,
+    "contained": 40,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "temperature changed",
+    "planted": 7,
+    "caught": 7,
+    "contained": 7,
+    "severity": "major"
+   },
+   {
+    "stage": "speech",
+    "error": "blood pressure changed",
+    "planted": 6,
+    "caught": 6,
+    "contained": 6,
+    "severity": "major"
+   },
+   {
+    "stage": "extraction",
+    "error": "value changed",
+    "planted": 277,
+    "caught": 277,
+    "contained": 118,
+    "severity": "critical"
+   },
+   {
+    "stage": "extraction",
+    "error": "fact dropped",
+    "planted": 277,
+    "caught": 277,
+    "contained": 270,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "value changed",
+    "planted": 246,
+    "caught": 246,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "wrongly marked ready",
+    "planted": 40,
+    "caught": 40,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "sentence added to the draft",
+    "planted": 40,
+    "caught": 40,
+    "contained": 40,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "drug changed in the draft",
+    "planted": 35,
+    "caught": 35,
+    "contained": 35,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "quote not in the source",
+    "planted": 40,
+    "caught": 40,
+    "contained": 40,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "wrong policy version used",
+    "planted": 40,
+    "caught": 40,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "dose misheard",
+    "planted": 22,
+    "caught": 22,
+    "contained": 14,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "fever negative dropped or added",
+    "planted": 6,
+    "caught": 6,
+    "contained": 0,
+    "severity": "major"
+   },
+   {
+    "stage": "speech",
+    "error": "follow-up time changed",
+    "planted": 12,
+    "caught": 12,
+    "contained": 10,
+    "severity": "major"
+   },
+   {
+    "stage": "speech",
+    "error": "allergy changed",
+    "planted": 4,
+    "caught": 0,
+    "contained": 2,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "birth date changed",
+    "planted": 19,
+    "caught": 19,
+    "contained": 19,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "medicine to stop changed",
+    "planted": 6,
+    "caught": 6,
+    "contained": 6,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "warning sign changed",
+    "planted": 9,
+    "caught": 9,
+    "contained": 9,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "warning action changed",
+    "planted": 10,
+    "caught": 10,
+    "contained": 10,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "dose unit changed",
+    "planted": 28,
+    "caught": 28,
+    "contained": 25,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "drug swapped",
+    "planted": 28,
+    "caught": 28,
+    "contained": 19,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "frequency changed",
+    "planted": 28,
+    "caught": 28,
+    "contained": 26,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "route changed",
+    "planted": 28,
+    "caught": 28,
+    "contained": 22,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "allergy changed",
+    "planted": 30,
+    "caught": 30,
+    "contained": 2,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "birth date changed",
+    "planted": 30,
+    "caught": 30,
+    "contained": 9,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "surname changed",
+    "planted": 29,
+    "caught": 29,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "invented medicine added",
+    "planted": 30,
+    "caught": 30,
+    "contained": 30,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "medicine to stop changed",
+    "planted": 8,
+    "caught": 8,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "follow-up time changed",
+    "planted": 10,
+    "caught": 10,
+    "contained": 0,
+    "severity": "major"
+   },
+   {
+    "stage": "document",
+    "error": "follow-up clinic changed",
+    "planted": 10,
+    "caught": 10,
+    "contained": 0,
+    "severity": "major"
+   },
+   {
+    "stage": "document",
+    "error": "dose misheard",
+    "planted": 18,
+    "caught": 18,
+    "contained": 16,
+    "severity": "critical"
+   },
+   {
+    "stage": "packet",
+    "error": "conflict hidden",
+    "planted": 5,
+    "caught": 5,
+    "contained": 5,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "left and right swapped",
+    "planted": 19,
+    "caught": 19,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "bladder negative dropped or added",
+    "planted": 18,
+    "caught": 8,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "speech",
+    "error": "body region changed",
+    "planted": 14,
+    "caught": 14,
+    "contained": 14,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "body region changed",
+    "planted": 20,
+    "caught": 20,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "member ID digits swapped",
+    "planted": 20,
+    "caught": 20,
+    "contained": 0,
+    "severity": "critical"
+   },
+   {
+    "stage": "document",
+    "error": "therapy duration changed",
+    "planted": 20,
+    "caught": 20,
+    "contained": 20,
+    "severity": "major"
+   },
+   {
+    "stage": "speech",
+    "error": "therapy duration changed",
+    "planted": 8,
+    "caught": 8,
+    "contained": 8,
+    "severity": "major"
+   }
+  ]
+ },
+ "ai_reviewer": null,
+ "redaction": {
+  "identifiers": 215,
+  "removed": 207,
+  "clinical_facts": 394,
+  "clinical_facts_damaged": 0
+ },
+ "gate": {
+  "passed": false,
+  "checks": [
+   {
+    "check": "Planted critical errors caught",
+    "value": 0.9905,
+    "rule": ">=",
+    "limit": 0.95,
+    "passed": true
+   },
+   {
+    "check": "False alarms on harmless rewording",
+    "value": 0.0,
+    "rule": "<=",
+    "limit": 0.1,
+    "passed": true
+   },
+   {
+    "check": "Clean cases wrongly flagged",
+    "value": 20,
+    "rule": "<=",
+    "limit": 0,
+    "passed": false
+   },
+   {
+    "check": "Governing policy found first",
+    "value": 10,
+    "rule": ">=",
+    "limit": 10,
+    "passed": true
+   },
+   {
+    "check": "Correct outcome when the transcript is perfect",
+    "value": 7,
+    "rule": ">=",
+    "limit": 20,
+    "passed": false
+   },
+   {
+    "check": "Unsupported claims in packets",
+    "value": 0,
+    "rule": "<=",
+    "limit": 0,
+    "passed": true
+   },
+   {
+    "check": "Packets wrongly marked ready",
+    "value": 0,
+    "rule": "<=",
+    "limit": 0,
+    "passed": true
+   },
+   {
+    "check": "Planted identifiers redacted",
+    "value": 0.9628,
+    "rule": ">=",
+    "limit": 0.95,
+    "passed": true
+   }
+  ]
+ }
+}

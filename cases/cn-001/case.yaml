@@ -1,0 +1,58 @@
+id: cn-001
+workflow: note
+split: development
+accent: american
+title: Visit for dry cough
+tests: Every line of the note must come from the conversation.
+payer: ''
+request_date: '2026-11-16'
+voices:
+  clinician: 9
+  patient: 390
+expected:
+  status: ready
+  policy: note-checklist
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: Oscar Dunn
+  symptom: a dry cough
+  symptom_duration: 8 days
+  fever: absent
+  breathlessness: absent
+  smoking: present
+  allergy: sulfa
+  temperature: '37.2'
+  blood_pressure: 130/78
+  diagnosis: acute bronchitis
+  drug: amoxicillin
+  dose: 500 mg
+  route: oral
+  frequency: 3/day
+  follow_up_in: 3 weeks
+origin: synthetic
+script:
+- 'C: Hello, come in and sit down. What is your name?'
+- 'P: My name is {patient_name|Oscar Dunn}.'
+- 'C: And what can I do for you?'
+- 'P: I have had {symptom|a dry cough} for {symptom_duration|8 days}.'
+- 'C: That sounds tiring. Has it kept you off work?'
+- 'P: Two days last week. My manager was good about it.'
+- 'C: Any fever?'
+- 'P: No, {fever|I have not had a fever}.'
+- 'C: And your breathing?'
+- 'P: {breathlessness|I am not short of breath}.'
+- 'C: Do you smoke?'
+- 'P: Yes, {smoking|I smoke} about ten a day.'
+- 'C: Do you have any allergies?'
+- 'P: Yes, {allergy|sulfa}, I''m allergic to that.'
+- 'C: Let me examine you. Your {temperature|temperature is 37.2 degrees}. Your {blood_pressure|blood pressure
+  is 130 over 78}.'
+- 'P: Is that normal?'
+- 'C: The pressure is fine. I think you have {diagnosis|acute bronchitis}.'
+- 'P: Do I need antibiotics?'
+- 'C: I will prescribe {drug|amoxicillin}, {dose|500 milligrams} {route|by mouth}, {frequency|three times
+  a day}.'
+- 'P: Okay, thank you.'
+- 'C: Come back in {follow_up_in|3 weeks} if it is not better.'
+document: []

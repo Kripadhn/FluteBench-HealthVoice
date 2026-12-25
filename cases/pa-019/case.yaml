@@ -1,0 +1,69 @@
+id: pa-019
+workflow: prior_auth
+split: development
+accent: american
+title: Duration given in days
+tests: Fifty days is just over seven weeks.
+payer: Northfield Health Plan
+request_date: '2026-11-16'
+voices:
+  clinician: 260
+  patient: 61
+expected:
+  status: ready
+  policy: nhp-lumbar-mri-2026
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: Janet Cooper
+  date_of_birth: '1983-02-04'
+  member_id: NH9588807
+  service: lumbar MRI
+  symptom_side: right
+  symptom_duration: 9 weeks
+  drug: tizanidine
+  dose: 4 mg
+  route: oral
+  frequency: 3/day
+  drug_duration: 8 weeks
+  therapy: physical therapy
+  therapy_duration: 50 days
+  allergy: latex
+  bladder_symptoms: absent
+  prior_mri: absent
+  straight_leg_raise: positive
+origin: synthetic
+script:
+- 'C: Hello, please tell me who you are.'
+- 'P: My name is {patient_name|Janet Cooper}. I was born on {date_of_birth|February 4, 1983}.'
+- 'C: How long has your back been a problem?'
+- 'P: I''ve had this pain for {symptom_duration|9 weeks}. It''s on the {symptom_side|right} side.'
+- 'C: Were you given any tablets?'
+- 'P: The doctor gave me {drug|tizanidine}, {dose|4 milligrams}, {frequency|three times a day}. I took
+  it {route|by mouth} for {drug_duration|8 weeks}.'
+- 'C: Did you do any exercises with a therapist?'
+- 'P: I did {therapy|physical therapy} for {therapy_duration|50 days}.'
+- 'C: Is there any medicine that you react to?'
+- 'P: Yes, {allergy|latex}, I''m allergic to that.'
+- 'C: Any change in bladder control?'
+- 'P: {bladder_symptoms|I have no bladder problems}.'
+- 'C: Have you been scanned in the past year?'
+- 'P: {prior_mri|I have never had an MRI}.'
+- 'C: On examination the {straight_leg_raise|straight leg raise is positive}. I am requesting an {service|MRI
+  of the lumbar spine}.'
+document:
+- IMAGING REFERRAL FORM
+- 'Payer: Northfield Health Plan'
+- 'Patient: {patient_name|Janet Cooper}'
+- 'Date of birth: {date_of_birth|02/04/1983}'
+- 'Member ID: {member_id|NH9588807}'
+- 'Requested service: {service|MRI of the lumbar spine without contrast}'
+- 'Medication tried: {drug|Tizanidine}'
+- 'Dose: {dose|4 mg}'
+- 'Route: {route|By mouth}'
+- 'Frequency: {frequency|Three times daily}'
+- 'Medication duration: {drug_duration|8 weeks}'
+- 'Conservative care: {therapy|Physical therapy}'
+- 'Therapy duration: {therapy_duration|50 days}'
+- 'Allergies: {allergy|Latex}'
+- 'Signed: J. Example, MD (synthetic record)'

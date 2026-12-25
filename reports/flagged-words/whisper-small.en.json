@@ -1,11 +1,121 @@
 [
  {
+  "case_id": "cn-001",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 149,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "cn-002",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 143,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "cn-003",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 148,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "cn-004",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 143,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "cn-005",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 145,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "dc-001",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 102,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "dc-002",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 99,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "dc-003",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 99,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "dc-004",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 101,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "dc-005",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 105,
+  "flagged_words": null,
+  "words": []
+ },
+ {
   "case_id": "pa-001",
   "provider": "local (sherpa-onnx)",
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 164,
   "flagged_words": null,
   "words": []
@@ -16,7 +126,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 137,
   "flagged_words": null,
   "words": []
@@ -27,7 +137,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 145,
   "flagged_words": null,
   "words": []
@@ -38,7 +148,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 132,
   "flagged_words": null,
   "words": []
@@ -49,7 +159,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 140,
   "flagged_words": null,
   "words": []
@@ -60,7 +170,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 125,
   "flagged_words": null,
   "words": []
@@ -71,7 +181,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 127,
   "flagged_words": null,
   "words": []
@@ -82,7 +192,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 127,
   "flagged_words": null,
   "words": []
@@ -93,7 +203,7 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 129,
   "flagged_words": null,
   "words": []
@@ -104,8 +214,118 @@
   "model": "openai/whisper-small.en int8",
   "condition": "clean",
   "threshold": 0.7,
-  "confidence_available": false,
+  "certainty_available": false,
   "total_words": 128,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-011",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 127,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-012",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 126,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-013",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 128,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-014",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 127,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-015",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 127,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-016",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 136,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-017",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 113,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-018",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 139,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-019",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 132,
+  "flagged_words": null,
+  "words": []
+ },
+ {
+  "case_id": "pa-020",
+  "provider": "local (sherpa-onnx)",
+  "model": "openai/whisper-small.en int8",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": false,
+  "total_words": 125,
   "flagged_words": null,
   "words": []
  }

@@ -8,7 +8,9 @@
 | Stage | `speech`, `document`, `extraction`, `packet` |
 | Ledger row | One fact with its value at every stage, and where it was introduced as wrong |
 | Finding | A problem that is not about one expected fact: invented content, an unsupported quote, a wrong status, a wrong policy or a hidden warning |
-| Packet | The request, its evidence, the policy check and the reasons for review |
+| Packet | The drafted document: its lines, evidence, policy check and reasons for review |
+| Case gate | `pass`, `escalate` (a person decides) or `block` |
+| Evidence row | Fact ID, source ID, place in the audio or on the page, raw and normalized value, model, rule results, reviewer decision and FHIR name |
 | Silent critical error | A critical fact that is wrong in the packet with no warning |
 
 ## Value status
@@ -32,4 +34,12 @@ Facts are marked inside the script and the form as `{dose|fifteen milligrams}`. 
 
 ## Severity
 
-Rules are in [`cases/severity.yaml`](../cases/severity.yaml). They are a draft that no clinician has reviewed.
+Rules are in [`cases/severity.yaml`](../cases/severity.yaml). They are a draft. [`cases/review.yaml`](../cases/review.yaml) records who has checked them, and a review counts only for the exact text it read.
+
+## FHIR names
+
+[`cases/fhir-map.yaml`](../cases/fhir-map.yaml) gives the matching FHIR R4 name for each fact. These are names only. Nothing is exchanged with another system, and medical code lists are not included.
+
+## Development and locked cases
+
+There are 30 development cases in the repository. The 20 locked cases use wording that no rule was written for, and they stay outside it. Only their totals are published, and nothing may be tuned on their details.

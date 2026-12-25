@@ -1,4 +1,5 @@
-# Used to turn audio minutes into cost. Check a price before relying on it.
+# List prices. Azure prices are from its Retail Prices API, East US. Check a price before relying on it.
+# They are counted in full, even when the free monthly allowance would cover them.
 as_of: "2026-12-25"
 usd_per_audio_minute:
   whisper-base.en: 0
@@ -7,3 +8,10 @@ usd_per_audio_minute:
   # Nova-3 list price. Deepgram does not list the medical model separately, and opting out of
   # its model training may cost more.
   deepgram-nova-3-medical: 0.0043
+  azure-speech: 0.016667 # 1.00 per hour
+usd_per_page:
+  tesseract-5: 0
+  rapidocr-ppocr: 0
+  # An upper estimate from 0.75 per million tokens in and 3.75 out. The price doubles in 2027.
+  gemini-read: 0.01
+  azure-read: 0.0015 # 1.50 per 1,000 pages

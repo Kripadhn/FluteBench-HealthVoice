@@ -1,0 +1,29 @@
+# Each workflow is a set of facts and the order they appear in the finished document.
+# A new workflow needs an entry here, a rulebook in policies/, a severity for each new fact,
+# and its own cases.
+prior_auth:
+  title: Prior-authorization readiness
+  output: Request packet
+  sections:
+    Patient: [patient_name, date_of_birth, member_id]
+    Request: [service, symptom_side, symptom_duration, straight_leg_raise, prior_mri, bladder_symptoms]
+    Treatment tried: [drug, dose, route, frequency, drug_duration, therapy, therapy_duration]
+    Safety: [allergy]
+discharge:
+  title: Medication and discharge instructions
+  output: Instruction sheet
+  sections:
+    Patient: [patient_name, date_of_birth]
+    Take: [drug, dose, route, frequency, drug_duration]
+    Stop: [stop_drug]
+    Allergies: [allergy]
+    Follow-up: [follow_up_with, follow_up_in]
+    Get help: [warning_sign, warning_action]
+note:
+  title: Ambient clinical notes
+  output: Clinical note
+  sections:
+    Subjective: [patient_name, symptom, symptom_duration, fever, breathlessness, smoking, allergy]
+    Objective: [temperature, blood_pressure]
+    Assessment: [diagnosis]
+    Plan: [drug, dose, route, frequency, follow_up_in]

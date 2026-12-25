@@ -3,13 +3,15 @@ import json
 import httpx
 import numpy as np
 import pytest
+from PIL import Image
 
 from flutebench.cases import load_cases
 from flutebench.runner import RUN
 from fluteguard.redact import measure_redaction, redact
 from flutepipe.trace import ALLOWED, Stopped, Tracer
-from flutescribe.schema import Transcript, Word, low_confidence_report
-from flutescribe.speech import Deepgram
+from flutescribe.documents import AzureRead, GeminiRead
+from flutescribe.schema import Place, Token, Transcript, low_confidence_report
+from flutescribe.speech import AzureSpeech, Deepgram
 
 
 def test_redaction_keeps_the_clinical_facts():
@@ -25,7 +27,7 @@ def test_saved_traces_hold_no_content():
     text = "\n".join(p.read_text(encoding="utf-8") for p in paths).lower()
     for case in load_cases():
         for slot in ("patient_name", "member_id", "date_of_birth", "drug"):
-            assert case.facts[slot].lower() not in text
+            assert slot not in case.facts or case.facts[slot].lower() not in text
     for line in filter(None, text.splitlines()):
         assert set(json.loads(line)) <= {k.lower() for k in ALLOWED}
 
@@ -48,13 +50,13 @@ def test_kill_switch_and_budget_stop_a_call(tmp_path, monkeypatch):
 
 
 def test_flagged_words_report():
-    words = [Word(word="a", confidence=0.9), Word(word="15", confidence=0.4), Word(word="b")]
+    words = [Token(text="a", certainty=0.9), Token(text="15", certainty=0.4), Token(text="b")]
     t = Transcript(case_id="c", source="speech", provider="p", model="m", condition="clean",
-                   input_sha256="", words=words)  # fmt: skip
+                   input_sha256="", tokens=words)  # fmt: skip
     report = low_confidence_report(t, "index.html#c")
     assert (report["total_words"], report["flagged_words"]) == (3, 1)
     assert report["words"][0]["link"] == "index.html#c-w1"
-    t.words = [Word(word="a")]
+    t.tokens = [Token(text="a")]
     assert low_confidence_report(t, "x")["flagged_words"] is None
 
 
@@ -71,5 +73,75 @@ def test_deepgram_response_becomes_the_shared_format():
 
     client = httpx.Client(transport=httpx.MockTransport(reply))
     words = Deepgram("key", client).transcribe(np.zeros(1600, dtype=np.float32))
-    assert words == [Word(word="Naproxen,", start=0.1, end=0.6, confidence=0.97, speaker="1")]
+    assert words == [
+        Token(text="Naproxen,", place=Place(seconds=(0.1, 0.6)), certainty=0.97, voice="1")
+    ]
     assert seen["mip_opt_out"] == "true"
+
+
+@pytest.fixture
+def azure(monkeypatch):
+    for kind in ("SPEECH", "DOCUMENT"):
+        monkeypatch.setenv(f"AZURE_{kind}_ENDPOINT", "https://demo.cognitiveservices.azure.com/")
+        monkeypatch.setenv(f"AZURE_{kind}_KEY", "key")
+
+
+def test_azure_speech_response_becomes_the_shared_format(azure):
+    """Checks the mapping against the documented response. It does not call the service."""
+    answers = [
+        {
+            "RecognitionStatus": "Success",
+            "NBest": [{"Confidence": 0.9, "Display": "Naproxen, 500"}],
+        },
+        {"RecognitionStatus": "NoMatch"},
+    ]
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(200, json=answers.pop(0)))
+    )
+    pieces = [(0.0, np.zeros(16000)), (2.0, np.zeros(16000))]
+    tokens = AzureSpeech(None, client, lambda s: pieces).transcribe(np.zeros(1))
+    place = Place(seconds=(0.0, 1.0), exact=False)
+    assert tokens == [
+        Token(text="Naproxen,", place=place, certainty=0.9),
+        Token(text="500", place=place, certainty=0.9),
+    ]
+
+
+def _azure_read(address, status="succeeded"):
+    word = {"content": "Naproxen", "polygon": [1, 2, 9, 2, 9, 5, 1, 5], "confidence": 0.8,
+            "span": {"offset": 0, "length": 8}}  # fmt: skip
+    page = {"words": [word], "lines": [{"spans": [{"offset": 0, "length": 8}]}]}
+
+    def reply(request):
+        if request.method == "POST":
+            return httpx.Response(202, headers={"Operation-Location": address})
+        return httpx.Response(200, json={"status": status, "analyzeResult": {"pages": [page]}})
+
+    client = httpx.Client(transport=httpx.MockTransport(reply))
+    return AzureRead(client, wait=0).read(Image.new("L", (10, 10)))
+
+
+def test_azure_read_response_becomes_the_shared_format(azure):
+    tokens, lines = _azure_read("https://demo.cognitiveservices.azure.com/result/1")
+    assert tokens == [Token(text="Naproxen", place=Place(box=(1, 2, 9, 5)), certainty=0.8)]
+    assert lines == [0]
+
+
+def test_gemini_response_becomes_the_shared_format(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "key")
+    answer = {"finishReason": "STOP", "content": {"parts": [{"text": "Dose: 5 mg\n\nRoute: oral"}]}}
+    reply = httpx.MockTransport(lambda r: httpx.Response(200, json={"candidates": [answer]}))
+    tokens, lines = GeminiRead(httpx.Client(transport=reply)).read(Image.new("L", (10, 10)))
+    assert [t.text for t in tokens] == ["Dose:", "5", "mg", "Route:", "oral"]
+    assert lines == [0, 3]
+    answer["finishReason"] = "MAX_TOKENS"
+    with pytest.raises(RuntimeError):
+        GeminiRead(httpx.Client(transport=reply)).read(Image.new("L", (10, 10)))
+
+
+def test_azure_key_only_goes_to_azure(azure, monkeypatch):
+    with pytest.raises(RuntimeError):
+        _azure_read("https://elsewhere.example/result/1")
+    monkeypatch.setenv("AZURE_DOCUMENT_ENDPOINT", "https://elsewhere.example")
+    with pytest.raises(ValueError):
+        AzureRead()

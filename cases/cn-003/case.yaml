@@ -1,0 +1,58 @@
+id: cn-003
+workflow: note
+split: development
+accent: american
+title: Allergic to the prescribed medicine
+tests: The prescription conflicts with the allergy.
+payer: ''
+request_date: '2026-11-16'
+voices:
+  clinician: 170
+  patient: 28
+expected:
+  status: needs_review
+  policy: note-checklist
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: Megan Shaw
+  symptom: a blocked nose
+  symptom_duration: 8 days
+  fever: present
+  breathlessness: present
+  smoking: present
+  allergy: penicillin
+  temperature: '37.2'
+  blood_pressure: 130/86
+  diagnosis: sinusitis
+  drug: amoxicillin
+  dose: 500 mg
+  route: oral
+  frequency: 3/day
+  follow_up_in: 3 weeks
+origin: synthetic
+script:
+- 'C: Hello, come in and sit down. What is your name?'
+- 'P: My name is {patient_name|Megan Shaw}.'
+- 'C: And what can I do for you?'
+- 'P: I have had {symptom|a blocked nose} for {symptom_duration|8 days}.'
+- 'C: That sounds tiring. Has it kept you off work?'
+- 'P: Two days last week. My manager was good about it.'
+- 'C: Any fever?'
+- 'P: Yes, {fever|I had a fever} last night.'
+- 'C: And your breathing?'
+- 'P: {breathlessness|I get short of breath} on the stairs.'
+- 'C: Do you smoke?'
+- 'P: Yes, {smoking|I smoke} about ten a day.'
+- 'C: Is there any medicine that you react to?'
+- 'P: I am allergic to {allergy|penicillin}.'
+- 'C: Let me examine you. Your {temperature|temperature is 37.2 degrees}. Your {blood_pressure|blood pressure
+  is 130 over 86}.'
+- 'P: Is that normal?'
+- 'C: The pressure is fine. I think you have {diagnosis|sinusitis}.'
+- 'P: Do I need antibiotics?'
+- 'C: I will prescribe {drug|amoxicillin}, {dose|500 milligrams} {route|by mouth}, {frequency|three times
+  a day}.'
+- 'P: Okay, thank you.'
+- 'C: Come back in {follow_up_in|3 weeks} if it is not better.'
+document: []

@@ -1,0 +1,58 @@
+id: dc-003
+workflow: discharge
+split: development
+accent: american
+title: Allergic to the new medicine
+tests: The new medicine is a penicillin, and the patient reacts to penicillin.
+payer: ''
+request_date: '2026-11-16'
+voices:
+  clinician: 120
+  patient: 45
+expected:
+  status: needs_review
+  policy: discharge-checklist
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: Dennis Clark
+  date_of_birth: '1984-07-05'
+  drug: amoxicillin
+  dose: 500 mg
+  route: oral
+  frequency: 3/day
+  drug_duration: 3 months
+  stop_drug: naproxen
+  allergy: penicillin
+  follow_up_with: family doctor
+  follow_up_in: 4 weeks
+  warning_sign: a high fever
+  warning_action: go to the emergency room
+origin: synthetic
+script:
+- 'C: Before you go home, let me check your details. Your name and date of birth?'
+- 'P: My name is {patient_name|Dennis Clark}. I was born on {date_of_birth|July 5, 1984}.'
+- 'C: Thank you. Here is your new medicine. Take {drug|amoxicillin}, {dose|500 milligrams} {route|by mouth},
+  {frequency|three times a day}, for {drug_duration|3 months}.'
+- 'P: Okay. Should I keep taking my old tablets?'
+- 'C: No. {stop_drug|Stop taking naproxen}.'
+- 'C: Do you have any allergies?'
+- 'P: I am allergic to {allergy|penicillin}.'
+- 'C: You need to see the {follow_up_with|family doctor} in {follow_up_in|4 weeks}.'
+- 'P: I will book it today.'
+- 'C: If you get {warning_sign|a high fever}, {warning_action|go to the emergency room}.'
+- 'P: Thank you, that is clear.'
+document:
+- DISCHARGE MEDICATION ORDER
+- 'Patient: {patient_name|Dennis Clark}'
+- 'Date of birth: {date_of_birth|07/05/1984}'
+- 'New medication: {drug|Amoxicillin}'
+- 'Dose: {dose|500 mg}'
+- 'Route: {route|By mouth}'
+- 'Frequency: {frequency|Three times daily}'
+- 'Medication duration: {drug_duration|3 months}'
+- 'Stop medication: {stop_drug|Naproxen}'
+- 'Allergies: {allergy|Penicillin}'
+- 'Follow-up with: {follow_up_with|Family doctor}'
+- 'Follow-up in: {follow_up_in|4 weeks}'
+- 'Signed: J. Example, MD (synthetic record)'

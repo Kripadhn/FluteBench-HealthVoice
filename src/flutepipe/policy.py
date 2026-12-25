@@ -19,6 +19,7 @@ class Criterion(BaseModel):
 
 class Policy(BaseModel):
     id: str
+    workflow: str = "prior_auth"
     payer: str
     title: str
     note: str
@@ -39,12 +40,15 @@ def _tokens(s: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", s.lower())
 
 
-def retrieve(query: str, payer: str, date: str, policies: list[Policy]) -> list[Policy]:
+def retrieve(
+    query: str, payer: str, date: str, policies: list[Policy], workflow: str = "prior_auth"
+) -> list[Policy]:
     """Filter by payer and date first, then rank by keyword (BM25)."""
     pool = [
         p
         for p in policies
-        if p.payer == payer
+        if p.workflow == workflow
+        and p.payer == payer
         and p.effective_from <= date
         and (p.effective_to is None or date <= p.effective_to)
     ]

@@ -1,0 +1,23 @@
+{
+ "machine": "4 processor cores, no graphics card",
+ "screens": {
+  "users": 100,
+  "requests": 1584,
+  "list_p50_s": 0.005,
+  "document_p50_s": 0.003,
+  "list_p95_s": 0.01,
+  "document_p95_s": 0.004
+ },
+ "workers": {
+  "one_per_s": 3.81,
+  "two_per_s": 7.58,
+  "gain": 1.99
+ },
+ "killed_worker": {
+  "jobs": 20,
+  "held_when_killed": 1,
+  "finished": 20,
+  "lost": 0,
+  "repeated": 0
+ }
+}

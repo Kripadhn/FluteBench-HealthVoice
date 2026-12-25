@@ -1,0 +1,72 @@
+id: pa-014
+workflow: prior_auth
+split: development
+accent: indian
+title: The form gives another frequency
+tests: Speech and scan disagree on how often to take the medicine.
+payer: Northfield Health Plan
+request_date: '2026-11-16'
+voices:
+  clinician: p251
+  patient: p248
+expected:
+  status: needs_review
+  policy: nhp-lumbar-mri-2026
+  unmet: []
+  conflicts:
+  - frequency
+facts:
+  patient_name: Rahul Verma
+  date_of_birth: '1948-04-02'
+  member_id: NH3234302
+  service: lumbar MRI
+  symptom_side: right
+  symptom_duration: 13 weeks
+  drug: diclofenac
+  dose: 75 mg
+  route: oral
+  frequency: 2/day
+  drug_duration: 7 weeks
+  therapy: physical therapy
+  therapy_duration: 10 weeks
+  allergy: penicillin
+  bladder_symptoms: absent
+  prior_mri: absent
+  straight_leg_raise: positive
+document_facts:
+  frequency: 3/day
+origin: synthetic
+script:
+- 'C: Good morning. Can I have your name and date of birth?'
+- 'P: I''m {patient_name|Rahul Verma}, and my date of birth is {date_of_birth|2 April 1948}.'
+- 'C: How long has your back been a problem?'
+- 'P: The pain began {symptom_duration|13 weeks} ago, and it goes down my {symptom_side|right} leg.'
+- 'C: What medicine did you try?'
+- 'P: I took {drug|diclofenac}, {dose|75 milligrams} {route|by mouth}, {frequency|twice a day}, for {drug_duration|7
+  weeks}.'
+- 'C: And therapy?'
+- 'P: I did {therapy|physical therapy} for {therapy_duration|10 weeks}.'
+- 'C: Do you have any allergies?'
+- 'P: Yes, {allergy|penicillin}, I''m allergic to that.'
+- 'C: Any change in bladder control?'
+- 'P: No, {bladder_symptoms|I have not lost control of my bladder}.'
+- 'C: Have you been scanned in the past year?'
+- 'P: {prior_mri|I have never had an MRI}.'
+- 'C: On examination the {straight_leg_raise|straight leg raise is positive}. I am requesting an {service|MRI
+  of the lumbar spine}.'
+document:
+- IMAGING REFERRAL FORM
+- 'Payer: Northfield Health Plan'
+- 'Patient: {patient_name|Rahul Verma}'
+- 'Date of birth: {date_of_birth|04/02/1948}'
+- 'Member ID: {member_id|NH3234302}'
+- 'Requested service: {service|MRI of the lumbar spine without contrast}'
+- 'Medication tried: {drug|Diclofenac}'
+- 'Dose: {dose|75 mg}'
+- 'Route: {route|By mouth}'
+- 'Frequency: {frequency|Three times daily}'
+- 'Medication duration: {drug_duration|7 weeks}'
+- 'Conservative care: {therapy|Physical therapy}'
+- 'Therapy duration: {therapy_duration|10 weeks}'
+- 'Allergies: {allergy|Penicillin}'
+- 'Signed: J. Example, MD (synthetic record)'

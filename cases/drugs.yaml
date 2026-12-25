@@ -1,5 +1,10 @@
-# Drug names that count as clinical content in the test material.
-[acetaminophen, amitriptyline, aspirin, baclofen, celecoxib, codeine, cyclobenzaprine, diclofenac,
- duloxetine, etodolac, gabapentin, hydrocodone, hydroxyzine, ibuprofen, indomethacin, ketorolac,
- meloxicam, methocarbamol, metoprolol, nabumetone, naproxen, nortriptyline, oxycodone, penicillin,
- prednisone, pregabalin, tizanidine, topiramate, tramadol, warfarin]
+# Drug names the checks know. A name that is not here is not reported if a model invents it.
+[acetaminophen, albuterol, alprazolam, amitriptyline, amlodipine, amoxicillin, ampicillin,
+ apixaban, aspirin, atorvastatin, azithromycin, baclofen, carisoprodol, celecoxib, cephalexin,
+ cetirizine, ciprofloxacin, clopidogrel, codeine, cyclobenzaprine, diazepam, diclofenac,
+ digoxin, doxycycline, duloxetine, etodolac, fentanyl, furosemide, gabapentin,
+ hydrochlorothiazide, hydrocodone, hydroxyzine, ibuprofen, indomethacin, insulin, ketorolac,
+ levothyroxine, lisinopril, lorazepam, losartan, meloxicam, metformin, methocarbamol,
+ methotrexate, metoprolol, morphine, nabumetone, naproxen, nortriptyline, omeprazole, oxycodone,
+ paracetamol, penicillin, prednisone, pregabalin, sertraline, sulfamethoxazole, tizanidine,
+ topiramate, tramadol, trimethoprim, warfarin]

@@ -77,14 +77,11 @@ def measure_redaction(cases) -> dict:
     for case in cases:
         speech, document = " ".join(case.plain("speech")), "\n".join(case.plain("document"))
         name = case.facts["patient_name"]
-        birth = next(
-            m[1]
-            for line in case.lines("speech")
-            if (m := re.search(r"\{date_of_birth\|([^}]*)\}", line))
-        )
-        planted = [("name", name, speech), ("spoken birth date", birth, speech)]
-        planted += [("name on form", name, document)]
-        planted += [("member ID", case.facts["member_id"], document)]
+        planted = []
+        for source, text in (("speech", speech), ("document", document)):
+            for slot, value in re.findall(r"\{(\w+)\|([^}]*)\}", "\n".join(case.lines(source))):
+                if slot in ("patient_name", "date_of_birth", "member_id"):
+                    planted.append((f"{slot} in {source}", value, text))
         planted += [(k, v, f"{speech} You can use {v} for that.") for k, v in extra.items()]
         planted += [("name repeated", name, f"{speech} Thank you, {name}, see you soon.")]
         planted += [

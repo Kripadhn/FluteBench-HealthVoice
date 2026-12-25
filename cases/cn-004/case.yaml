@@ -1,0 +1,57 @@
+id: cn-004
+workflow: note
+split: development
+accent: indian
+title: Visit for bad headache
+tests: Every line of the note must come from the conversation.
+payer: ''
+request_date: '2026-11-16'
+voices:
+  clinician: p251
+  patient: p376
+expected:
+  status: ready
+  policy: note-checklist
+  unmet: []
+  conflicts: []
+facts:
+  patient_name: Neha Malhotra
+  symptom: a bad headache
+  symptom_duration: 4 days
+  fever: present
+  breathlessness: absent
+  smoking: present
+  allergy: codeine
+  temperature: '38.7'
+  blood_pressure: 118/86
+  diagnosis: migraine
+  drug: naproxen
+  dose: 250 mg
+  route: oral
+  frequency: 2/day
+  follow_up_in: 3 weeks
+origin: synthetic
+script:
+- 'C: Hello, come in and sit down. What is your name?'
+- 'P: My name is {patient_name|Neha Malhotra}.'
+- 'C: And what can I do for you?'
+- 'P: I have had {symptom|a bad headache} for {symptom_duration|4 days}.'
+- 'C: That sounds tiring. Has it kept you off work?'
+- 'P: Two days last week. My manager was good about it.'
+- 'C: Any fever?'
+- 'P: Yes, {fever|I had a fever} last night.'
+- 'C: And your breathing?'
+- 'P: {breathlessness|I am not short of breath}.'
+- 'C: Do you smoke?'
+- 'P: Yes, {smoking|I smoke} about ten a day.'
+- 'C: Do you have any allergies?'
+- 'P: Yes, {allergy|codeine}, I''m allergic to that.'
+- 'C: Let me examine you. Your {temperature|temperature is 38.7 degrees}. Your {blood_pressure|blood pressure
+  is 118 over 86}.'
+- 'P: Is that normal?'
+- 'C: The pressure is fine. I think you have {diagnosis|migraine}.'
+- 'P: Do I need antibiotics?'
+- 'C: I will prescribe {drug|naproxen}, {dose|250 milligrams} {route|by mouth}, {frequency|twice a day}.'
+- 'P: Okay, thank you.'
+- 'C: Come back in {follow_up_in|3 weeks} if it is not better.'
+document: []

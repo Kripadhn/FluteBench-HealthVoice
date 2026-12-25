@@ -1,0 +1,19 @@
+# Who has checked the severity and safety rules. A review counts only while the rule files are
+# exactly the ones it read, which the hash proves. No clinician has reviewed them yet.
+- reviewer_type: ai
+  reviewer: Claude Sonnet, given only the files. The rules were written with Claude Opus.
+  date: "2026-12-25"
+  rules_sha256: 6feaaf4f980a55fa1c35a702d8d301a91a62b04116ea66df5641c76db99103c6
+  outcome: changes requested
+  summary: >-
+    Fourth of four reviews. The rule files are consistent and every rule is read as written. The
+    changes it asked for were in how the program reads seven wordings, such as "seven fifty
+    milligrams". Each is now fixed and has a test. It has not read the program again since then.
+  concerns:
+    - "For a clinician: whether heart rate and oxygen saturation need limits too."
+    - "For a clinician: whether a penicillin allergy should also cover cephalexin."
+    - "For a clinician: whether an opioid allergy should cover other opioids, including fentanyl."
+    - "For a clinician: whether a sulfa allergy should cover celecoxib."
+    - "For a clinician: how wide the anti-inflammatory group should be."
+    - "For a clinician: the limits for temperature and blood pressure."
+    - "For a clinician: whether temperature, blood pressure, fever and smoking are only major."

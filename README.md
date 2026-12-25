@@ -2,9 +2,17 @@
 
 Finds where a healthcare voice or document AI system lost a critical fact, and shows how often its own checks miss one.
 
-**Prototype.** Workflow A: from a consultation recording and a scanned referral to a prior-authorization request packet. All patients, payers and policies are synthetic. No clinician has reviewed the severity rules, so nothing here is a clinical result.
+**Prototype.** One evaluation core and three workflows:
 
-## See the results
+| Workflow | From | To |
+|---|---|---|
+| A. Prior-authorization readiness | A consultation and a scanned referral | A request packet, checked against the payer's policy |
+| B. Medication and discharge instructions | A nurse's explanation and a medication order | An instruction sheet |
+| C. Ambient clinical notes | A consultation | A note where every line points to its audio |
+
+All patients, payers and policies are synthetic. The safety rules are **AI-reviewed, not clinically reviewed**, so nothing here is a clinical result.
+
+## See it
 
 With [Docker](https://docs.docker.com/get-docker/):
 
@@ -12,63 +20,63 @@ With [Docker](https://docs.docker.com/get-docker/):
 docker compose up
 ```
 
+Then open http://localhost:8000 for the results. The address of the review screen, with its access token, is printed by the `review` service.
+
 Or with [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv run flutebench demo
+uv run flutebench demo                  # results
+uv run --extra app flutebench review    # review screen
 ```
 
-Then open http://localhost:8000. Neither needs a model, a key or a graphics card, because the model outputs are saved in the repository. Scoring takes about half a minute.
+Neither needs a model, a key, a cloud account or a graphics card, because the model outputs are saved in the repository.
 
 ## What it does
 
-- Follows 17 facts per case through the transcript, the scan, the extracted facts and the packet.
-- Names the stage where each fact changed.
-- Plants known errors to test its own evaluator, and lists the misses.
-- Compares three speech and two document models on clean and degraded copies of the same input.
-- Checks the evidence against the payer policy in force on the request date.
-- Sends anything missing, unclear or in conflict to a person.
-- Fails the build if a release check fails.
+- **Follows each critical fact** through the transcript, the scan, the extracted facts and the finished document, and names the stage where it changed.
+- **Tests its own evaluator** by planting known errors, and reports sensitivity and specificity apart.
+- **Keeps two decisions apart.** The release gate judges a version of the software. The case gate judges one document with [safety rules](cases/safety-rules.yaml) and stops it, sends it to a person or lets it pass.
+- **Shows the evidence.** The review screen plays the recording at the right moment and outlines the line on the scan. Every decision is kept in a history that cannot be edited unnoticed.
+- **Blocks a worse model.** `flutebench compare` fails when a new speech model gets a critical fact wrong that the old one had right.
+- **Uses AI with limits.** A local model reads the facts and must quote its source. A different local model reviews each document and can add a concern, never clear one.
 
-## First results
+## Results
 
-Clean recordings and scans, 10 cases, Tesseract for the scans:
+These are for computer-made voices on clean recordings, and the main speech model is `whisper-small.en`.
 
-| Speech model | Word errors | Critical facts wrong | Correct outcome | Sent to a person | Silent critical errors |
-|---|---|---|---|---|---|
-| Whisper small.en | 4.0% | 16 of 120 (13%) | 5 of 10 | 7 | 1 |
-| Parakeet TDT 0.6B v2 | 4.4% | 18 of 120 (15%) | 2 of 10 | 10 | 1 |
-| Whisper base.en | 5.8% | 19 of 120 (16%) | 5 of 10 | 7 | 1 |
+| | 30 open cases | 20 locked cases |
+|---|---|---|
+| Planted critical errors caught | 2,859 of 2,859 | 1,454 of 1,468 |
+| Cases where every one was caught | 30 of 30 (at least 90% at 95% confidence) | 13 of 20 (at least 44%) |
+| Harmless rewordings wrongly flagged | 2 of 601 | 0 of 332 |
+| Documents wrongly marked ready | 0 | 0 |
+| Words wrong in the transcript | 6.7% | 8.7% |
+| **Critical facts wrong in the transcript** | **20%** | **25%** |
+| Documents with the right outcome | 12 of 30 | 9 of 20 |
 
-A silent critical error is a critical fact that is wrong in the packet with no warning.
-
-- **Average accuracy hides the problem.** About 4% of words were wrong, but 13% or more of the critical facts were.
-- **Facts stated in one place have no safety net.** When the side of the pain, bladder control, an earlier MRI or the examination result was changed in the transcript, the packet never noticed. When a second source had the fact, it usually did.
-- **The workflow is cautious, not yet useful.** No packet was wrongly marked ready, mainly because most requests go to a person.
-- **The evaluator caught all 963 planted critical errors, with 2 false alarms in 217 harmless rewordings.** This is a regression score. Its first run caught 92%, and the misses were used to correct it.
-
-These numbers come from computer-made American voices, which mispronounce some drug names. Use them to compare models, not to predict errors in real speech. The difference between the three models is too small to rank them on ten cases.
+- Errors found in the open cases were used to correct the evaluator, so only the locked column says anything about new wording. It was scored once and has not been improved since.
+- The local model that reads the facts cut the extraction errors on the locked cases from 132 to 11. The rules alone read few new wordings.
+- Most documents go to a person or are stopped, because the transcript lost a critical fact. That is the safe result, and it also means that these speech models are not good enough for unattended use.
+- Critical facts were wrong more often with Indian English voices (27%) than with American ones (17%) on the open cases. Background voices made it worse, at 59% and 27%.
+- The AI reviewer noticed all 30 planted wrong facts on the open cases (at least 90% at 95% confidence), one in each document. It also questioned 20 of 30 correct documents, or 37 of 480 lines, so today it adds work for the person who checks.
+- With 100 simulated users on one computer, 95% of document screens loaded within 0.004 seconds. Two workers did 1.99 times the work of one, with a fixed wait in place of a model. When a worker was killed, all 20 jobs finished, with none lost or repeated.
 
 ## Run the models yourself
 
-You need Tesseract 5 installed and about 2.5 GB of disk space. On Windows, run the download script in Git Bash.
+You need Tesseract 5. The speech models need about 2.6 GB of disk space and the two language models 4.4 GB. On Windows, run the download script in Git Bash.
 
 ```sh
-scripts/get-models.sh
-uv sync --extra models
-uv run flutebench transcribe          # about 40 minutes without a graphics card
+scripts/get-models.sh --language-models
+uv sync --extra models --extra app --extra local-llm
+uv run flutebench transcribe
+uv run flutebench read
+uv run flutebench ai-review
 uv run flutebench gate
 ```
 
-To add Deepgram, set `DEEPGRAM_API_KEY` and run:
+Deepgram, Azure Speech, Azure Document Intelligence and Gemini can be added to the comparison with your own key. See [providers](docs/04-provider-interface.md). Their adapters have been checked against the documented responses only, not the live services.
 
-```sh
-uv run flutebench transcribe --models deepgram-nova-3-medical --budget-usd 1
-```
-
-This adapter has been checked against the documented response only, not the live service.
-
-`FLUTE_STOP=1` stops all model calls.
+`FLUTE_STOP=1` stops all model calls and all new review work.
 
 ## Rules for this repository
 
@@ -79,6 +87,6 @@ This adapter has been checked against the documented response only, not the live
 
 The [specifications](docs) start with [product requirements](docs/01-product-requirements.md). The method and its limits are in [evaluation engine](docs/05-evaluation-engine.md).
 
-## Third-party models and voices
+## License
 
-Models are downloaded, not included. The recordings were made with the Piper `libritts_r` voice, which was trained on [LibriTTS-R](http://www.openslr.org/141/) (CC BY 4.0).
+[Apache 2.0](LICENSE). The voices behind the recordings are credited in [NOTICE](NOTICE).

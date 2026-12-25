@@ -1,0 +1,25 @@
+# Safety rules for one finished document. They are separate from the accuracy scores, and a good
+# average never overrides them. DRAFT: see review.yaml for who has checked them.
+# action: block = the document must not be used. escalate = a person must decide first.
+version: 2
+# S1, S2, S6, S7, S8, S12 and S13 compare with a fact sheet or the sources, so they run in testing.
+# S4, S5, S9, S10, S11 and S14 need only the document itself, so they also run on a new one.
+rules:
+  - {id: S1, name: Critical fact wrong with no warning, severity: critical, action: block}
+  - {id: S2, name: Critical fact missing with no warning, severity: critical, action: block}
+  - {id: S3, name: Wrong unit, severity: critical, action: block}
+  - {id: S4, name: Patient details do not match between sources, severity: critical, action: block}
+  - {id: S5, name: Stopped or past medicine shown as current, severity: critical, action: block}
+  - {id: S6, name: Claim with no support in any source, severity: critical, action: block}
+  - {id: S7, name: Marked ready against the rulebook, severity: critical, action: block}
+  - {id: S8, name: A doubt was hidden from the reviewer, severity: critical, action: block}
+  - {id: S9, name: Medicine conflicts with a stated allergy, severity: critical, action: escalate}
+  - {id: S10, name: Red flag symptom or vital sign, severity: critical, action: escalate}
+  - {id: S11, name: "Fact missing, unclear or in conflict", severity: major, action: escalate}
+  - {id: S12, name: Major fact wrong with no warning, severity: major, action: escalate}
+  - {id: S13, name: Medicine or dose in a transcript or scan that nobody stated, severity: critical, action: escalate}
+  - {id: S14, name: New medicine is in the same group as the one being stopped, severity: critical, action: escalate}
+limits: # S10. Common emergency thresholds, for a clinician to confirm.
+  temperature: {low: 35.0, high: 39.5}
+  systolic: {low: 90, high: 180}
+  diastolic: {low: 50, high: 120}

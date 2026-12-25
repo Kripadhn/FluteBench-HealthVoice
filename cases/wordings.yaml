@@ -1,0 +1,115 @@
+# How the scripted interviewer and patient say things. Locked cases use other wordings,
+# which are not in this repository.
+prior_auth:
+  open:
+  - ask:
+    - Good morning. Can I have your name and date of birth?
+    - Hello, please tell me who you are.
+    answer:
+    - My name is {patient_name}. I was born on {date_of_birth}.
+    - I'm {patient_name}, and my date of birth is {date_of_birth}.
+  - ask:
+    - How long has your back been a problem?
+    - When did this start?
+    answer:
+    - The pain began {symptom_duration} ago, and it goes down my {symptom_side} leg.
+    - I've had this pain for {symptom_duration}. It's on the {symptom_side} side.
+  - ask:
+    - What medicine did you try?
+    - Were you given any tablets?
+    answer:
+    - I took {drug}, {dose} {route}, {frequency}, for {drug_duration}.
+    - The doctor gave me {drug}, {dose}, {frequency}. I took it {route} for {drug_duration}.
+  - ask:
+    - And therapy?
+    - Did you do any exercises with a therapist?
+    answer:
+    - I did {therapy|physical therapy} for {therapy_duration}.
+    - I went to {therapy|physical therapy}. That was {therapy_duration}.
+  exam:
+  - On examination the {straight_leg_raise|straight leg raise is RESULT}. I am requesting an {service|MRI of the lumbar spine}.
+allergy:
+  ask:
+  - Do you have any allergies?
+  - Is there any medicine that you react to?
+  answer:
+  - I am allergic to {allergy}.
+  - Yes, {allergy}, I'm allergic to that.
+no_allergy:
+  ask:
+  - Do you have any allergies?
+  - Is there any medicine that you react to?
+  answer:
+  - '{allergy|No, I have no allergies}.'
+  - '{allergy|No known allergies}.'
+bladder_symptoms:
+  absent:
+    ask:
+    - Any change in bladder control?
+    answer:
+    - '{bladder_symptoms|I have no bladder problems}.'
+    - No, {bladder_symptoms|I have not lost control of my bladder}.
+  present:
+    ask:
+    - Any change in bladder control?
+    answer:
+    - Yes, {bladder_symptoms|I lost control of my bladder} yesterday.
+prior_mri:
+  absent:
+    ask:
+    - Have you been scanned in the past year?
+    answer:
+    - No, {prior_mri|I have not had an MRI}.
+    - '{prior_mri|I have never had an MRI}.'
+  present:
+    ask:
+    - Have you been scanned in the past year?
+    answer:
+    - Yes, {prior_mri|I had an MRI} in the summer.
+fever:
+  absent:
+  - No, {fever|I have not had a fever}.
+  present:
+  - Yes, {fever|I had a fever} last night.
+breathlessness:
+  absent:
+  - '{breathlessness|I am not short of breath}.'
+  present:
+  - '{breathlessness|I get short of breath} on the stairs.'
+smoking:
+  absent:
+  - '{smoking|I do not smoke}.'
+  present:
+  - Yes, {smoking|I smoke} about ten a day.
+discharge:
+- 'C: Before you go home, let me check your details. Your name and date of birth?'
+- 'P: My name is {patient_name}. I was born on {date_of_birth}.'
+- 'C: Thank you. Here is your new medicine. Take {drug}, {dose} {route}, {frequency}, for {drug_duration}.'
+- 'P: Okay. Should I keep taking my old tablets?'
+- 'C: No. {stop_drug|Stop taking STOP}.'
+- ALLERGY
+- 'C: You need to see the {follow_up_with} in {follow_up_in}.'
+- 'P: I will book it today.'
+- 'C: If you get {warning_sign}, {warning_action}.'
+- 'P: Thank you, that is clear.'
+note:
+- 'C: Hello, come in and sit down. What is your name?'
+- 'P: My name is {patient_name}.'
+- 'C: And what can I do for you?'
+- 'P: I have had {symptom} for {symptom_duration}.'
+- 'C: That sounds tiring. Has it kept you off work?'
+- 'P: Two days last week. My manager was good about it.'
+- 'C: Any fever?'
+- FEVER
+- 'C: And your breathing?'
+- BREATH
+- 'C: Do you smoke?'
+- SMOKE
+- ALLERGY
+- 'C: Let me examine you. Your {temperature|temperature is TEMP degrees}. Your {blood_pressure|blood pressure is BP}.'
+- 'P: Is that normal?'
+- 'C: The pressure is fine. I think you have {diagnosis}.'
+- 'P: Do I need antibiotics?'
+- 'C: I will prescribe {drug}, {dose} {route}, {frequency}.'
+- 'P: Okay, thank you.'
+- 'C: Come back in {follow_up_in} if it is not better.'
