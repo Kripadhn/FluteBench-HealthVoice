@@ -10,7 +10,7 @@ from flutebench.cases import CASES, Case
 from flutebench.runner import RUN
 from flutebench.scoring import PERFECT, Bench, compare, from_text, lower_bound, perfect
 from fluteeval.ledger import read_text
-from flutepipe.extract import extract_speech
+from flutepipe.extract import extract_speech, read_yes_no
 from flutepipe.extract_llm import merge, read_answers
 from flutepipe.policy import load_policies, retrieve
 
@@ -153,3 +153,17 @@ def test_readers_that_disagree_send_the_fact_to_a_person():
     joined = merge(rules, model)
     assert joined.unclear == ["dose"]
     assert joined.facts["drug"] == rules.facts["drug"]
+
+
+def test_the_model_reader_understands_yes_and_no():
+    quote = "I lost control of my bladder twice this week. It has never happened before."
+    assert read_yes_no("bladder_symptoms", quote) == "present"
+    assert read_yes_no("prior_mri", "I have never had an MRI.") == "absent"
+    assert read_yes_no("breathlessness", "No fever, but I get short of breath.") == "present"
+
+
+def test_answers_without_item_names_are_read_in_order():
+    t = perfect(cases["dc-001"], "speech")
+    slots = ["drug", "dose", "route"]
+    found = read_answers(t, slots, "prednisone\nnot stated\nby mouth").facts
+    assert {s: f.value for s, f in found.items()} == {"drug": "prednisone", "route": "oral"}

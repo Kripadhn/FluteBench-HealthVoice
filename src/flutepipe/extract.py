@@ -118,9 +118,12 @@ def _as_needed(s: str) -> str:
 
 SINGULAR = {"nsaids": "nsaid", "penicillins": "penicillin", "opioids": "opioid",
             "sulfas": "sulfa", "sulfonamide": "sulfa", "sulfonamides": "sulfa"}  # fmt: skip
-ALLERGENS = DRUGS | set(SINGULAR) | set(SINGULAR.values()) | {"latex"}
+ALLERGENS = DRUGS | set(SINGULAR) | set(SINGULAR.values()) | {"latex", "iodine"}
 FOLLOW_UP = r"\b(?:the|your) ((?:[a-z]+ )?(?:clinic|doctor)) in (\d+ (?:day|week|month)s?)\b"
 ACTION = r"(go to the emergency room|call the clinic at once)"
+
+
+NOT_SHORT_OF_BREATH = re.compile(r"\b(?:not|never)(?: (?!fever|cough)\w+){0,2} short of breath\b")
 
 
 def _follow_up_and_visit(n: str, s: _Sentence, add, add_yes_no) -> None:
@@ -139,7 +142,7 @@ def _follow_up_and_visit(n: str, s: _Sentence, add, add_yes_no) -> None:
     if re.search(r"\bfever\b", n) and not re.search(r"\bif you\b", n):
         add_yes_no("fever", "fever", n, s)
     if re.search(r"\bshort of breath\b", n):
-        if re.search(r"\b(?:not|never)(?: (?!fever|cough)\w+){0,2} short of breath\b", n):
+        if NOT_SHORT_OF_BREATH.search(n):
             add("breathlessness", "absent", "not short of breath", s)
         else:
             add("breathlessness", "present", "short of breath", s)
@@ -250,7 +253,10 @@ def extract_speech(t: Transcript, threshold: float = 0.7) -> Extraction:
             elif m := re.search(r"\b([a-z]+) i am allergic to that\b", n) or re.search(
                 r"\ballergic to ([a-z]+)\b", n
             ):
-                add("allergy", SINGULAR.get(m[1], m[1]), m[1], s)
+                if m[1] in ALLERGENS:
+                    add("allergy", SINGULAR.get(m[1], m[1]), m[1], s)
+                else:
+                    several.add("allergy")  # a word it does not know, so a person must look
         if "bladder" in n:
             clause = next(p for p in re.split(r"\b(?:but|though|although)\b", n) if "bladder" in p)
             if _cannot_control(clause):
@@ -335,8 +341,38 @@ def _field(slot: str, s: str) -> tuple[str, str] | None:
             return (m[0], m[0]) if m else None
         case "allergy":
             m = re.match(r"([a-z]+)(?: drugs?)?$", s)
-            return (SINGULAR.get(m[1], m[1]), m[1]) if m else None
+            known = m and m[1] in ALLERGENS | {"none"}
+            return (SINGULAR.get(m[1], m[1]), m[1]) if known else None
     raise AssertionError(slot)
+
+
+TOPIC = {"bladder_symptoms": "bladder", "prior_mri": "mri", "fever": "fever",
+         "breathlessness": "breath", "smoking": "smok"}  # fmt: skip
+
+
+def read_yes_no(slot: str, quote: str) -> str | None:
+    """Read one yes/no fact from words already known to be about it.
+
+    "I lost control twice. It has never happened before." is a yes, so only the sentence and the
+    clause that name the topic count. If none does and the parts disagree, there is no answer.
+    """
+    parts = [
+        clause
+        for sentence in re.split(r"(?<=[.?!])\s+", quote)
+        for clause in re.split(
+            r"\b(?:but|though|although|however)\b", " ".join(normalize(sentence))
+        )
+        if clause
+    ]
+    n = next((p for p in parts if TOPIC[slot] in p), None)
+    if n is None:
+        said = {"absent" if NEGATION.search(p) else "present" for p in parts}
+        return said.pop() if len(said) == 1 else None
+    if slot == "bladder_symptoms" and _cannot_control(n):
+        return "present"
+    if slot == "breathlessness" and "short of breath" in n:
+        return "absent" if NOT_SHORT_OF_BREATH.search(n) else "present"
+    return "absent" if NEGATION.search(n) else "present"
 
 
 def read_value(slot: str, s: str) -> str | None:
@@ -374,7 +410,8 @@ def read_value(slot: str, s: str) -> str | None:
             if NEGATION.search(s):
                 return "none"
             words = re.sub(r"\b(?:i am|allerg\w+|to|drugs?|yes)\b", "", s).split()
-            return SINGULAR.get(words[0], words[0]) if len(words) == 1 else None
+            known = len(words) == 1 and words[0] in ALLERGENS
+            return SINGULAR.get(words[0], words[0]) if known else None
         case "temperature":
             value = first(r"\b\d{2,3}(?:\.\d)?\b")
             return _celsius(value) if value else None
@@ -404,8 +441,8 @@ def extract_document(t: Transcript, threshold: float = 0.7) -> Extraction:
             if not m:
                 continue
             hit = _field(slot, m[1])
-            if slot == "allergy" and not hit and len(m[1].split()) > 1:
-                result.unclear.append(slot)  # more than one allergy, or words it cannot read
+            if slot == "allergy" and not hit:
+                result.unclear.append(slot)  # more than one allergy, or a word it does not know
             if hit:
                 tokens = set(hit[1].split())
                 low = any(
