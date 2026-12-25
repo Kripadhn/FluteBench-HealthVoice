@@ -34,6 +34,8 @@ They are reported apart. The unit is a whole case, because errors in one recordi
 
 They were first scored with perfect text, before any change was made because of them. The evaluator read every fact correctly in the new wording. The rules extractor found 142 of 310 facts (46%), and no document was wrongly marked ready. That total led to the local-model extractor. The model was then adjusted on the development cases only. So the locked cases have influenced one design choice, and never a rule or a wording. After that the readers were changed once more, for wordings that an AI review of the rules found, before the locked recordings were scored.
 
+The recordings were then scored once. The 14 misses were all in the planted allergy and bladder errors. An open case later showed that the allergy error was planted wrongly in some wordings, and that was corrected. The locked score was not run again, so it includes those plants.
+
 ## AI review
 
 - **Of the rules:** a different AI model read the severity and safety rules, and its concerns were fixed. The record is in [`cases/review.yaml`](../cases/review.yaml). It does not replace a clinician.

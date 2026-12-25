@@ -550,7 +550,9 @@ def totals_only(results: dict) -> dict:
                 for k, v in x.items()
                 if k not in hidden and not (k == "cases" and isinstance(v, list))
             }
-        return [strip(v) for v in x] if isinstance(x, list) else x
+        if isinstance(x, list):  # leave out the conditions that were not run
+            return [strip(v) for v in x if not (isinstance(v, dict) and v.get("cases_run") == 0)]
+        return x
 
     return strip(results)
 

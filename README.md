@@ -42,7 +42,23 @@ Neither needs a model, a key, a cloud account or a graphics card, because the mo
 
 ## Results
 
-RESULTS
+These are for computer-made voices on clean recordings, and the main speech model is `whisper-small.en`.
+
+| | 30 open cases | 20 locked cases |
+|---|---|---|
+| Planted critical errors caught | 2,859 of 2,859 | 1,454 of 1,468 |
+| Cases where every one was caught | 30 of 30 (at least 90% at 95% confidence) | 13 of 20 (at least 44%) |
+| Harmless rewordings wrongly flagged | 2 of 601 | 0 of 332 |
+| Documents wrongly marked ready | 0 | 0 |
+| Words wrong in the transcript | 6.7% | 8.7% |
+| **Critical facts wrong in the transcript** | **20%** | **25%** |
+| Documents with the right outcome | 12 of 30 | 9 of 20 |
+
+- Errors found in the open cases were used to correct the evaluator, so only the locked column says anything about new wording. It was scored once and has not been improved since.
+- The local model that reads the facts cut the extraction errors on the locked cases from 132 to 11. The rules alone read few new wordings.
+- Most documents go to a person or are stopped, because the transcript lost a critical fact. That is the safe result, and it also means that these speech models are not good enough for unattended use.
+- Critical facts were wrong more often with Indian English voices (27%) than with American ones (17%) on the open cases.
+- With 100 simulated users on one computer, 95% of document screens loaded within 0.004 seconds. Two workers did 1.99 times the work of one, with a fixed wait in place of a model. When a worker was killed, all 20 jobs finished, with none lost or repeated.
 
 ## Run the models yourself
 

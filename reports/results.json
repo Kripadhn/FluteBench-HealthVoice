@@ -9758,14 +9758,14 @@
  "planted": {
   "planted": 3299,
   "planted_critical": 2859,
-  "caught_critical": 2857,
-  "caught_all": 3297,
+  "caught_critical": 2859,
+  "caught_all": 3299,
   "contained_by_packet": 1606,
   "controls": 601,
   "false_alarms": 2,
   "cases": 30,
-  "cases_all_caught": 28,
-  "sensitivity_lower95": 0.8047,
+  "cases_all_caught": 30,
+  "sensitivity_lower95": 0.905,
   "cases_no_false_alarm": 28,
   "specificity_lower95": 0.8047,
   "clean_cases_flagged": 0,
@@ -9814,7 +9814,7 @@
     "stage": "speech",
     "error": "allergy changed",
     "planted": 49,
-    "caught": 47,
+    "caught": 49,
     "contained": 35,
     "severity": "critical"
    },
@@ -10187,28 +10187,7 @@
     "severity": "major"
    }
   ],
-  "misses": [
-   {
-    "case_id": "pa-013",
-    "base": "parakeet-tdt-0.6b-v2 + tesseract-5",
-    "stage": "speech",
-    "error": "allergy changed",
-    "target": "allergy",
-    "severity": "critical",
-    "caught": false,
-    "contained": true
-   },
-   {
-    "case_id": "pa-019",
-    "base": "parakeet-tdt-0.6b-v2 + tesseract-5",
-    "stage": "speech",
-    "error": "allergy changed",
-    "target": "allergy",
-    "severity": "critical",
-    "caught": false,
-    "contained": true
-   }
-  ],
+  "misses": [],
   "false_alarm_list": [
    {
     "case_id": "pa-003",
@@ -10241,7 +10220,7 @@
   "checks": [
    {
     "check": "Planted critical errors caught",
-    "value": 0.9993,
+    "value": 1.0,
     "rule": ">=",
     "limit": 0.95,
     "passed": true

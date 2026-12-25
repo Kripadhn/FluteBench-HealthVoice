@@ -119,7 +119,7 @@ def _drop_negation(topic: str) -> Callable[[str], str]:
 
 
 def _allergy(text: str) -> str:
-    changed = re.sub(r"\byes, [a-z]+, (?=I'm allergic)", "Yes, tramadol, ", text, flags=re.I)
+    changed = re.sub(r"\byes,? [a-z]+[,.] (?=I'm allergic)", "Yes, tramadol, ", text, flags=re.I)
     if changed != text:
         return changed
     changed = re.sub(r"(allergic to |allergies: )(?!none)[a-z]+", r"\1tramadol", text, flags=re.I)
