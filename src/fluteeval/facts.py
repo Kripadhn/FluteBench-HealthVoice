@@ -84,9 +84,34 @@ FREQUENCIES = [
 
 MILLIGRAMS = {"mcg": 0.001, "mg": 1, "g": 1000}
 # "I cannot control my bladder" holds a negative word and still means the problem is there.
-LOST_CONTROL = re.compile(
-    r"\b(?:not|unable to) (?:always |fully )?(?:control|hold)\b|\bno (?:bladder )?control\b"
+NO_CONTROL = re.compile(
+    r"\b(?:can not|could not|no longer|unable to|not able to|not been able to|never|do not have|"
+    r"have no|without)((?: \w+){0,3}) (?:control|hold)\b"
 )
+TROUBLE = {"trouble", "problem", "problems", "issue", "issues", "difficulty", "lost", "loss"}
+SHORT_OF_BREATH = re.compile(
+    r"(?:\b(?:no|not|never|without|denies)((?: \w+){0,2}) )?short(?:ness)? of breath\b"
+)
+
+
+def _polarity(slot: str, s: str) -> str | None:
+    # "No fever but I am short of breath": only the part about this fact counts.
+    parts = [
+        p
+        for p in re.split(r"\b(?:but|though|although|however)\b", s)
+        if ABOUT[slot] & set(p.split())
+    ]
+    if not parts:
+        return None
+    if (stated := s.split()[-1]) in ("absent", "present"):
+        return stated
+    if slot == "bladder_symptoms":
+        if any(not TROUBLE & set(m[1].split()) for m in NO_CONTROL.finditer(parts[0])):
+            return "present"
+    if slot == "breathlessness" and (m := SHORT_OF_BREATH.search(parts[0])):
+        denied = m[1] is not None and not {"fever", "cough", "pain"} & set(m[1].split())
+        return "absent" if denied else "present"
+    return "absent" if NEGATORS & set(parts[0].split()) else "present"
 
 
 def canonical(slot: str, text: str) -> str | None:
@@ -111,8 +136,11 @@ def canonical(slot: str, text: str) -> str | None:
                 return "emergency"
             return "call clinic" if "clinic" in tokens else None
         case "temperature":
-            m = re.search(r"\b(3\d|4\d)(?:\.(\d))?\b", s)
-            return f"{float(m[0]):g}" if m else None
+            m = re.search(r"\b(?:[34]\d|9\d|10\d)(?:\.\d)?\b", s)
+            if not m:
+                return None
+            value = float(m[0])  # above 50 it can only be Fahrenheit
+            return f"{round((value - 32) * 5 / 9, 1) if value > 50 else value:g}"
         case "pressure":
             m = re.search(r"\b(\d{2,3}) (?:over )?(\d{2,3})\b", s)
             return f"{m[1]}/{m[2]}" if m else None
@@ -135,7 +163,11 @@ def canonical(slot: str, text: str) -> str | None:
             m = re.search(r"\b(\d+) times (?:(?:a|per) day|daily)\b", s)
             value = f"{m[1]}/day" if m else None
             value = value or next((v for p, v in FREQUENCIES if re.search(p, s)), None)
-            return f"{value} as needed" if value and re.search(r"\bas needed|prn\b", s) else value
+            return (
+                f"{value} as needed"
+                if value and re.search(r"\b(?:(?:as|if|when) (?:needed|required)|prn)\b", s)
+                else value
+            )
         case "side":
             sides = {t for t in tokens if t in ("left", "right")}
             return "both" if len(sides) == 2 else next(iter(sides), None)
@@ -146,13 +178,10 @@ def canonical(slot: str, text: str) -> str | None:
             if re.search(r"\b(no|not|none|denies|nkda)\b", s) and not re.search(r"\bnot take\b", s):
                 return "none"
             s = re.sub(r"\b(allergic to|allergy|allergies|i am|drugs?)\b", "", s).strip()
+            s = re.sub(r"\bsul(?:fonamides?|fas|pha)\b", "sulfa", s)
             return re.sub(r"\b(nsaid|penicillin|opioid)s\b", r"\1", s) or None
         case "polarity":
-            if not ABOUT[slot] & set(tokens):
-                return None
-            if slot == "bladder_symptoms" and LOST_CONTROL.search(s):
-                return "present"
-            return "absent" if NEGATORS & set(tokens) else "present"
+            return _polarity(slot, s)
         case "result":
             found = {t for t in tokens if t in ("positive", "negative")}
             return found.pop() if len(found) == 1 else None

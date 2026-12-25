@@ -26,14 +26,30 @@ Harmless rewordings count false alarms.
 
 The first run on perfect text caught 463 of 501 critical errors (92%). It exposed two evaluator mistakes: a fact dropped from one source was hidden when the other source had it, and an invented drug next to a real dose was missed. A later run on model output showed that a second error in the same fact was hidden behind the first. All three are fixed. The current score is therefore a regression score, not an estimate for unseen errors.
 
+## Sensitivity and specificity
+
+They are reported apart. The unit is a whole case, because errors in one recording are not independent. Ten cases with no miss support a rate of only about 74% at 95% confidence, twenty support 86%, and thirty support 90%.
+
+## Locked cases
+
+They were first scored with perfect text, before any change was made because of them. The evaluator read every fact correctly in the new wording. The rules extractor found 142 of 310 facts (46%), and no document was wrongly marked ready. That total led to the local-model extractor. The model was then adjusted on the development cases only. So the locked cases have influenced one design choice, and never a rule or a wording.
+
+## AI review
+
+- **Of the rules:** a different AI model read the severity and safety rules, and its concerns were fixed. The record is in [`cases/review.yaml`](../cases/review.yaml). It does not replace a clinician.
+- **Of each document:** a local model compares each drafted line with the sources. Its misses are measured by making one critical fact wrong in each development case.
+
 ## Release gate
 
 Limits are in [`cases/gate.yaml`](../cases/gate.yaml). Every check must pass, and there is no weighted total. The gate judges the evaluator and the safety of the workflow. It does not require a speech model to be accurate, because the prototype compares models and does not release one.
 
 ## Known limits
 
-- Ten cases, all American English computer voices, one procedure and one writer.
-- The rules extractor was written with these cases in view, so its results here are better than on new wording.
-- Yes/no facts are read from negative words in one sentence. Double negatives and answers such as "no" on their own are not understood.
-- RapidOCR read "MRI" as "MRl" on every clean form, which accounts for all ten of its clean errors. The evaluator counts the service as not found, although a person could read it.
+- The voices are computer-made. They are easier than real speech in some ways, and they mispronounce drug names.
+- One writer made both the development and the locked cases, so the locked wording is new but not independent.
+- One procedure in workflow A, and one current and one stopped medicine in each document. Interactions between several medicines are not checked.
+- Red flags such as numbness, weakness, cancer history and injury are not among the facts.
+- An invented medicine is reported only if its name is in `cases/drugs.yaml`.
+- Yes/no facts are read from negative words. An answer of "no" on its own is not understood.
+- RapidOCR read "MRI" as "MRl" on the forms. The evaluator counts the service as not found, although a person could read it.
 - A correct word said by the wrong speaker is not detected.

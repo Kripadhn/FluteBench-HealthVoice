@@ -47,7 +47,9 @@ def document_hits(packet) -> list[Hit]:
         slot: {v for e in field.evidence if (v := canonical(slot, e.value))}
         for slot, field in packet.fields.items()
     }
-    hits += [Hit(rule="S4", about=s) for s in sorted(IDENTITY & set(values)) if len(values[s]) > 1]
+    doubted = {r.slot for r in packet.reasons if r.kind in ("conflict", "unclear")}
+    doubted |= {s for s in values if len(values[s]) > 1}
+    hits += [Hit(rule="S4", about=s) for s in sorted(IDENTITY & doubted)]
 
     drugs, stopped = values.get("drug", set()), values.get("stop_drug", set())
     if drugs & stopped:

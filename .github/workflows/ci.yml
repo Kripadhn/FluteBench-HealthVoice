@@ -21,4 +21,4 @@ jobs:
       - name: Scores must match the published results
         run: git diff --exit-code reports
       - name: Known vulnerabilities in dependencies
-        run: uv export --quiet --no-emit-project --no-dev > /tmp/requirements.txt && uvx pip-audit -r /tmp/requirements.txt --disable-pip
+        run: uv export --quiet --no-emit-project --no-dev --extra app > /tmp/requirements.txt && uvx pip-audit -r /tmp/requirements.txt --disable-pip

@@ -9,5 +9,5 @@ aspirin: &nsaid [aspirin, celecoxib, diclofenac, etodolac, ibuprofen, indomethac
 nsaid: *nsaid
 ibuprofen: *nsaid
 naproxen: *nsaid
-codeine: &opioid [codeine, hydrocodone, oxycodone, tramadol]
+codeine: &opioid [codeine, morphine, hydrocodone, oxycodone, tramadol]
 opioid: *opioid

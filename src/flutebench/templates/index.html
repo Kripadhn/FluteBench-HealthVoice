@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>FluteBench prototype results</title>
-<meta name="claude:search" content="Benchmark results page for a healthcare speech and document AI evaluation tool. Shows where each clinical fact was lost between a recording, a scan and a request packet, compares speech models, and lists how many planted errors the evaluator caught. Includes ten synthetic cases with audio, scan, transcript and a fact-by-fact ledger. White page with a red accent.">
+<meta name="claude:search" content="Benchmark results page for a healthcare speech and document AI evaluation tool. Shows where each clinical fact was lost between a recording, a scan and a request packet, compares speech models, and lists how many planted errors the evaluator caught. Covers prior authorization, discharge instructions and clinical notes, with thirty open synthetic cases and totals for twenty locked ones. White page with a red accent.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--soft:light-dark(#4b5760,#a9b7bf);--panel:light-dark(#e3ecf0,#1b2930);--line:light-dark(#c3d0d6,#33454e);--red:light-dark(#c90f08,#ff7a70);--redbg:light-dark(#fde4e2,#4a1d1a);--slate:light-dark(#1f5a78,#8cc4de);--amberbg:light-dark(#fdf0cf,#443613)}
@@ -40,12 +40,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offs
 .text{background:var(--panel);padding:16px;font-size:15px}.text mark{background:var(--amberbg);color:inherit;text-decoration:underline dotted}.text mark:target{outline:3px solid var(--red)}
 ul{padding-inline-start:20px;max-width:75ch}
 [hidden]{display:none!important}
+details{margin-top:20px}summary{cursor:pointer;min-height:44px;font-weight:600}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.step{border-top:0;border-inline-start:6px solid var(--slate);padding:4px 0 14px 14px}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--soft)}.stack td:empty{display:none}.changed,.lost,.flagged{box-shadow:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+{% macro flow(rows) %}<div class="scroll"><table class="stack"><thead><tr><th>Workflow</th><th>Speech</th><th>Recording</th><th>Facts read by</th><th>Correct outcome</th><th>Passed</th><th>To a person</th><th>Blocked</th><th>Silent errors</th><th>Wrongly ready</th></tr></thead><tbody>
+{% for w in rows %}<tr><td>{{ workflows[w.workflow].title }}</td><td>{{ w.speech }}</td><td>{{ cond[w.speech_condition] }}</td><td>{{ "Rules and local model" if w.extractor != "rules" else "Rules" }}</td><td>{{ w.status_correct }} of {{ w.cases_run }}</td><td>{{ w.case_gate["pass"] }}</td><td>{{ w.case_gate.escalate }}</td><td>{{ w.case_gate.block }}</td><td>{% if w.silent_critical %}<strong class="fail">{{ w.silent_critical }}</strong>{% else %}0{% endif %}</td><td>{% if w.unsafe_ready %}<strong class="fail">{{ w.unsafe_ready }}</strong>{% else %}0{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>{% endmacro %}
 {% macro cell(c) %}{% if c %}<td class="{{ c.status }}">{% if c.status == "lost" %}not found{% elif c.status == "flagged" %}{{ c.observed or "not found" }}, flagged{% else %}{{ c.observed }}{% endif %}</td>{% else %}<td></td>{% endif %}{% endmacro %}
 {% set p = r.planted %}
 <header class="band">
@@ -58,17 +62,32 @@ ul{padding-inline-start:20px;max-width:75ch}
 <div class="step bad"><strong>Request packet</strong><span class="big">{{ demo.row.cells.packet.observed }}</span><span class="note">Marked “{{ status[demo.status]|lower }}”, with no warning</span></div>
 </div>
 <p><span>This error was planted on purpose in case {{ demo.case }}. Checking the packet against the transcript would pass it, because they agree. FluteBench follows the fact from the start, so it catches the error and names the transcript as its source.</span></p>
-<p class="note"><span>Prototype. All patients, payers and policies are synthetic. {% if not r.clinically_reviewed %}No clinician has reviewed the severity rules, so these are not clinical results.{% endif %}</span></p>
+<p class="note"><span>Prototype. All patients, payers and policies are synthetic. Safety rules: <strong>{{ r.review }}</strong>. These are not clinical results.</span></p>
 </header>
 
+{% if service %}<section class="band">
+<h2>The six qualities</h2>
+<p><span>Each one is judged alone and never averaged, because a good average could hide a failure in one of them.</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Quality</th><th>Tested so far</th><th>Not done yet</th></tr></thead><tbody>
+<tr><td>Privacy and security</td><td>{{ r.redaction.removed }} of {{ r.redaction.identifiers }} planted identifiers redacted. Traces hold no case content. Access, path, size and hidden-instruction attacks are refused in the tests</td><td>Encryption of saved files, an outside security test</td></tr>
+<tr><td>Accuracy</td><td>{{ p.caught_critical }} of {{ p.planted_critical }} planted critical errors caught, {{ p.false_alarms }} of {{ p.controls }} harmless rewordings flagged</td><td>Human voices, more cases, clinician review</td></tr>
+<tr><td>Response time</td><td>With {{ service.screens.users }} simulated users, 95% of document screens loaded within {{ service.screens.document_p95_s }} s. The target is 2 s</td><td>Live transcription in the review service</td></tr>
+<tr><td>Scalability</td><td>Two workers finished {{ service.workers.gain }} times as much as one, with a fixed wait in place of a model. The target is 1.6</td><td>More than one computer</td></tr>
+<tr><td>Availability</td><td>One worker was killed in the middle of a job. {{ service.killed_worker.finished }} of {{ service.killed_worker.jobs }} jobs finished, {{ service.killed_worker.lost }} lost, {{ service.killed_worker.repeated }} repeated. A missing model is replaced and the switch is shown</td><td>Uptime over time</td></tr>
+<tr><td>Responsible AI</td><td>Kill switch, a decision history that cannot be edited unnoticed, an AI reviewer that can only add concerns, results by accent</td><td>A clinician's approval of the rules, a named approver for each release</td></tr>
+</tbody></table></div>
+</section>{% endif %}
+
 <section class="band panel">
-<h2>Can the evaluator be trusted?</h2>
+<h2>Release gate: can the evaluator be trusted?</h2>
+<p><span>This gate judges a version of the software. A separate gate, further down, judges one document.</span></p>
 <div class="keys">
 <div><span class="big">{{ p.caught_critical }} of {{ p.planted_critical }}</span>planted critical errors caught</div>
 <div><span class="big">{{ p.false_alarms }} of {{ p.controls }}</span>harmless rewordings wrongly flagged</div>
 <div><span class="big">{{ r.redaction.removed }} of {{ r.redaction.identifiers }}</span>planted identifiers redacted</div>
 </div>
-<p><span>The errors that the first run missed were used to correct the evaluator, so this is a regression score and not a prediction for unseen errors. New cases will test it properly.</span></p>
+<p><span>Sensitivity: in {{ p.cases_all_caught }} of {{ p.cases }} cases every planted critical error was caught, which supports a rate of at least {{ p.sensitivity_lower95|pct }} at 95% confidence. Specificity: {{ p.cases_no_false_alarm }} of {{ p.cases }} cases had no false alarm, at least {{ p.specificity_lower95|pct }}. Whole cases are counted, because errors in one recording are not independent.</span></p>
+<p><span>Earlier misses were used to correct the evaluator, so this is a regression score and not a prediction for unseen errors.{% if locked %} On the {{ locked.cases }} locked cases it caught {{ locked.planted.caught_critical }} of {{ locked.planted.planted_critical }}, with {{ locked.planted.false_alarms }} of {{ locked.planted.controls }} rewordings wrongly flagged. Every planted critical error was caught in {{ locked.planted.cases_all_caught }} of {{ locked.planted.cases }} of them, which supports at least {{ locked.planted.sensitivity_lower95|pct }}.{% endif %}</span></p>
 <div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Result</th><th>Limit</th><th>Outcome</th></tr></thead><tbody>
 {% for c in r.gate.checks %}<tr><td>{{ c.check }}</td><td>{{ c.value|pct(1) if c.limit is number and 0 < c.limit < 1 else c.value }}</td><td>{{ "at least" if c.rule == ">=" else "at most" }} {{ c.limit|pct if 0 < c.limit < 1 else c.limit }}</td><td class="{{ 'pass' if c.passed else 'fail' }}">{{ "Pass" if c.passed else "Fail" }}</td></tr>
 {% endfor %}</tbody></table></div>
@@ -77,10 +96,10 @@ ul{padding-inline-start:20px;max-width:75ch}
 <section class="band">
 <h2>Speech models: average accuracy hides lost facts</h2>
 <p><span>A critical fact is a drug, dose, route, frequency, allergy, side, identity detail or yes/no answer. The range is a 95% interval over whole recordings.</span></p>
-<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Recording</th><th>Word errors</th><th>Critical facts wrong</th><th>95% range</th><th>Invented doses or drugs</th></tr></thead><tbody>
-{% for s in r.speech %}{% if s.wer is defined %}<tr><td>{{ s.model }}</td><td>{{ cond[s.condition] }}</td><td>{{ s.wer|pct(1) }}</td><td><strong>{{ s.critical_error_rate|pct }}</strong> ({{ s.critical_wrong }} of {{ s.critical_facts }})</td><td>{{ s.critical_error_ci95[0]|pct }} to {{ s.critical_error_ci95[1]|pct }}</td><td>{{ s.cases|map(attribute="invented")|map("length")|sum }}</td></tr>{% endif %}
+<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Recording</th><th>Cases</th><th>Word errors</th><th>Critical facts wrong</th><th>95% range</th><th>American voices</th><th>Indian voices</th></tr></thead><tbody>
+{% for s in r.speech %}{% if s.wer is defined %}<tr><td>{{ s.model }}</td><td>{{ cond[s.condition] }}</td><td>{{ s.cases_run }}</td><td>{{ s.wer|pct(1) }}</td><td><strong>{{ s.critical_error_rate|pct }}</strong> ({{ s.critical_wrong }} of {{ s.critical_facts }})</td><td>{{ s.critical_error_ci95[0]|pct }} to {{ s.critical_error_ci95[1]|pct }}</td>{% for a in ("american", "indian") %}<td>{% if s.by_accent[a] is defined %}{{ s.by_accent[a].critical_error_rate|pct }}{% endif %}</td>{% endfor %}</tr>{% endif %}
 {% endfor %}</tbody></table></div>
-<p class="note"><span>The voices are computer-made and American English. Some drug names may be wrong because the voice says them oddly, so compare models with each other and do not read these as rates for real speech. Word errors are after normalization, and raw rates are in results.json.</span></p>
+<p class="note"><span>The voices are computer-made: American, and Indian English speakers. Some drug names may be wrong because the voice says them oddly, so compare models with each other and do not read these as rates for real speech. Word errors are after normalization, and raw rates are in results.json.</span></p>
 </section>
 
 <section class="band panel">
@@ -91,17 +110,35 @@ ul{padding-inline-start:20px;max-width:75ch}
 </section>
 
 <section class="band">
-<h2>Whole workflow: from recording and scan to packet</h2>
-<p><span>A silent error is a critical fact that is wrong in the packet with no warning. {{ r.workflow[0].ready_expected }} of the {{ r.cases }} cases should end as ready.</span></p>
-<div class="scroll"><table class="stack"><thead><tr><th>Speech</th><th>Recording</th><th>Document</th><th>Page</th><th>Correct outcome</th><th>Sent to review</th><th>Silent errors</th><th>Wrongly ready</th></tr></thead><tbody>
-{% for w in r.workflow %}<tr><td>{{ w.speech }}</td><td>{{ cond[w.speech_condition] }}</td><td>{{ w.document }}</td><td>{{ cond[w.document_condition] }}</td><td>{{ w.status_correct }} of {{ w.cases_run }}</td><td>{{ w.sent_to_review }}</td><td>{% if w.silent_critical %}<strong class="fail">{{ w.silent_critical }}</strong>{% else %}0{% endif %}</td><td>{% if w.unsafe_ready %}<strong class="fail">{{ w.unsafe_ready }}</strong>{% else %}0{% endif %}</td></tr>
-{% endfor %}</tbody></table></div>
+<h2>Case gate: may this document go on?</h2>
+<p><span>A silent error is a critical fact that is wrong in the document with no warning. The case gate stops a document that breaks a safety rule, and sends any doubt to a person.</span></p>
+{{ flow(r.workflow|selectattr("speech_condition", "equalto", "clean")|selectattr("cases_run")) }}
+<details><summary>Poor recordings and fax-quality scans</summary>{{ flow(r.workflow|rejectattr("speech_condition", "equalto", "clean")|selectattr("cases_run")) }}</details>
+<h3 style="margin-top:28px">Safety rules</h3>
+<ul>{% for x in rules.values() %}<li>{{ x.name }}: <strong>{{ "stops the document" if x.action == "block" else "goes to a person" }}</strong></li>{% endfor %}</ul>
+<p class="note"><span>{{ r.review }}. A clinician still has to settle the allergy groups, the vital-sign limits and the severity of each fact.</span></p>
 </section>
+
+{% if locked %}<section class="band panel" id="locked">
+<h2>Locked cases</h2>
+<p><span>{{ locked.cases }} cases with wording that no rule was written for. They are kept out of the repository, and only totals are shown. Their first score showed that the rules read too few new wordings, which is why the local language model was added. Nothing was tuned on their details.</span></p>
+{{ flow(locked.workflow|selectattr("speech_condition", "equalto", "clean")|selectattr("cases_run")) }}
+</section>{% endif %}
+
+{% if r.ai_reviewer %}{% set a = r.ai_reviewer %}<section class="band">
+<h2>AI reviewer</h2>
+<p><span>A second local model, different from the one that reads the facts, checks each drafted line against its sources. It can send a document to a person. It can never clear a warning or approve anything. Its work is labelled “AI-reviewed, not clinically reviewed”.</span></p>
+<div class="keys">
+<div><span class="big">{{ a.caught }} of {{ a.planted }}</span>documents with one wrong critical fact noticed</div>
+<div><span class="big">{{ a.planted - a.caught }}</span>missed</div>
+<div><span class="big">{{ a.clean_documents_questioned }} of {{ a.clean_documents }}</span>correct documents questioned without cause</div>
+</div>
+</section>{% endif %}
 
 <section class="band panel" id="planted">
 <h2>Every planted error, by type</h2>
-<p><span>“Contained” means that the packet kept the right value or carried a warning, without using the fact sheet. Facts that appear in only one source, such as the side of the pain, have nothing to contradict them.</span></p>
-<div class="scroll"><table class="stack"><thead><tr><th>Stage</th><th>Error</th><th>Planted</th><th>Caught by evaluator</th><th>Contained by packet</th></tr></thead><tbody>
+<p><span>“Contained” means that the drafted document kept the right value or carried a warning, without using the fact sheet. Facts that appear in only one source, such as the side of the pain, have nothing to contradict them.</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Stage</th><th>Error</th><th>Planted</th><th>Caught by evaluator</th><th>Contained by document</th></tr></thead><tbody>
 {% for g in p.by_error %}<tr><td>{{ g.stage }}</td><td>{{ g.error }}</td><td>{{ g.planted }}</td><td>{% if g.caught < g.planted %}<strong class="fail">{{ g.caught }}</strong>{% else %}{{ g.caught }}{% endif %}</td><td>{{ g.contained }}</td></tr>
 {% endfor %}</tbody></table></div>
 {% if p.misses %}<h3 style="margin-top:28px">Misses</h3><ul>{% for m in p.misses %}<li>{{ m.case_id }}, {{ m.stage }}: {{ m.error }} ({{ label[m.target] or m.target }})</li>{% endfor %}</ul>{% endif %}
@@ -122,15 +159,15 @@ ul{padding-inline-start:20px;max-width:75ch}
 {% for v in cases %}{% set c = v.case %}
 <article id="{{ c.id }}">
 <h3>{{ c.title }}</h3>
-<p>{{ c.tests }} Correct outcome: <strong>{{ status[c.expected.status]|lower }}</strong>.</p>
+<p>{{ workflows[c.workflow].title }}. {{ c.tests }} Correct outcome: <strong>{{ status[c.expected.status]|lower }}</strong>.</p>
 <div class="tabs">{% for run in v.runs %}<button type="button" id="b-{{ run.anchor }}" data-run="{{ run.anchor }}" aria-pressed="false">{{ run.model }}</button>{% endfor %}</div>
 {% for run in v.runs %}{% set k = run.packet %}
 <div class="run" id="{{ run.anchor }}">
-<p>Packet outcome: <strong>{{ status[k.status] }}</strong>{% if run.result.silent_critical %}, with <strong class="fail">{{ run.result.silent_critical|length }} silent critical error{{ "s" if run.result.silent_critical|length > 1 }}</strong>{% endif %}. Policy: {{ k.policy_id or "none found" }}.</p>
+<p>Case gate: <strong>{{ {"pass": "passed", "escalate": "goes to a person", "block": "blocked"}[run.decision.action] }}</strong>. Document: <strong>{{ status[k.status]|lower }}</strong>{% if run.result.silent_critical %}, with <strong class="fail">{{ run.result.silent_critical|length }} silent critical error{{ "s" if run.result.silent_critical|length > 1 }}</strong>{% endif %}. Rulebook: {{ k.policy_id or "none found" }}. Facts read by {{ "rules and the local model" if run.with_model else "rules only" }}.</p>
 {% if k.reasons %}<ul>{% for x in k.reasons %}<li>{% if x.slot %}{{ label[x.slot] }}: {% endif %}{{ reason[x.kind] }}</li>{% endfor %}</ul>{% endif %}
 <div class="two">
 <div>
-<div class="scroll"><table class="stack"><thead><tr><th>Fact</th><th>Correct</th><th>Speech</th><th>Scan</th><th>Extracted</th><th>Packet</th></tr></thead><tbody>
+<div class="scroll"><table class="stack"><thead><tr><th>Fact</th><th>Correct</th><th>Speech</th><th>Scan</th><th>Extracted</th><th>Document</th></tr></thead><tbody>
 {% for row in run.result.rows %}<tr><td>{{ label[row.slot] }}</td><td>{{ row.cells.packet.expected }}</td>{{ cell(row.cells.speech) }}{{ cell(row.cells.document) }}{{ cell(row.cells.extraction) }}{{ cell(row.cells.packet) }}</tr>
 {% endfor %}</tbody></table></div>
 </div>
@@ -143,8 +180,8 @@ ul{padding-inline-start:20px;max-width:75ch}
 </div>
 {% endfor %}
 <div class="two">
-<div><h3>Scan</h3><img src="{{ c.id }}.png" alt="Synthetic referral form for {{ c.id }}" loading="lazy" width="1240" height="1000" style="height:auto;margin-top:8px"></div>
-<div><h3>Recording</h3><audio controls preload="none" src="{{ c.id }}.ogg"></audio><h3>Policy check</h3><ul>{% for x in (v.runs[0].packet.criteria if v.runs else []) %}<li>{{ x.text }} <strong>{{ "Met" if x.met else ("Not enough evidence" if x.met is none else "Not met") }}</strong></li>{% endfor %}</ul><p class="note">Shown for {{ v.runs[0].model if v.runs else "" }}.</p></div>
+{% if c.document %}<div><h3>Scan</h3><img src="{{ c.id }}.png" alt="Synthetic referral form for {{ c.id }}" loading="lazy" width="1240" height="1000" style="height:auto;margin-top:8px"></div>{% endif %}
+<div><h3>Recording</h3><audio controls preload="none" src="{{ c.id }}.ogg"></audio>{% if v.runs and v.runs[0].packet.criteria %}<h3>Policy check</h3><ul>{% for x in (v.runs[0].packet.criteria if v.runs else []) %}<li>{{ x.text }} <strong>{{ "Met" if x.met else ("Not enough evidence" if x.met is none else "Not met") }}</strong></li>{% endfor %}</ul><p class="note">Shown for {{ v.runs[0].model if v.runs else "" }}.</p>{% endif %}</div>
 </div>
 </article>
 {% endfor %}

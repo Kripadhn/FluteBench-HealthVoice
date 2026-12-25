@@ -1,4 +1,5 @@
 import ast
+import re
 from pathlib import Path
 
 import pytest
@@ -7,9 +8,10 @@ from pydantic import ValidationError
 
 from flutebench.cases import CASES, Case
 from flutebench.runner import RUN
-from flutebench.scoring import PERFECT, Bench, from_text, perfect
+from flutebench.scoring import PERFECT, Bench, compare, from_text, lower_bound, perfect
 from fluteeval.ledger import read_text
 from flutepipe.extract import extract_speech
+from flutepipe.extract_llm import merge, read_answers
 from flutepipe.policy import load_policies, retrieve
 
 SRC = Path(__file__).resolve().parents[1] / "src"
@@ -113,3 +115,41 @@ def test_reference_run_is_clean():
         w = bench.workflow_scores(PERFECT, "clean", PERFECT, "clean", name)
         assert w["status_correct"] == w["cases_run"] > 0
         assert (w["silent_critical"], w["unsafe_ready"], w["case_gate"]["block"]) == (0, 0, 0)
+
+
+def test_a_worse_speech_model_is_blocked():
+    small = bench.speech_scores("whisper-small.en", "clean")
+    base = bench.speech_scores("whisper-base.en", "clean")
+    assert compare(small, small) == []
+    reasons = compare(small, base)
+    assert any(r.startswith("critical facts wrong rose") for r in reasons)
+    assert any("newly wrong" in r for r in reasons)
+
+
+def test_locked_totals_name_no_case():
+    path = SRC.parent / "reports" / "locked.json"
+    assert not path.exists() or not re.search(r"\b(?:pa|dc|cn)-\d{3}\b", path.read_text("utf-8"))
+
+
+def test_intervals_count_whole_cases():
+    assert [round(lower_bound(n, n), 2) for n in (10, 20, 30)] == [0.74, 0.86, 0.90]
+    assert lower_bound(0, 10) == 0
+
+
+def test_the_model_reader_only_keeps_what_it_copied():
+    case = cases["dc-001"]
+    t = perfect(case, "speech")
+    slots = ["drug", "dose", "allergy", "fever"]
+    found = read_answers(t, slots, "drug: prednisone\ndose: 80 mg\nallergy: not stated").facts
+    assert set(found) == {"drug"}  # the dose is not in the source
+    assert found["drug"].quote
+
+
+def test_readers_that_disagree_send_the_fact_to_a_person():
+    t = perfect(cases["dc-001"], "speech")
+    rules, model = extract_speech(t), extract_speech(t)
+    model.facts["dose"] = model.facts["dose"].model_copy(update={"value": "80 mg"})
+    del model.facts["drug"]
+    joined = merge(rules, model)
+    assert joined.unclear == ["dose"]
+    assert joined.facts["drug"] == rules.facts["drug"]

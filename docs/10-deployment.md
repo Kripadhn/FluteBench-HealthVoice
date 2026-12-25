@@ -2,7 +2,7 @@
 
 ## Prototype and MVP
 
-Runs on one computer, free of charge. `docker compose up` rescores the saved outputs and serves the page on port 8000. It is reachable from that computer only.
+Runs on one computer, free of charge. `docker compose up` rescores the saved outputs and serves the page on port 8000. It is reachable from that computer only. `flutebench review` opens the review screen in the same way.
 
 ## Paid pilot
 
@@ -11,7 +11,8 @@ The first cloud is **Azure**, as the owner has chosen. Nothing is deployed yet. 
 | Need | Candidate |
 |---|---|
 | Web app and workers | Azure Container Apps |
-| Database and vectors | Azure Database for PostgreSQL |
+| Speech and document models | Azure Speech and Azure Document Intelligence, if they win the comparison |
+| Database | Azure Database for PostgreSQL |
 | Recordings and scans | Blob Storage in the customer's region |
 | Secrets | Key Vault with managed identity |
 | Traces | OpenTelemetry to Azure Monitor |

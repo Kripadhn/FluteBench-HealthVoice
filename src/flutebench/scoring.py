@@ -62,6 +62,8 @@ class Bench:
         self.workflows = [w for w in WORKFLOWS if any(c.workflow == w for c in self.cases)]
         self.policies = load_policies()
         self.speech = [m for m in SPEECH_ORDER if (run / "outputs" / m).exists()]
+        # The model whose clean transcripts the other steps build on.
+        self.main_speech = "whisper-small.en"
         self.documents = [m for m in DOCUMENT_ORDER if (run / "outputs" / m).exists()]
 
     def workflow(
@@ -93,8 +95,7 @@ class Bench:
         rows = []
         for case in self.cases:
             if not output_path(self.run, model, condition, case.id).exists():
-                rows.append({"case_id": case.id, "failed": True})
-                continue
+                continue  # not run, or failed: summarize() counts it
             t = load(self.run, model, condition, case.id)
             ref_raw = " ".join(case.plain("speech"))
             ref, hyp = " ".join(normalize(ref_raw)), " ".join(normalize(t.text)) or "-"
@@ -119,7 +120,7 @@ class Bench:
         }
         return {
             "model": model, "condition": condition, "cases": rows, "by_accent": by_accent,
-        } | summarize(rows)  # fmt: skip
+        } | summarize(rows, len(self.cases))  # fmt: skip
 
     def document_scores(self, model: str, condition: str) -> dict:
         rows = []
@@ -127,8 +128,7 @@ class Bench:
             if not case.document:
                 continue
             if not output_path(self.run, model, condition, case.id).exists():
-                rows.append({"case_id": case.id, "failed": True})
-                continue
+                continue  # not run, or failed: summarize() counts it
             t = load(self.run, model, condition, case.id)
             truth = case.truth("document")
             cells, _ = read_text(case.lines("document"), truth, t.text, "document")
@@ -142,7 +142,9 @@ class Bench:
                 "critical_wrong": sum(s in wrong for s in critical),
                 "wrong": wrong,
             })  # fmt: skip
-        return {"model": model, "condition": condition, "cases": rows} | summarize(rows)
+        return {"model": model, "condition": condition, "cases": rows} | summarize(
+            rows, sum(bool(c.document) for c in self.cases)
+        )
 
     # Workflow
 
@@ -398,14 +400,15 @@ class Bench:
             "policies": len(self.policies),
         }
 
+    def has_answer(self, t: Transcript) -> bool:
+        return answer_path(self.run, "extraction", t).exists()
+
     def has_model_answers(self, speech: str, condition: str, workflow: str) -> bool:
         """Only a complete set is scored, so a half-finished run is never shown as a result."""
         cases = [c for c in self.cases if c.workflow == workflow]
         return bool(cases) and all(
             output_path(self.run, speech, condition, c.id).exists()
-            and answer_path(
-                self.run, "extraction", load(self.run, speech, condition, c.id)
-            ).exists()
+            and self.has_answer(load(self.run, speech, condition, c.id))
             for c in cases
         )
 
@@ -429,6 +432,19 @@ class Bench:
             wrong.draft = write_draft(wrong.workflow, wrong.fields)
             work.append((wrong, sources, slot))
         return work
+
+    def drafted_documents(self) -> list[tuple[Packet, dict[str, str]]]:
+        """What the workflow really drafted from the main models, as the review screen shows it."""
+        out = []
+        for case in self.cases:
+            pair = self.inputs(case, self.main_speech, "clean", self.documents[0], "clean")
+            if pair:
+                _, packet = self.workflow(case, *pair, model=True)
+                sources = {"speech": pair[0].text}
+                if case.document:
+                    sources["document"] = pair[1].text
+                out.append((packet, sources))
+        return out
 
     def review_scores(self) -> dict | None:
         """How often the AI reviewer sees a planted error, and how often it objects to nothing."""
@@ -486,9 +502,9 @@ class Bench:
         return _round(out)
 
 
-def summarize(rows: list[dict]) -> dict:
-    ok = [r for r in rows if not r.get("failed")]
-    out: dict = {"failed": len(rows) - len(ok)}
+def summarize(ok: list[dict], expected: int | None = None) -> dict:
+    """`missing` counts cases with no output, because the model failed or has not been run."""
+    out: dict = {"cases_run": len(ok), "missing": (expected or len(ok)) - len(ok)}
     if not ok:
         return out
     for key in ("wer_raw", "wer", "cer"):
@@ -523,20 +539,34 @@ def lower_bound(good: int, total: int, level: float = 0.95) -> float:
     return low
 
 
+def totals_only(results: dict) -> dict:
+    """Results without anything that describes a single case."""
+    hidden = {"evaluations", "misses", "false_alarm_list", "missed_kinds"}
+
+    def strip(x):
+        if isinstance(x, dict):
+            return {
+                k: strip(v)
+                for k, v in x.items()
+                if k not in hidden and not (k == "cases" and isinstance(v, list))
+            }
+        return [strip(v) for v in x] if isinstance(x, list) else x
+
+    return strip(results)
+
+
 def compare(baseline: dict, candidate: dict) -> list[str]:
     """Reasons to block a new speech model. An empty list means it may replace the old one."""
     old = {r["case_id"]: r for r in baseline["cases"]}
     reasons = []
-    if candidate["failed"] > baseline["failed"]:
-        reasons.append("more recordings failed")
+    if candidate["missing"] > baseline["missing"]:
+        reasons.append("some recordings have no output")
     if candidate.get("critical_wrong", 0) > baseline.get("critical_wrong", 0):
         reasons.append(
             f"critical facts wrong rose from {baseline['critical_wrong']} "
             f"to {candidate['critical_wrong']}"
         )
     for row in candidate["cases"]:
-        if row.get("failed"):
-            continue
         new = [
             slot
             for slot, cell in row["wrong"].items()

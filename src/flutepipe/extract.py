@@ -95,11 +95,30 @@ def _lookup(table: dict[str, str], s: str) -> list[tuple[str, str]]:
     return []
 
 
+def _cannot_control(clause: str) -> bool:
+    """ "I cannot control it" is a problem. "I have not lost control" and "no trouble" are not."""
+    hits = re.finditer(
+        r"\b(?:(?:can|could) not|no longer|(?:unable|not able|not been able) to|never|do not have|"
+        r"have no|without)(.*?)\b(?:control|hold)\b",
+        clause,
+    )
+    return any(
+        not re.search(r"\b(?:los[st]\w*|trouble|problems?|issues?|diff\w+)\b", m[1]) for m in hits
+    )
+
+
+def _celsius(value: str) -> str:
+    """A body temperature above 50 can only be Fahrenheit."""
+    return value if float(value) <= 50 else f"{(float(value) - 32) * 5 / 9:.1f}"
+
+
 def _as_needed(s: str) -> str:
-    return " as needed" if re.search(r"\b(?:as needed|prn)\b", s) else ""
+    return " as needed" if re.search(r"\b(?:(?:as|if|when) (?:needed|required)|prn)\b", s) else ""
 
 
-SINGULAR = {"nsaids": "nsaid", "penicillins": "penicillin", "opioids": "opioid"}
+SINGULAR = {"nsaids": "nsaid", "penicillins": "penicillin", "opioids": "opioid",
+            "sulfas": "sulfa", "sulfonamide": "sulfa", "sulfonamides": "sulfa"}  # fmt: skip
+ALLERGENS = DRUGS | set(SINGULAR) | set(SINGULAR.values()) | {"latex"}
 FOLLOW_UP = r"\b(?:the|your) ((?:[a-z]+ )?(?:clinic|doctor)) in (\d+ (?:day|week|month)s?)\b"
 ACTION = r"(go to the emergency room|call the clinic at once)"
 
@@ -120,12 +139,15 @@ def _follow_up_and_visit(n: str, s: _Sentence, add, add_yes_no) -> None:
     if re.search(r"\bfever\b", n) and not re.search(r"\bif you\b", n):
         add_yes_no("fever", "fever", n, s)
     if re.search(r"\bshort of breath\b", n):
-        add_yes_no("breathlessness", "breath", n, s)
+        if re.search(r"\b(?:not|never)(?: (?!fever|cough)\w+){0,2} short of breath\b", n):
+            add("breathlessness", "absent", "not short of breath", s)
+        else:
+            add("breathlessness", "present", "short of breath", s)
     if re.search(r"\bi (?:do not )?smoke\b", n):
         add_yes_no("smoking", "smoke", n, s)
-    if m := re.search(r"\btemperature is (\d\d(?:\.\d)?)\b", n):
-        add("temperature", m[1], m[1], s)
-    if m := re.search(r"\bblood pressure is (\d{2,3}) (?:over )?(\d{2,3})\b", n):
+    if m := re.search(r"\btemperature (?:is|was|of) (\d{2,3}(?:\.\d)?)\b", n):
+        add("temperature", _celsius(m[1]), m[1], s)
+    if m := re.search(r"\bblood pressure (?:is|was|of) (\d{2,3}) (?:over )?(\d{2,3})\b", n):
         add("blood_pressure", f"{m[1]}/{m[2]}", f"{m[1]} {m[2]}", s)
     if m := re.search(r"\bi think you have (.+)", n):
         add("diagnosis", m[1], m[1], s)
@@ -148,17 +170,26 @@ def extract_speech(t: Transcript, threshold: float = 0.7) -> Extraction:
 
     def add_yes_no(slot: str, about: str, n: str, s: _Sentence) -> None:
         # Only the words that carry the answer matter, such as "never" and "mri".
+        parts = re.split(r"\b(?:but|though|although|however)\b", n)
+        n = next((p for p in parts if about in p), n)
         carriers = " ".join([m[0] for m in NEGATION.finditer(n)] + [about])
         add(slot, "absent" if NEGATION.search(n) else "present", carriers, s)
 
     sentences = _sentences(t)
-    in_medication = in_therapy = False
+    in_medication = in_therapy = after_allergy = False
     for s in sentences:
         n = s.norm
         if s.question:
             in_medication = in_therapy = False
             continue
-        is_allergy = "allerg" in n
+        if (
+            after_allergy
+            and ALLERGENS & set(n.split())
+            and re.search(r"^(?:and|also)\b|\b(?:too|as well|also)$", n)
+        ):
+            several.add("allergy")
+            continue
+        is_allergy = after_allergy = "allerg" in n
         is_pain = re.search(r"\b(pains?|hurts?|hurting|ache)\b", n) is not None
         stopped = re.search(r"\bstop taking (?:the |your )?([a-z]+)\b", n)
         if stopped and stopped[1] in DRUGS:
@@ -193,6 +224,9 @@ def extract_speech(t: Transcript, threshold: float = 0.7) -> Extraction:
                 add("route", value, surface, s)
             for value, surface in _lookup(FREQUENCY, n):
                 add("frequency", value + _as_needed(n), surface, s)
+            if _as_needed(n) and not _lookup(FREQUENCY, n) and "frequency" in found:
+                last = found["frequency"][-1]  # "Twice a day. Only if needed."
+                last.value = last.value.removesuffix(" as needed") + " as needed"
             if m := re.search(DURATION, n):
                 add("drug_duration", m[0], m[0], s)
         elif is_therapy:
@@ -205,7 +239,11 @@ def extract_speech(t: Transcript, threshold: float = 0.7) -> Extraction:
         if m := re.search(r"\b(left|right) (?:leg|side|foot)\b", n):
             add("symptom_side", m[1], m[0], s)
         if is_allergy:
-            if re.search(r"\ballergic to (?:both )?[a-z]+ (?:and|or) [a-z]+", n):
+            if len(ALLERGENS & set(n.split())) > 1 or re.search(
+                r"\ballergic to (?:both )?[a-z]+ (?:drugs? )?(?:and|or) [a-z]+"
+                r"|\ballergic to [a-z]+ (?!drugs?$|medicines?$|tablets?$|only$)[a-z]+$",
+                n,
+            ):
                 several.add("allergy")  # one field cannot hold two, so a person must look
             elif re.search(r"\bno (?:drug |known )?allerg", n):
                 add("allergy", "none", "no allergies", s)
@@ -214,7 +252,8 @@ def extract_speech(t: Transcript, threshold: float = 0.7) -> Extraction:
             ):
                 add("allergy", SINGULAR.get(m[1], m[1]), m[1], s)
         if "bladder" in n:
-            if re.search(r"\b(?:can|could) not (?:control|hold)\b|\bno (?:bladder )?control\b", n):
+            clause = next(p for p in re.split(r"\b(?:but|though|although)\b", n) if "bladder" in p)
+            if _cannot_control(clause):
                 add("bladder_symptoms", "present", "bladder control", s)
             else:
                 add_yes_no("bladder_symptoms", "bladder", n, s)
@@ -337,7 +376,8 @@ def read_value(slot: str, s: str) -> str | None:
             words = re.sub(r"\b(?:i am|allerg\w+|to|drugs?|yes)\b", "", s).split()
             return SINGULAR.get(words[0], words[0]) if len(words) == 1 else None
         case "temperature":
-            return first(r"\b\d\d(?:\.\d)?\b")
+            value = first(r"\b\d{2,3}(?:\.\d)?\b")
+            return _celsius(value) if value else None
         case "blood_pressure":
             m = re.search(r"\b(\d{2,3}) (?:over )?(\d{2,3})\b", s)
             return f"{m[1]}/{m[2]}" if m else None
@@ -374,6 +414,8 @@ def extract_document(t: Transcript, threshold: float = 0.7) -> Extraction:
                     and tokens & set(normalize(w.text))
                     for w in words
                 )
+                if slot in result.facts and result.facts[slot].value != hit[0]:
+                    result.unclear.append(slot)  # the form states it twice, in two ways
                 result.facts[slot] = Found(
                     value=hit[0],
                     surface=hit[1],
@@ -382,4 +424,6 @@ def extract_document(t: Transcript, threshold: float = 0.7) -> Extraction:
                     low_confidence=low,
                 )
             break  # one label per line
+    for slot in result.unclear:
+        result.facts.pop(slot, None)
     return result

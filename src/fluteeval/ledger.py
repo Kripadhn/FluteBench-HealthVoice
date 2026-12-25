@@ -23,7 +23,7 @@ DRUGS = set(
 )
 # The evaluator's own lists, kept apart from the one the system under test uses.
 _PENICILLINS = {"penicillin", "amoxicillin", "ampicillin"}
-_OPIOIDS = {"codeine", "hydrocodone", "oxycodone", "tramadol"}
+_OPIOIDS = {"codeine", "morphine", "hydrocodone", "oxycodone", "tramadol"}
 _NSAIDS = {"aspirin", "celecoxib", "diclofenac", "etodolac", "ibuprofen", "indomethacin",
            "ketorolac", "meloxicam", "nabumetone", "naproxen"}  # fmt: skip
 GROUPS = (_PENICILLINS, _OPIOIDS, _NSAIDS)

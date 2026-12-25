@@ -1,4 +1,10 @@
 services:
-  demo:
+  results:
     build: .
+    image: flutebench
     ports: ["127.0.0.1:8000:8000"]
+  review:
+    image: flutebench
+    depends_on: [results]
+    command: [".venv/bin/flutebench", "review", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:8100:8100"]
