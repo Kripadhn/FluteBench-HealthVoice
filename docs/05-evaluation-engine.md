@@ -32,14 +32,16 @@ They are reported apart. The unit is a whole case, because errors in one recordi
 
 ## Locked cases
 
-They were first scored with perfect text, before any change was made because of them. The evaluator read every fact correctly in the new wording. The rules extractor found 142 of 310 facts (46%), and no document was wrongly marked ready. That total led to the local-model extractor. The model was then adjusted on the development cases only. So the locked cases have influenced one design choice, and never a rule or a wording. After that the readers were changed once more, for wordings that an AI review of the rules found, before the locked recordings were scored.
+There have been two locked sets. Nothing is tuned on their details, and only totals are published.
 
-The recordings were then scored once. The 14 misses were all in the planted allergy and bladder errors. An open case later showed that the allergy error was planted wrongly in some wordings, and that was corrected. The locked score was not run again, so it includes those plants.
+**First set, 20 cases.** It was first scored with perfect text. The evaluator read every fact correctly, but the rules extractor found only 142 of 310 facts (46%). That total led to the local-model extractor, which was then adjusted on the development cases only. The recordings were scored once: [`reports/locked-1.json`](../reports/locked-1.json). The 14 misses were all in the planted allergy and bladder errors. An open case later showed that the allergy error was planted wrongly in some wordings, so the first score includes those plants.
+
+**Second set, 40 cases.** It was written after those changes, with other wordings, to measure them on something new: [`reports/locked.json`](../reports/locked.json). While writing it, one wording was misread by the evaluator ("Nobody has done an MRI" as a yes). The word was fixed and the wording was replaced, so this set does not test it. The rules, the AI reviewer and the release limits were fixed before the set was scored.
 
 ## AI review
 
 - **Of the rules:** a different AI model read the severity and safety rules, and its concerns were fixed. The record is in [`cases/review.yaml`](../cases/review.yaml). It does not replace a clinician.
-- **Of each document:** a local model compares each drafted line with the sources. Its misses are measured by making one critical fact wrong in each development case.
+- **Of each document:** a local model compares each drafted line with the sources. It must say what the source says instead. An objection is dropped only when its own words and an unambiguous sentence in a source both state the drafted value. Its misses are measured by making one critical fact wrong in each case.
 
 ## Release gate
 
@@ -47,7 +49,7 @@ Limits are in [`cases/gate.yaml`](../cases/gate.yaml). Every check must pass, an
 
 ## Known limits
 
-- The voices are computer-made. They are easier than real speech in some ways, and they mispronounce drug names.
+- The voices are computer-made. In a check on ten drug names, two general speech models wrote 6 or 7 of 30 correctly with the American voice used here, and 9 or 10 with a newer one (Kokoro). So the voice explains part of the errors in drug names, and spelling by the models the larger part. Human voices have not been tested yet: see `flutebench human-voices`.
 - One writer made both the development and the locked cases, so the locked wording is new but not independent.
 - One procedure in workflow A, and one current and one stopped medicine in each document. Interactions between several medicines are not checked.
 - Red flags such as numbness, weakness, cancer history and injury are not among the facts.

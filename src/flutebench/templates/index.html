@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>FluteBench prototype results</title>
-<meta name="claude:search" content="Benchmark results page for a healthcare speech and document AI evaluation tool. Shows where each clinical fact was lost between a recording, a scan and a request packet, compares speech models, and lists how many planted errors the evaluator caught. Covers prior authorization, discharge instructions and clinical notes, with thirty open synthetic cases and totals for twenty locked ones. White page with a red accent.">
+<meta name="claude:search" content="Benchmark results page for a healthcare speech and document AI evaluation tool. Shows where each clinical fact was lost between a recording, a scan and a request packet, compares speech models, and lists how many planted errors the evaluator caught. Covers prior authorization, discharge instructions and clinical notes, with thirty open synthetic cases and totals for forty locked ones. White page with a red accent.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--soft:light-dark(#4b5760,#a9b7bf);--panel:light-dark(#e3ecf0,#1b2930);--line:light-dark(#c3d0d6,#33454e);--red:light-dark(#c90f08,#ff7a70);--redbg:light-dark(#fde4e2,#4a1d1a);--slate:light-dark(#1f5a78,#8cc4de);--amberbg:light-dark(#fdf0cf,#443613)}
@@ -121,19 +121,17 @@ details{margin-top:20px}summary{cursor:pointer;min-height:44px;font-weight:600}
 
 {% if locked %}<section class="band panel" id="locked">
 <h2>Locked cases</h2>
-<p><span>{{ locked.cases }} cases with wording that no rule was written for. They are kept out of the repository, and only totals are shown. Their first score showed that the rules read too few new wordings, which is why the local language model was added. Nothing was tuned on their details.</span></p>
+<p><span>{{ locked.cases }} cases with wording that no rule was written for, scored once after every rule was fixed. They are kept out of the repository, and only totals are shown. An earlier set of 20 is reported in <a href="https://github.com/Kripadhn/FluteBench-HealthVoice/blob/main/docs/05-evaluation-engine.md">the method</a>.</span></p>
 {{ flow(locked.workflow|selectattr("speech_condition", "equalto", "clean")|selectattr("cases_run")) }}
 </section>{% endif %}
 
-{% if r.ai_reviewer %}{% set a = r.ai_reviewer %}<section class="band">
+{% if r.ai_reviewer %}<section class="band">
 <h2>AI reviewer</h2>
 <p><span>A second local model, different from the one that reads the facts, checks each drafted line against its sources. It can send a document to a person. It can never clear a warning or approve anything. Its work is labelled “AI-reviewed, not clinically reviewed”.</span></p>
-<div class="keys">
-<div><span class="big">{{ a.caught }} of {{ a.planted }}</span>documents with one wrong critical fact noticed</div>
-<div><span class="big">{{ a.planted - a.caught }}</span>missed</div>
-<div><span class="big">{{ a.clean_documents_questioned }} of {{ a.clean_documents }}</span>correct documents questioned without cause</div>
-</div>
-<p><span>It questioned {{ a.correct_lines_questioned }} of {{ a.correct_lines }} correct lines, spread over many documents, so today it adds work for the person who checks.</span></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Cases</th><th>Wrong critical facts noticed</th><th>Correct documents questioned</th><th>Correct lines questioned</th></tr></thead><tbody>
+{% for name, a in [("Open", r.ai_reviewer), ("Locked", locked.ai_reviewer if locked else None)] if a %}<tr><td>{{ name }}</td><td>{{ a.caught }} of {{ a.planted }}</td><td>{{ a.clean_documents_questioned }} of {{ a.clean_documents }}</td><td>{{ a.correct_lines_questioned }} of {{ a.correct_lines }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note"><span>Each test document has one wrong critical fact. An earlier version questioned 20 of the 30 correct open documents.</span></p>
 </section>{% endif %}
 
 <section class="band panel" id="planted">

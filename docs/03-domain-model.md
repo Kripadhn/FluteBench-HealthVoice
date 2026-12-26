@@ -42,4 +42,4 @@ Rules are in [`cases/severity.yaml`](../cases/severity.yaml). They are a draft. 
 
 ## Development and locked cases
 
-There are 30 development cases in the repository. The 20 locked cases use wording that no rule was written for, and they stay outside it. Only their totals are published, and nothing may be tuned on their details.
+There are 30 development cases in the repository. The 40 locked cases use wording that no rule was written for, and they stay outside it. An earlier set of 20 is kept apart. Only their totals are published, and nothing may be tuned on their details.
