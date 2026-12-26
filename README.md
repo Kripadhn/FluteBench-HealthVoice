@@ -44,21 +44,26 @@ Neither needs a model, a key, a cloud account or a graphics card, because the mo
 
 These are for computer-made voices on clean recordings, and the main speech model is `whisper-small.en`.
 
-| | 30 open cases | 20 locked cases |
+| | 30 open cases | 40 locked cases |
 |---|---|---|
-| Planted critical errors caught | 2,859 of 2,859 | 1,454 of 1,468 |
-| Cases where every one was caught | 30 of 30 (at least 90% at 95% confidence) | 13 of 20 (at least 44%) |
-| Harmless rewordings wrongly flagged | 2 of 601 | 0 of 332 |
+| Planted critical errors caught | 2,859 of 2,859 | 3,537 of 3,548 |
+| Cases where every planted error was caught | 30 of 30 (at least 90% at 95% confidence) | 34 of 40 (at least 73%) |
+| Harmless rewordings wrongly flagged | 2 of 601 | 0 of 725 |
 | Documents wrongly marked ready | 0 | 0 |
-| Words wrong in the transcript | 6.7% | 8.7% |
-| **Critical facts wrong in the transcript** | **20%** | **25%** |
-| Documents with the right outcome | 12 of 30 | 9 of 20 |
+| Words wrong in the transcript | 6.7% | 8.0% |
+| **Critical facts wrong in the transcript** | **20%** | **24%** |
+| Documents with the right outcome | 12 of 30 | 17 of 40 |
+| Names, birth dates and other identifiers removed by the redactor | 328 of 335 | 410 of 455 |
+| Wrong facts noticed by the AI reviewer | 30 of 30 | 37 of 40 |
+| Correct documents questioned by the AI reviewer | 8 of 30 | 13 of 40 |
 
-- Errors found in the open cases were used to correct the evaluator, so only the locked column says anything about new wording. It was scored once and has not been improved since.
-- The local model that reads the facts cut the extraction errors on the locked cases from 132 to 11. The rules alone read few new wordings.
+- Errors found in the open cases were used to correct the evaluator, so only the locked column says anything about new wording. It was scored once. [An earlier locked set](docs/05-evaluation-engine.md) of 20 cases gave 13 of 20.
+- The local model that reads the facts cut the extraction errors on the locked cases from 195 to 10. The rules alone read few new wordings.
 - Most documents go to a person or are stopped, because the transcript lost a critical fact. That is the safe result, and it also means that these speech models are not good enough for unattended use.
+- In the 40 locked documents, 5 critical facts were wrong with no warning on that line. None of those documents was marked ready.
+- A larger speech model hardly helps. `whisper-turbo` got 18% of the critical facts wrong on the open cases, against 20%. All the models misspell medicine names.
+- On the locked cases, the redactor missed its own target of 95%. Do not use it on real patient data.
 - Critical facts were wrong more often with Indian English voices (27%) than with American ones (17%) on the open cases. Background voices made it worse, at 59% and 27%.
-- The AI reviewer noticed all 30 planted wrong facts on the open cases (at least 90% at 95% confidence), one in each document. It also questioned 20 of 30 correct documents, or 37 of 480 lines, so today it adds work for the person who checks.
 - With 100 simulated users on one computer, 95% of document screens loaded within 0.004 seconds. Two workers did 1.99 times the work of one, with a fixed wait in place of a model. When a worker was killed, all 20 jobs finished, with none lost or repeated.
 
 ## Run the models yourself
