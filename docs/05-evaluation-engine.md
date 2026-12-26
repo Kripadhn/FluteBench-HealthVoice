@@ -38,6 +38,8 @@ There have been two locked sets. Nothing is tuned on their details, and only tot
 
 **Second set, 40 cases.** It was written after those changes, with other wordings, to measure them on something new: [`reports/locked.json`](../reports/locked.json). While writing it, one wording was misread by the evaluator ("Nobody has done an MRI" as a yes). The word was fixed and the wording was replaced, so this set does not test it. The rules, the AI reviewer and the release limits were fixed before the set was scored.
 
+The 11 critical misses were ten planted allergy errors and one birth date. Every planted error was caught in 34 of the 40 cases, against 13 of 20 in the first set. The redactor removed 410 of 455 identifiers (90%), below its limit of 95%. `whisper-turbo` was compared on the open cases only.
+
 ## AI review
 
 - **Of the rules:** a different AI model read the severity and safety rules, and its concerns were fixed. The record is in [`cases/review.yaml`](../cases/review.yaml). It does not replace a clinician.
