@@ -59,12 +59,34 @@ These are for computer-made voices on clean recordings, and the main speech mode
 
 - Errors found in the open cases were used to correct the evaluator, so only the locked column says anything about new wording. It was scored once. [An earlier locked set](docs/05-evaluation-engine.md) of 20 cases gave 13 of 20.
 - The local model that reads the facts cut the extraction errors on the locked cases from 195 to 10. The rules alone read few new wordings.
-- Most documents go to a person or are stopped, because the transcript lost a critical fact. That is the safe result, and it also means that these speech models are not good enough for unattended use.
+- Most documents go to a person or are stopped, because the transcript lost a critical fact. That is the safe result, and it also means that the local speech models are not good enough for unattended use.
 - In the 40 locked documents, 5 critical facts were wrong with no warning on that line. None of those documents was marked ready.
-- A larger speech model hardly helps. `whisper-turbo` got 18% of the critical facts wrong on the open cases, against 20%. All the models misspell medicine names.
+- A larger general speech model hardly helps. `whisper-turbo` got 18% of the critical facts wrong on the open cases, against 20%. All the local models misspell most medicine names.
+- A medical speech model helps a lot. Deepgram Nova-3 Medical got 4% wrong, as shown below.
 - On the locked cases, the redactor missed its own target of 95%. Do not use it on real patient data.
 - Critical facts were wrong more often with Indian English voices (27%) than with American ones (17%) on the open cases. Background voices made it worse, at 59% and 27%.
 - With 100 simulated users on one computer, 95% of document screens loaded within 0.004 seconds. Two workers did 1.99 times the work of one, with a fixed wait in place of a model. When a worker was killed, all 20 jobs finished, with none lost or repeated.
+
+### A medical speech model against general ones
+
+Critical facts wrong in the transcript, on the 30 open cases. Lower is better.
+
+| Recording | Deepgram Nova-3 Medical | `whisper-small.en` | `whisper-turbo` | Parakeet |
+|---|---|---|---|---|
+| **Clean** | **4%** (13 of 355) | 20% (71) | 18% (63) | 19% (67) |
+| Clean, American voices | 1% | 17% | 14% | 14% |
+| Clean, Indian English voices | 11% | 27% | 26% | 31% |
+| Background voices | 20% | 36% | not run | 35% |
+| Phone line | 4% | 19% | not run | 21% |
+| Low volume | 8% | 26% | not run | 24% |
+| Medicine prescribed or tried, wrong on clean recordings | 2 of 30 | 21 of 30 | 20 of 30 | 23 of 30 |
+
+- The voices are computer-made, and the cases are open ones. Deepgram has not been scored on the locked cases or on human voices, so expect a different number there.
+- On clean recordings, 95% intervals are 1% to 6% for Deepgram and 14% to 22% for `whisper-turbo`.
+- Indian English voices are still its weak point. They hold 11 of its 13 errors, including both wrong medicine names and a dose of 400 mg written as 100 mg. With background voices, 47% of their critical facts were wrong.
+- 7 of the 13 errors are patient names.
+- With the rules alone reading the facts, 16 of 30 documents had the right outcome, against 13 with `whisper-small.en`. None was wrongly marked ready.
+- Deepgram is a cloud service, so the audio leaves your computer. The other three run locally and are free. All 91 minutes of audio cost about $0.39 at the list price, and a recording took about 0.3 seconds.
 
 ## Run the models yourself
 
@@ -79,7 +101,7 @@ uv run flutebench ai-review
 uv run flutebench gate
 ```
 
-Deepgram, Azure Speech, Azure Document Intelligence and Gemini can be added to the comparison with your own key. See [providers](docs/04-provider-interface.md). Their adapters have been checked against the documented responses only, not the live services.
+Deepgram, Azure Speech, Azure Document Intelligence and Gemini can be added to the comparison with your own key. See [providers](docs/04-provider-interface.md). The Deepgram adapter has been run against the live service. The others have been checked against the documented responses only.
 
 `FLUTE_STOP=1` stops all model calls and all new review work.
 

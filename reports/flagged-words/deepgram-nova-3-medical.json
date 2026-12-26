@@ -1,0 +1,1081 @@
+[
+ {
+  "case_id": "cn-001",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 148,
+  "flagged_words": 0,
+  "words": []
+ },
+ {
+  "case_id": "cn-002",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 146,
+  "flagged_words": 4,
+  "words": [
+   {
+    "index": 26,
+    "word": "throb",
+    "certainty": 0.41,
+    "place": {
+     "seconds": [
+      7.68,
+      8.0
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-002-deepgram-nova-3-medical-w26"
+   },
+   {
+    "index": 77,
+    "word": "missing",
+    "certainty": 0.477,
+    "place": {
+     "seconds": [
+      24.685,
+      25.085
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-002-deepgram-nova-3-medical-w77"
+   },
+   {
+    "index": 142,
+    "word": "it",
+    "certainty": 0.536,
+    "place": {
+     "seconds": [
+      51.875,
+      52.035
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-002-deepgram-nova-3-medical-w142"
+   },
+   {
+    "index": 143,
+    "word": "is",
+    "certainty": 0.516,
+    "place": {
+     "seconds": [
+      52.035,
+      52.195
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-002-deepgram-nova-3-medical-w143"
+   }
+  ]
+ },
+ {
+  "case_id": "cn-003",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 152,
+  "flagged_words": 2,
+  "words": [
+   {
+    "index": 70,
+    "word": "Do",
+    "certainty": 0.577,
+    "place": {
+     "seconds": [
+      22.445,
+      22.685
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-003-deepgram-nova-3-medical-w70"
+   },
+   {
+    "index": 132,
+    "word": "mg",
+    "certainty": 0.581,
+    "place": {
+     "seconds": [
+      48.295,
+      48.934998
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-003-deepgram-nova-3-medical-w132"
+   }
+  ]
+ },
+ {
+  "case_id": "cn-004",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 147,
+  "flagged_words": 5,
+  "words": [
+   {
+    "index": 0,
+    "word": "Hello.",
+    "certainty": 0.637,
+    "place": {
+     "seconds": [
+      0.08,
+      0.64
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-004-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 13,
+    "word": "Nevem",
+    "certainty": 0.571,
+    "place": {
+     "seconds": [
+      4.0,
+      4.4
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-004-deepgram-nova-3-medical-w13"
+   },
+   {
+    "index": 82,
+    "word": "could",
+    "certainty": 0.333,
+    "place": {
+     "seconds": [
+      27.335,
+      27.494999
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-004-deepgram-nova-3-medical-w82"
+   },
+   {
+    "index": 83,
+    "word": "I.",
+    "certainty": 0.629,
+    "place": {
+     "seconds": [
+      27.494999,
+      27.735
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-004-deepgram-nova-3-medical-w83"
+   },
+   {
+    "index": 123,
+    "word": "nepriotene",
+    "certainty": 0.527,
+    "place": {
+     "seconds": [
+      42.743565,
+      43.303562
+     ],
+     "exact": true
+    },
+    "link": "index.html#cn-004-deepgram-nova-3-medical-w123"
+   }
+  ]
+ },
+ {
+  "case_id": "cn-005",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 146,
+  "flagged_words": 0,
+  "words": []
+ },
+ {
+  "case_id": "dc-001",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 99,
+  "flagged_words": 1,
+  "words": [
+   {
+    "index": 34,
+    "word": "twenty",
+    "certainty": 0.686,
+    "place": {
+     "seconds": [
+      12.4,
+      12.88
+     ],
+     "exact": true
+    },
+    "link": "index.html#dc-001-deepgram-nova-3-medical-w34"
+   }
+  ]
+ },
+ {
+  "case_id": "dc-002",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 95,
+  "flagged_words": 3,
+  "words": [
+   {
+    "index": 18,
+    "word": "Deepa",
+    "certainty": 0.685,
+    "place": {
+     "seconds": [
+      5.12,
+      5.44
+     ],
+     "exact": true
+    },
+    "link": "index.html#dc-002-deepgram-nova-3-medical-w18"
+   },
+   {
+    "index": 25,
+    "word": "Thank",
+    "certainty": 0.527,
+    "place": {
+     "seconds": [
+      9.12,
+      9.5199995
+     ],
+     "exact": true
+    },
+    "link": "index.html#dc-002-deepgram-nova-3-medical-w25"
+   },
+   {
+    "index": 50,
+    "word": "mild",
+    "certainty": 0.659,
+    "place": {
+     "seconds": [
+      16.914999,
+      17.154999
+     ],
+     "exact": true
+    },
+    "link": "index.html#dc-002-deepgram-nova-3-medical-w50"
+   }
+  ]
+ },
+ {
+  "case_id": "dc-003",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 99,
+  "flagged_words": 1,
+  "words": [
+   {
+    "index": 39,
+    "word": "three",
+    "certainty": 0.581,
+    "place": {
+     "seconds": [
+      14.545,
+      15.025001
+     ],
+     "exact": true
+    },
+    "link": "index.html#dc-003-deepgram-nova-3-medical-w39"
+   }
+  ]
+ },
+ {
+  "case_id": "dc-004",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 100,
+  "flagged_words": 0,
+  "words": []
+ },
+ {
+  "case_id": "dc-005",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 102,
+  "flagged_words": 0,
+  "words": []
+ },
+ {
+  "case_id": "pa-001",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 163,
+  "flagged_words": 2,
+  "words": [
+   {
+    "index": 0,
+    "word": "Good",
+    "certainty": 0.687,
+    "place": {
+     "seconds": [
+      0.08,
+      0.48
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-001-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 61,
+    "word": "milligrams",
+    "certainty": 0.605,
+    "place": {
+     "seconds": [
+      19.435001,
+      19.835001
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-001-deepgram-nova-3-medical-w61"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-002",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 137,
+  "flagged_words": 5,
+  "words": [
+   {
+    "index": 0,
+    "word": "Hello.",
+    "certainty": 0.695,
+    "place": {
+     "seconds": [
+      0.08,
+      0.88
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-002-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 14,
+    "word": "Daniel",
+    "certainty": 0.531,
+    "place": {
+     "seconds": [
+      3.84,
+      4.24
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-002-deepgram-nova-3-medical-w14"
+   },
+   {
+    "index": 55,
+    "word": "fifteen",
+    "certainty": 0.685,
+    "place": {
+     "seconds": [
+      18.325,
+      18.805
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-002-deepgram-nova-3-medical-w55"
+   },
+   {
+    "index": 112,
+    "word": "X,",
+    "certainty": 0.638,
+    "place": {
+     "seconds": [
+      39.400875,
+      39.880875
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-002-deepgram-nova-3-medical-w112"
+   },
+   {
+    "index": 113,
+    "word": "rain",
+    "certainty": 0.603,
+    "place": {
+     "seconds": [
+      39.880875,
+      40.120872
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-002-deepgram-nova-3-medical-w113"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-003",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 142,
+  "flagged_words": 0,
+  "words": []
+ },
+ {
+  "case_id": "pa-004",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 132,
+  "flagged_words": 4,
+  "words": [
+   {
+    "index": 0,
+    "word": "Hi",
+    "certainty": 0.688,
+    "place": {
+     "seconds": [
+      0.08,
+      0.48
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-004-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 47,
+    "word": "am",
+    "certainty": 0.579,
+    "place": {
+     "seconds": [
+      16.875,
+      17.035
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-004-deepgram-nova-3-medical-w47"
+   },
+   {
+    "index": 50,
+    "word": "six",
+    "certainty": 0.614,
+    "place": {
+     "seconds": [
+      18.555,
+      18.875
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-004-deepgram-nova-3-medical-w50"
+   },
+   {
+    "index": 52,
+    "word": "milligrams",
+    "certainty": 0.687,
+    "place": {
+     "seconds": [
+      19.195,
+      19.835
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-004-deepgram-nova-3-medical-w52"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-005",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 140,
+  "flagged_words": 3,
+  "words": [
+   {
+    "index": 0,
+    "word": "Good",
+    "certainty": 0.551,
+    "place": {
+     "seconds": [
+      0.08,
+      0.48
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-005-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 50,
+    "word": "fifty",
+    "certainty": 0.617,
+    "place": {
+     "seconds": [
+      17.305,
+      18.025
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-005-deepgram-nova-3-medical-w50"
+   },
+   {
+    "index": 54,
+    "word": "twice",
+    "certainty": 0.675,
+    "place": {
+     "seconds": [
+      19.625,
+      20.025
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-005-deepgram-nova-3-medical-w54"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-006",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 123,
+  "flagged_words": 1,
+  "words": [
+   {
+    "index": 0,
+    "word": "Welcome",
+    "certainty": 0.607,
+    "place": {
+     "seconds": [
+      0.08,
+      0.56
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-006-deepgram-nova-3-medical-w0"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-007",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 126,
+  "flagged_words": 0,
+  "words": []
+ },
+ {
+  "case_id": "pa-008",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 128,
+  "flagged_words": 4,
+  "words": [
+   {
+    "index": 15,
+    "word": "and",
+    "certainty": 0.483,
+    "place": {
+     "seconds": [
+      4.72,
+      5.04
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-008-deepgram-nova-3-medical-w15"
+   },
+   {
+    "index": 50,
+    "word": "fifty",
+    "certainty": 0.617,
+    "place": {
+     "seconds": [
+      16.744999,
+      17.305
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-008-deepgram-nova-3-medical-w50"
+   },
+   {
+    "index": 51,
+    "word": "milligrams",
+    "certainty": 0.656,
+    "place": {
+     "seconds": [
+      17.305,
+      17.705
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-008-deepgram-nova-3-medical-w51"
+   },
+   {
+    "index": 59,
+    "word": "weeks,",
+    "certainty": 0.68,
+    "place": {
+     "seconds": [
+      19.705,
+      20.105
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-008-deepgram-nova-3-medical-w59"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-009",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 127,
+  "flagged_words": 0,
+  "words": []
+ },
+ {
+  "case_id": "pa-010",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 127,
+  "flagged_words": 0,
+  "words": []
+ },
+ {
+  "case_id": "pa-011",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 125,
+  "flagged_words": 2,
+  "words": [
+   {
+    "index": 0,
+    "word": "Good",
+    "certainty": 0.611,
+    "place": {
+     "seconds": [
+      0.08,
+      0.48
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-011-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 53,
+    "word": "milligrams",
+    "certainty": 0.687,
+    "place": {
+     "seconds": [
+      17.505001,
+      18.065
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-011-deepgram-nova-3-medical-w53"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-012",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 124,
+  "flagged_words": 3,
+  "words": [
+   {
+    "index": 0,
+    "word": "Good",
+    "certainty": 0.584,
+    "place": {
+     "seconds": [
+      0.08,
+      0.48
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-012-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 14,
+    "word": "Preusharma.",
+    "certainty": 0.567,
+    "place": {
+     "seconds": [
+      4.08,
+      5.04
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-012-deepgram-nova-3-medical-w14"
+   },
+   {
+    "index": 120,
+    "word": "at",
+    "certainty": 0.678,
+    "place": {
+     "seconds": [
+      43.44,
+      43.76
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-012-deepgram-nova-3-medical-w120"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-013",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 127,
+  "flagged_words": 0,
+  "words": []
+ },
+ {
+  "case_id": "pa-014",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 126,
+  "flagged_words": 2,
+  "words": [
+   {
+    "index": 0,
+    "word": "Good",
+    "certainty": 0.615,
+    "place": {
+     "seconds": [
+      0.08,
+      0.48
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-014-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 111,
+    "word": "the",
+    "certainty": 0.657,
+    "place": {
+     "seconds": [
+      40.69,
+      40.77
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-014-deepgram-nova-3-medical-w111"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-015",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 124,
+  "flagged_words": 3,
+  "words": [
+   {
+    "index": 0,
+    "word": "Hello,",
+    "certainty": 0.607,
+    "place": {
+     "seconds": [
+      0.24,
+      0.79999995
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-015-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 108,
+    "word": "Eye",
+    "certainty": 0.425,
+    "place": {
+     "seconds": [
+      41.59469,
+      41.91469
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-015-deepgram-nova-3-medical-w108"
+   },
+   {
+    "index": 109,
+    "word": "examination,",
+    "certainty": 0.679,
+    "place": {
+     "seconds": [
+      41.91469,
+      42.47469
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-015-deepgram-nova-3-medical-w109"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-016",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 136,
+  "flagged_words": 3,
+  "words": [
+   {
+    "index": 0,
+    "word": "Good",
+    "certainty": 0.581,
+    "place": {
+     "seconds": [
+      0.08,
+      0.48
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-016-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 51,
+    "word": "three",
+    "certainty": 0.698,
+    "place": {
+     "seconds": [
+      18.455,
+      18.935
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-016-deepgram-nova-3-medical-w51"
+   },
+   {
+    "index": 107,
+    "word": "scanned",
+    "certainty": 0.649,
+    "place": {
+     "seconds": [
+      37.11,
+      37.35
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-016-deepgram-nova-3-medical-w107"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-017",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 112,
+  "flagged_words": 2,
+  "words": [
+   {
+    "index": 0,
+    "word": "Hello.",
+    "certainty": 0.636,
+    "place": {
+     "seconds": [
+      0.08,
+      0.64
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-017-deepgram-nova-3-medical-w0"
+   },
+   {
+    "index": 41,
+    "word": "five",
+    "certainty": 0.597,
+    "place": {
+     "seconds": [
+      15.805,
+      16.285
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-017-deepgram-nova-3-medical-w41"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-018",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 134,
+  "flagged_words": 1,
+  "words": [
+   {
+    "index": 0,
+    "word": "Good",
+    "certainty": 0.503,
+    "place": {
+     "seconds": [
+      0.08,
+      0.48
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-018-deepgram-nova-3-medical-w0"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-019",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 131,
+  "flagged_words": 1,
+  "words": [
+   {
+    "index": 47,
+    "word": "four",
+    "certainty": 0.509,
+    "place": {
+     "seconds": [
+      16.235,
+      16.475
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-019-deepgram-nova-3-medical-w47"
+   }
+  ]
+ },
+ {
+  "case_id": "pa-020",
+  "provider": "deepgram",
+  "model": "nova-3-medical",
+  "condition": "clean",
+  "threshold": 0.7,
+  "certainty_available": true,
+  "total_words": 124,
+  "flagged_words": 4,
+  "words": [
+   {
+    "index": 9,
+    "word": "Dorel,",
+    "certainty": 0.631,
+    "place": {
+     "seconds": [
+      2.8,
+      3.28
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-020-deepgram-nova-3-medical-w9"
+   },
+   {
+    "index": 19,
+    "word": "the",
+    "certainty": 0.57,
+    "place": {
+     "seconds": [
+      7.6,
+      7.7599998
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-020-deepgram-nova-3-medical-w19"
+   },
+   {
+    "index": 86,
+    "word": "have",
+    "certainty": 0.645,
+    "place": {
+     "seconds": [
+      29.810001,
+      29.970001
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-020-deepgram-nova-3-medical-w86"
+   },
+   {
+    "index": 116,
+    "word": "am",
+    "certainty": 0.619,
+    "place": {
+     "seconds": [
+      38.93,
+      39.09
+     ],
+     "exact": true
+    },
+    "link": "index.html#pa-020-deepgram-nova-3-medical-w116"
+   }
+  ]
+ }
+]
