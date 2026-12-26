@@ -151,3 +151,50 @@ def test_the_ai_reviewer_cannot_skip_a_line():
     # Repeating a wrong statement supports nothing, because no source holds the value.
     p.fields["dose"].value = "15 mg"
     assert read_answer(p, "1 wrong: The dose is 15 mg\n2 ok\n", sources) == ["dose"]
+
+
+def names(a, b, born=("1980-01-02", "1980-01-02")):
+    p = packet([Reason(kind="conflict", slot="patient_name")], patient_name=[a, b])
+    if born:
+        p.fields["date_of_birth"] = packet(date_of_birth=list(born)).fields["date_of_birth"]
+    for f in p.fields.values():
+        for e, source in zip(f.evidence, ("speech", "document"), strict=True):
+            e.source = source
+    return decide(p)
+
+
+def test_a_name_heard_slightly_wrong_goes_to_a_person():
+    assert names("peter wash", "peter walsh").action == "escalate"
+    assert [h.rule for h in names("rahul parma", "rahul verma").hits] == ["S15"]
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "born"),
+    [
+        ("peter walsh", "grace miller", ("1980-01-02", "1980-01-02")),
+        ("peter wash", "peter walsh", ("1980-01-02", "1981-01-02")),
+        ("peter wash", "peter walsh", None),
+    ],
+)
+def test_other_name_mismatches_still_stop_the_document(a, b, born):
+    assert names(a, b, born).action == "block"
+
+
+@pytest.mark.parametrize(
+    ("slot", "value", "said"),
+    [
+        ("dose", "5 mg", "I took 5 mg before, now take 10 mg."),
+        ("dose", "5 mg", "Do not take 5 mg."),
+        ("drug", "naproxen", "Stop taking naproxen and start meloxicam."),
+        ("symptom_side", "left", "The left leg is fine, the right leg hurts."),
+        ("frequency", "twice a day", "Take it once a day, not twice a day."),
+        ("warning_action", "go to the emergency room",
+         "Do not go to the emergency room, call the clinic at once."),
+    ],
+)  # fmt: skip
+def test_an_objection_with_an_unclear_source_is_kept(slot, value, said):
+    from flutepipe.packet import Line
+
+    p = packet(**{slot: value})
+    p.draft = [Line(section="", slot=slot, text=value)]
+    assert read_answer(p, f"1 wrong: {said}", {"speech": said}) == [slot]

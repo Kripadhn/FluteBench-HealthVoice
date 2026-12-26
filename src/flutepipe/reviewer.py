@@ -62,6 +62,9 @@ def prompt(packet: Packet, sources: dict[str, str]) -> str:
     return "\n\n".join([*parts, "Statements:\n" + "\n".join(lines)])
 
 
+UNCERTAIN = re.compile(r"\b(?:no|not|never|stop|stopped|instead|before|used to)\b|n't\b")
+
+
 def _read(slot: str, words: str) -> list[str] | None:
     """The value that these words state for this fact, in comparable form."""
     if slot in TOPIC:
@@ -71,14 +74,28 @@ def _read(slot: str, words: str) -> list[str] | None:
     return normalize(value) if value else None
 
 
+def _states(slot: str, sentence: str, drafted: list[str]) -> bool:
+    """Whether a source sentence states this value, and nothing else that could be meant."""
+    if _read(slot, sentence) != drafted:
+        return False
+    if slot in TOPIC or drafted == ["none"]:  # here a negative word is the answer
+        return True
+    if UNCERTAIN.search(sentence.lower()) and slot != "stop_drug":
+        return False
+    parts = [_read(slot, part) for part in re.split(r"[,;]|\b(?:and|or|then|now)\b", sentence)]
+    return all(part in (None, drafted) for part in parts)
+
+
 def _supports(slot: str, value: str, words: str, sources: dict[str, str]) -> bool:
     """Whether the reviewer's own words state the drafted value, and a source states it too.
 
     The source must be checked, because a small model sometimes repeats the wrong statement.
     """
     drafted = normalize(value)
+    if slot not in TOPIC and drafted != ["none"]:
+        words = re.split(r"\bnot\b", words, flags=re.I)[0]  # "13 weeks, not 14 weeks"
     return _read(slot, words) == drafted and any(
-        _read(slot, sentence) == drafted
+        _states(slot, sentence, drafted)
         for text in sources.values()
         for sentence in re.split(r"\n|(?<=[.?!])\s", text)
         if sentence
@@ -88,7 +105,8 @@ def _supports(slot: str, value: str, words: str, sources: dict[str, str]) -> boo
 def read_answer(packet: Packet, answer: str, sources: dict[str, str]) -> list[str]:
     """The drafted lines that the reviewer questions.
 
-    An objection is dropped only if its own words and a source both state the drafted value.
+    An objection is dropped only if its own words and a source both state the drafted value,
+    and the source leaves no other reading.
     A line with no verdict counts as a concern.
     """
     answer = re.sub(r"\n(?! *\d+[.:]? *(?:ok|wrong)\b)", " ", answer, flags=re.I)  # one row each

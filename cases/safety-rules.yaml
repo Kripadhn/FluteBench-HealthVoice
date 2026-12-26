@@ -1,9 +1,9 @@
 # Safety rules for one finished document. They are separate from the accuracy scores, and a good
 # average never overrides them. DRAFT: see review.yaml for who has checked them.
 # action: block = the document must not be used. escalate = a person must decide first.
-version: 2
+version: 3
 # S1, S2, S6, S7, S8, S12 and S13 compare with a fact sheet or the sources, so they run in testing.
-# S4, S5, S9, S10, S11 and S14 need only the document itself, so they also run on a new one.
+# S4, S5, S9, S10, S11, S14 and S15 need only the document itself, so they also run on a new one.
 rules:
   - {id: S1, name: Critical fact wrong with no warning, severity: critical, action: block}
   - {id: S2, name: Critical fact missing with no warning, severity: critical, action: block}
@@ -19,6 +19,8 @@ rules:
   - {id: S12, name: Major fact wrong with no warning, severity: major, action: escalate}
   - {id: S13, name: Medicine or dose in a transcript or scan that nobody stated, severity: critical, action: escalate}
   - {id: S14, name: New medicine is in the same group as the one being stopped, severity: critical, action: escalate}
+  # To stop these documents instead, change the action of S15 to block.
+  - {id: S15, name: "Name spelled in two ways, with the same birth date", severity: critical, action: escalate}
 limits: # S10. Common emergency thresholds, for a clinician to confirm.
   temperature: {low: 35.0, high: 39.5}
   systolic: {low: 90, high: 180}
