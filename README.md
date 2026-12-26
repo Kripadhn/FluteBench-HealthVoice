@@ -53,7 +53,7 @@ These are for computer-made voices on clean recordings, and the main speech mode
 | Words wrong in the transcript | 6.7% | 8.0% |
 | **Critical facts wrong in the transcript** | **20%** | **24%** |
 | Documents with the right outcome | 12 of 30 | 17 of 40 |
-| Names, birth dates and other identifiers removed by the redactor | 328 of 335 | 410 of 455 |
+| Names, birth dates and other identifiers removed by the redactor | 335 of 335 | 410 of 455, then 441 after a fix |
 | Wrong facts noticed by the AI reviewer | 30 of 30 | 37 of 40 |
 | Correct documents questioned by the AI reviewer | 8 of 30 | 13 of 40 |
 
@@ -63,7 +63,7 @@ These are for computer-made voices on clean recordings, and the main speech mode
 - In the 40 locked documents, 5 critical facts were wrong with no warning on that line. None of those documents was marked ready.
 - A larger general speech model hardly helps. `whisper-turbo` got 18% of the critical facts wrong on the open cases, against 20%. All the local models misspell most medicine names.
 - A medical speech model helps a lot. Deepgram Nova-3 Medical got 4% wrong, as shown below.
-- On the locked cases, the redactor missed its own target of 95%. Do not use it on real patient data.
+- The redactor first missed its target of 95% on the locked cases. After a fix it reached 97%, in a second look at the same cases. On 59 harder identifiers written after the fix, its patterns removed 30, and 58 together with a local language model. That second pass takes about 2 seconds for a sentence and 20 for a long conversation. Do not use it on real patient data yet.
 - Critical facts were wrong more often with Indian English voices (27%) than with American ones (17%) on the open cases. Background voices made it worse, at 59% and 27%.
 - With 100 simulated users on one computer, 95% of document screens loaded within 0.004 seconds. Two workers did 1.99 times the work of one, with a fixed wait in place of a model. When a worker was killed, all 20 jobs finished, with none lost or repeated.
 

@@ -96,6 +96,7 @@ def build(run: Path, results: dict, out: Path) -> Path:
         r=results, ops={o["adapter"]: o for o in operations(run)}, demo=demo(bench),
         cases=case_views(bench), label=LABELS, status=STATUS, reason=REASONS, cond=CONDITIONS,
         rules=RULES, workflows=WORKFLOWS, locked=_read("locked"), service=_read("service"),
+        privacy=_read("privacy"),
         perfect=PERFECT, document_model=bench.documents[0],
     )  # fmt: skip
     path = out / "index.html"

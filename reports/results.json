@@ -18658,12 +18658,10 @@
  },
  "redaction": {
   "identifiers": 335,
-  "removed": 328,
+  "removed": 335,
   "clinical_facts": 613,
   "clinical_facts_damaged": 0,
-  "missed_kinds": {
-   "date_of_birth in speech": 7
-  }
+  "missed_kinds": {}
  },
  "gate": {
   "passed": true,
@@ -18719,7 +18717,7 @@
    },
    {
     "check": "Planted identifiers redacted",
-    "value": 0.9791,
+    "value": 1.0,
     "rule": ">=",
     "limit": 0.95,
     "passed": true

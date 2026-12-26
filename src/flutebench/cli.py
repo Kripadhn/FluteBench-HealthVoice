@@ -12,6 +12,7 @@ from .runner import LOCKED_RUN, RUN, load, run_documents, run_speech
 
 RESULTS = ROOT / "reports" / "results.json"
 SITE = ROOT / "build" / "site"
+PRIVACY = ROOT / "reports" / "privacy.json"
 HUMAN = ROOT / "reports" / "human.json"
 LOCKED_TOTALS = ROOT / "reports" / "locked.json"
 SERVICE = ROOT / "reports" / "service.json"
@@ -74,6 +75,9 @@ def main(argv: list[str] | None = None) -> int:
     h.add_argument("folder", type=Path)
     h.add_argument("--models", nargs="+", default=["whisper-turbo"], choices=LOCAL_SPEECH)
     h.add_argument("--limit", type=int, help="use only the first consultations")
+    q = sub.add_parser("redact-test", help="score the redactor, alone and with the local model")
+    q.add_argument("--unseen", type=Path, help="a second file of examples, for totals only")
+    q.add_argument("--threads", type=int, default=4)
     sub.add_parser("write-cases", help="write the generated cases again from their fact sheets")
     x = sub.add_parser("read", help="let the local language model extract the facts")
     x.add_argument("--threads", type=int, default=4)
@@ -126,6 +130,12 @@ def main(argv: list[str] | None = None) -> int:
         text = dump(score(args.folder, args.models, args.limit))
         HUMAN.write_text(text, encoding="utf-8", newline="\n")
         print(HUMAN)
+    elif args.command == "redact-test":
+        from .privacy import score
+        from .scoring import dump
+
+        PRIVACY.write_text(dump(score(args.unseen, args.threads)), encoding="utf-8", newline="\n")
+        print(PRIVACY)
     elif args.command == "read":
         from .ai_runs import run_extractor
 

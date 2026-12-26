@@ -1,13 +1,17 @@
 import json
+import re
+import time
 
 import httpx
 import numpy as np
 import pytest
+import yaml
 from PIL import Image
 
-from flutebench.cases import load_cases
-from flutebench.runner import RUN
-from fluteguard.redact import measure_redaction, redact
+from flutebench.cases import CASES, load_cases
+from flutebench.runner import RUN, load
+from fluteguard.redact import measure_examples, measure_redaction, redact
+from fluteguard.redact_llm import remove_found
 from flutepipe.trace import ALLOWED, Stopped, Tracer
 from flutescribe.documents import AzureRead, GeminiRead
 from flutescribe.schema import Place, Token, Transcript, low_confidence_report
@@ -145,3 +149,38 @@ def test_azure_key_only_goes_to_azure(azure, monkeypatch):
     monkeypatch.setenv("AZURE_DOCUMENT_ENDPOINT", "https://elsewhere.example")
     with pytest.raises(ValueError):
         AzureRead()
+
+
+def test_open_privacy_examples():
+    lines = yaml.safe_load((CASES / "privacy.yaml").read_text(encoding="utf-8"))
+    assert measure_examples(lines)["failed"] == []
+
+
+def test_a_partly_removed_name_counts_as_missed(monkeypatch):
+    monkeypatch.setattr("fluteguard.redact.redact", lambda text: text.replace("Laura", "[NAME]"))
+    assert measure_examples(["I saw {name|Laura Bennett}."])["failed"]
+
+
+def test_no_patient_name_is_left_in_the_saved_transcripts():
+    for case in load_cases():
+        # Speech models under every condition, and scans of clean and fax quality.
+        for path in (RUN / "outputs").glob(f"*/*/{case.id}.json"):
+            cleaned = redact(load(RUN, path.parts[-3], path.parts[-2], case.id).text)
+            for word in case.facts["patient_name"].split():
+                assert not re.search(rf"\b{word}\b", cleaned, re.I), path
+
+
+def test_redaction_is_fast_on_long_text():
+    start = time.perf_counter()
+    redact("one two three four five, June 5 19. " * 500 + "Laura " * 2000 + "7 " * 3000)
+    assert time.perf_counter() - start < 5
+
+
+def test_the_model_pass_only_removes_what_is_in_the_text():
+    text = "Is that Omar Haddad? Yes, Omar speaking. It is a long story, Doctor. I took 20 mg."
+    answer = "NAME: omar haddad\nNAME: Doctor\nID: 999\nMEDICINE: 20 mg\nI cannot help."
+    cleaned = remove_found(text, answer)
+    assert (
+        cleaned == "Is that [NAME]? Yes, Omar speaking. It is a long story, Doctor. I took 20 mg."
+    )
+    assert "Omar" not in remove_found(text, "NAME: Omar Haddad")
