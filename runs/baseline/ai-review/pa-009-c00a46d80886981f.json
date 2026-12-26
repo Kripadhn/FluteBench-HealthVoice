@@ -1,0 +1,1 @@
+{"model": "granite-4.0-micro", "seconds": 21.4, "answer": "1. ok\n2. ok\n3. ok\n4. ok\n5. ok\n6. wrong (The patient has had the pain for five weeks, not 5 weeks)\n7. ok\n8. ok\n9. ok\n10. ok\n11. wrong (The dose is 10 mg, not 50 mg)\n12. wrong (The route is oral, not not stated)\n13. ok\n14. ok\n15. ok\n16. ok\n17. wrong (The allergy is latex, not stated)"}

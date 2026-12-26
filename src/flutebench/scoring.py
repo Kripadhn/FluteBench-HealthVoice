@@ -28,7 +28,7 @@ from .reviews import label
 from .runner import load, output_path
 
 SPEECH_ORDER = [
-    "whisper-turbo", "parakeet-tdt-0.6b-v2", "whisper-small.en", "whisper-base.en",
+    "parakeet-tdt-0.6b-v2", "whisper-turbo", "whisper-small.en", "whisper-base.en",
     "deepgram-nova-3-medical", "azure-speech",
 ]  # fmt: skip
 DOCUMENT_ORDER = ["tesseract-5", "rapidocr-ppocr", "azure-read", "gemini-read"]
