@@ -7,6 +7,7 @@ The miss rate is measured, because no redactor finds everything.
 """
 
 import re
+from collections.abc import Callable
 
 _MONTH = (
     r"(?:january|february|march|april|(?-i:May)|june|july|august|september|october|november|"
@@ -240,12 +241,12 @@ def _left_over(value: str, line: str, cleaned: str) -> bool:
     )
 
 
-def measure_examples(lines: list[str]) -> dict:
+def measure_examples(lines: list[str], redactor: Callable[[str], str] | None = None) -> dict:
     """Score the marked examples: "{kind|value}" must be removed and "{keep|value}" must stay."""
     counts: dict[str, list[int]] = {}
     failed = []
     for line in lines:
-        cleaned = redact(MARK.sub(r"\2", line))
+        cleaned = (redactor or redact)(MARK.sub(r"\2", line))
         for kind, value in MARK.findall(line):
             right = value in cleaned if kind == "keep" else not _left_over(value, line, cleaned)
             done = counts.setdefault(kind, [0, 0])

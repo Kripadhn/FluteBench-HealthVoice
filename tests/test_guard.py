@@ -11,6 +11,7 @@ from PIL import Image
 from flutebench.cases import CASES, load_cases
 from flutebench.runner import RUN, load
 from fluteguard.redact import measure_examples, measure_redaction, redact
+from fluteguard.redact_llm import remove_found
 from flutepipe.trace import ALLOWED, Stopped, Tracer
 from flutescribe.documents import AzureRead, GeminiRead
 from flutescribe.schema import Place, Token, Transcript, low_confidence_report
@@ -173,3 +174,13 @@ def test_redaction_is_fast_on_long_text():
     start = time.perf_counter()
     redact("one two three four five, June 5 19. " * 500 + "Laura " * 2000 + "7 " * 3000)
     assert time.perf_counter() - start < 5
+
+
+def test_the_model_pass_only_removes_what_is_in_the_text():
+    text = "Is that Omar Haddad? Yes, Omar speaking. It is a long story, Doctor. I took 20 mg."
+    answer = "NAME: omar haddad\nNAME: Doctor\nID: 999\nMEDICINE: 20 mg\nI cannot help."
+    cleaned = remove_found(text, answer)
+    assert (
+        cleaned == "Is that [NAME]? Yes, Omar speaking. It is a long story, Doctor. I took 20 mg."
+    )
+    assert "Omar" not in remove_found(text, "NAME: Omar Haddad")
