@@ -140,6 +140,14 @@ def test_the_ai_reviewer_cannot_skip_a_line():
     p = packet(dose="5 mg")
     p.draft = [Line(section="Take", slot="dose", text="5 mg"),
                Line(section="Take", slot="route", text="oral")]  # fmt: skip
-    assert "1. Take / dose: 5 mg" in prompt(p, {"speech": "Take 5 mg."})
-    assert read_answer(p, "1 ok\n") == ["route"]
-    assert read_answer(p, "1 wrong\n2 ok\n") == ["dose"]
+    p.fields["route"] = p.fields["dose"].model_copy(update={"value": "oral"})
+    sources = {"speech": "Take 5 mg by mouth. Not 50 mg."}
+    assert "1. The dose is 5 mg" in prompt(p, sources)
+    assert read_answer(p, "1 ok\n", sources) == ["route"]
+    assert read_answer(p, "1 wrong\n2 ok\n", sources) == ["dose"]
+    assert read_answer(p, "1 wrong: 50 mg\n2 ok\n", sources) == ["dose"]
+    # Its own quotation supports the line, so the objection is dropped.
+    assert read_answer(p, "1 wrong: Take 5 mg\n2 ok\n", sources) == []
+    # Repeating a wrong statement supports nothing, because no source holds the value.
+    p.fields["dose"].value = "15 mg"
+    assert read_answer(p, "1 wrong: The dose is 15 mg\n2 ok\n", sources) == ["dose"]

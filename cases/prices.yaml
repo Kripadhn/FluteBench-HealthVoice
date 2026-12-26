@@ -4,6 +4,7 @@ as_of: "2026-12-25"
 usd_per_audio_minute:
   whisper-base.en: 0
   whisper-small.en: 0
+  whisper-turbo: 0
   parakeet-tdt-0.6b-v2: 0
   # Nova-3 list price. Deepgram does not list the medical model separately, and opting out of
   # its model training may cost more.

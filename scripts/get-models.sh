@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download the free local models (about 0.9 GB to download, 2.6 GB unpacked) into models/.
+# Download the free local models (about 1.5 GB to download, 3.7 GB unpacked) into models/.
 # With --language-models, also the two that read and review (4.6 GB more), from Docker Hub.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -8,6 +8,7 @@ base=https://github.com/k2-fsa/sherpa-onnx/releases/download
 for f in \
   asr-models/sherpa-onnx-whisper-base.en \
   asr-models/sherpa-onnx-whisper-small.en \
+  asr-models/sherpa-onnx-whisper-turbo \
   asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 \
   tts-models/vits-piper-en_US-libritts_r-medium \
   tts-models/vits-piper-en_GB-vctk-medium
