@@ -8,7 +8,7 @@ A `Token` has `text`, a `place`, a `certainty` and a `voice`. The place is a tim
 |---|---|---|---|---|
 | Parakeet TDT 0.6B v2 | Local | Each word | Each word | Yes |
 | Whisper turbo, small.en, base.en | Local | Segment | None | Yes |
-| Deepgram Nova-3 Medical | Deepgram | Each word | Each word | Mapping only |
+| Deepgram Nova-3 Medical | Deepgram | Each word | Each word | Yes |
 | Azure Speech | Azure | Segment | Segment | Mapping only |
 | Tesseract 5 | Local | Each word | Each word | Yes |
 | RapidOCR | Local | Line | Line | Yes |

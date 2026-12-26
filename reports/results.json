@@ -12064,6 +12064,2289 @@
    "critical_wrong": 140,
    "critical_error_rate": 0.3944,
    "critical_error_ci95": [0.338, 0.4574]
+  },
+  {
+   "model": "deepgram-nova-3-medical",
+   "condition": "clean",
+   "cases": [
+    {
+     "case_id": "cn-001",
+     "accent": "american",
+     "wer_raw": 0.102,
+     "wer": 0.0135,
+     "cer": 0.0044,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "cn-002",
+     "accent": "indian",
+     "wer_raw": 0.137,
+     "wer": 0.0476,
+     "cer": 0.0233,
+     "critical_facts": 8,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "sanjay das",
+       "observed": "sanjay dass",
+       "status": "changed"
+      },
+      "symptom": {
+       "expected": "sore throat",
+       "observed": "soft throb",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-003",
+     "accent": "american",
+     "wer_raw": 0.1267,
+     "wer": 0.04,
+     "cer": 0.0282,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {
+      "blood_pressure": {
+       "expected": "130/86",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-004",
+     "accent": "indian",
+     "wer_raw": 0.1655,
+     "wer": 0.0479,
+     "cer": 0.0262,
+     "critical_facts": 8,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "neha malhotra",
+       "observed": "nevem alhedra",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": "could",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "naproxen",
+       "observed": "nepriotene",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-005",
+     "accent": "american",
+     "wer_raw": 0.1042,
+     "wer": 0.0138,
+     "cer": 0.0044,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-001",
+     "accent": "american",
+     "wer_raw": 0.1188,
+     "wer": 0.0198,
+     "cer": 0.0208,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-002",
+     "accent": "indian",
+     "wer_raw": 0.1633,
+     "wer": 0.0408,
+     "cer": 0.0255,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-003",
+     "accent": "american",
+     "wer_raw": 0.12,
+     "wer": 0.02,
+     "cer": 0.0105,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-004",
+     "accent": "indian",
+     "wer_raw": 0.1373,
+     "wer": 0.0294,
+     "cer": 0.0225,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-005",
+     "accent": "american",
+     "wer_raw": 0.1262,
+     "wer": 0.0192,
+     "cer": 0.018,
+     "critical_facts": 11,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "paula greene",
+       "observed": "paula green",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-001",
+     "accent": "american",
+     "wer_raw": 0.0888,
+     "wer": 0.012,
+     "cer": 0.0116,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "accent": "american",
+     "wer_raw": 0.0915,
+     "wer": 0.0284,
+     "cer": 0.0179,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "accent": "american",
+     "wer_raw": 0.1007,
+     "wer": 0.0204,
+     "cer": 0.0198,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "accent": "american",
+     "wer_raw": 0.0882,
+     "wer": 0.015,
+     "cer": 0.0078,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "accent": "american",
+     "wer_raw": 0.0952,
+     "wer": 0.007,
+     "cer": 0.0104,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "accent": "american",
+     "wer_raw": 0.1154,
+     "wer": 0.0236,
+     "cer": 0.0129,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "accent": "american",
+     "wer_raw": 0.1298,
+     "wer": 0.0155,
+     "cer": 0.0097,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan redd",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "accent": "american",
+     "wer_raw": 0.1288,
+     "wer": 0.0305,
+     "cer": 0.0163,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "accent": "american",
+     "wer_raw": 0.084,
+     "wer": 0.0078,
+     "cer": 0.0127,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "accent": "american",
+     "wer_raw": 0.1053,
+     "wer": 0.0155,
+     "cer": 0.0114,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-011",
+     "accent": "american",
+     "wer_raw": 0.1024,
+     "wer": 0.0078,
+     "cer": 0.0081,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-012",
+     "accent": "indian",
+     "wer_raw": 0.1181,
+     "wer": 0.0543,
+     "cer": 0.0274,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "priya sharma",
+       "observed": "preusharma",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-013",
+     "accent": "american",
+     "wer_raw": 0.125,
+     "wer": 0.0152,
+     "cer": 0.008,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-014",
+     "accent": "indian",
+     "wer_raw": 0.1339,
+     "wer": 0.031,
+     "cer": 0.0225,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "rahul verma",
+       "observed": "rahul bummer",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-015",
+     "accent": "american",
+     "wer_raw": 0.119,
+     "wer": 0.0233,
+     "cer": 0.0164,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-016",
+     "accent": "indian",
+     "wer_raw": 0.1095,
+     "wer": 0.029,
+     "cer": 0.0195,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-017",
+     "accent": "american",
+     "wer_raw": 0.1404,
+     "wer": 0.0171,
+     "cer": 0.0106,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-018",
+     "accent": "indian",
+     "wer_raw": 0.1037,
+     "wer": 0.0292,
+     "cer": 0.0199,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "etodolac",
+       "observed": "itadolac",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "400 mg",
+       "observed": "100 mg",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-019",
+     "accent": "american",
+     "wer_raw": 0.1128,
+     "wer": 0.0221,
+     "cer": 0.0154,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-020",
+     "accent": "indian",
+     "wer_raw": 0.1349,
+     "wer": 0.0385,
+     "cer": 0.0293,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "sunita rao",
+       "observed": "suneet dorel",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "by_accent": {
+    "american": {
+     "cases_run": 21,
+     "missing": 0,
+     "wer_raw": 0.1107,
+     "wer": 0.0184,
+     "cer": 0.0131,
+     "critical_facts": 252,
+     "critical_wrong": 2,
+     "critical_error_rate": 0.0079,
+     "critical_error_ci95": [0.0, 0.0198]
+    },
+    "indian": {
+     "cases_run": 9,
+     "missing": 0,
+     "wer_raw": 0.1337,
+     "wer": 0.0386,
+     "cer": 0.024,
+     "critical_facts": 103,
+     "critical_wrong": 11,
+     "critical_error_rate": 0.1068,
+     "critical_error_ci95": [0.0566, 0.1685]
+    }
+   },
+   "cases_run": 30,
+   "missing": 0,
+   "wer_raw": 0.1176,
+   "wer": 0.0245,
+   "cer": 0.0164,
+   "critical_facts": 355,
+   "critical_wrong": 13,
+   "critical_error_rate": 0.0366,
+   "critical_error_ci95": [0.0145, 0.0623]
+  },
+  {
+   "model": "deepgram-nova-3-medical",
+   "condition": "noisy",
+   "cases": [
+    {
+     "case_id": "cn-001",
+     "accent": "american",
+     "wer_raw": 0.2109,
+     "wer": 0.0878,
+     "cer": 0.0465,
+     "critical_facts": 8,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "oscar dunn",
+       "observed": "oscar donovan",
+       "status": "changed"
+      },
+      "blood_pressure": {
+       "expected": "130/78",
+       "observed": null,
+       "status": "lost"
+      },
+      "dose": {
+       "expected": "500 mg",
+       "observed": "200 mg",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-002",
+     "accent": "indian",
+     "wer_raw": 0.3425,
+     "wer": 0.2517,
+     "cer": 0.1834,
+     "critical_facts": 8,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "sanjay das",
+       "observed": "sandra gas",
+       "status": "changed"
+      },
+      "symptom": {
+       "expected": "sore throat",
+       "observed": "soft or",
+       "status": "changed"
+      },
+      "symptom_duration": {
+       "expected": "8 day",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "latex",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-003",
+     "accent": "american",
+     "wer_raw": 0.18,
+     "wer": 0.1067,
+     "cer": 0.0833,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {
+      "follow_up_in": {
+       "expected": "3 week",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-004",
+     "accent": "indian",
+     "wer_raw": 0.4621,
+     "wer": 0.3699,
+     "cer": 0.3032,
+     "critical_facts": 8,
+     "critical_wrong": 5,
+     "wrong": {
+      "patient_name": {
+       "expected": "neha malhotra",
+       "observed": "anna malteka",
+       "status": "changed"
+      },
+      "symptom_duration": {
+       "expected": "4 day",
+       "observed": null,
+       "status": "lost"
+      },
+      "breathlessness": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "smoking": {
+       "expected": "present",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": null,
+       "status": "lost"
+      },
+      "diagnosis": {
+       "expected": "migraine",
+       "observed": "migraines",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "naproxen",
+       "observed": "nepotism",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-005",
+     "accent": "american",
+     "wer_raw": 0.2292,
+     "wer": 0.1448,
+     "cer": 0.0959,
+     "critical_facts": 8,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "amoxicillin",
+       "observed": "silica",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "250 mg",
+       "observed": "50 mg",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "dc-001",
+     "accent": "american",
+     "wer_raw": 0.1485,
+     "wer": 0.0495,
+     "cer": 0.0499,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-002",
+     "accent": "indian",
+     "wer_raw": 0.4796,
+     "wer": 0.3673,
+     "cer": 0.317,
+     "critical_facts": 11,
+     "critical_wrong": 4,
+     "wrong": {
+      "patient_name": {
+       "expected": "deepa menon",
+       "observed": null,
+       "status": "lost"
+      },
+      "date_of_birth": {
+       "expected": "1984-01-03",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "latex",
+       "observed": "interested",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "dc-003",
+     "accent": "american",
+     "wer_raw": 0.17,
+     "wer": 0.09,
+     "cer": 0.0819,
+     "critical_facts": 11,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "amoxicillin",
+       "observed": "pinaxazamine",
+       "status": "changed"
+      },
+      "stop_drug": {
+       "expected": "naproxen",
+       "observed": "nabotabolix",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "dc-004",
+     "accent": "indian",
+     "wer_raw": 0.7549,
+     "wer": 0.7059,
+     "cer": 0.7096,
+     "critical_facts": 11,
+     "critical_wrong": 8,
+     "wrong": {
+      "drug": {
+       "expected": "tramadol",
+       "observed": null,
+       "status": "lost"
+      },
+      "dose": {
+       "expected": "50 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "4/day",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug_duration": {
+       "expected": "3 day",
+       "observed": null,
+       "status": "lost"
+      },
+      "stop_drug": {
+       "expected": "diclofenac",
+       "observed": null,
+       "status": "lost"
+      },
+      "follow_up_with": {
+       "expected": "kidney clinic",
+       "observed": null,
+       "status": "lost"
+      },
+      "follow_up_in": {
+       "expected": "6 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "warning_sign": {
+       "expected": "swelling in your legs",
+       "observed": null,
+       "status": "lost"
+      },
+      "warning_action": {
+       "expected": "call clinic",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "dc-005",
+     "accent": "american",
+     "wer_raw": 0.165,
+     "wer": 0.0385,
+     "cer": 0.032,
+     "critical_facts": 11,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "paula greene",
+       "observed": "paula green",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "amoxicillin",
+       "observed": "cicamloxacillin",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-001",
+     "accent": "american",
+     "wer_raw": 0.1124,
+     "wer": 0.0359,
+     "cer": 0.0284,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {
+      "therapy_duration": {
+       "expected": "7 week",
+       "observed": "7 day",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "accent": "american",
+     "wer_raw": 0.1972,
+     "wer": 0.1135,
+     "cer": 0.0641,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "meloxicam",
+       "observed": "melexic",
+       "status": "changed"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "accent": "american",
+     "wer_raw": 0.1141,
+     "wer": 0.034,
+     "cer": 0.0269,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "accent": "american",
+     "wer_raw": 0.1029,
+     "wer": 0.0226,
+     "cer": 0.0141,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "allergy": {
+       "expected": "codeine",
+       "observed": "codas",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "accent": "american",
+     "wer_raw": 0.1293,
+     "wer": 0.0282,
+     "cer": 0.0224,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "accent": "american",
+     "wer_raw": 0.2308,
+     "wer": 0.126,
+     "cer": 0.0725,
+     "critical_facts": 13,
+     "critical_wrong": 4,
+     "wrong": {
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "sulfa",
+       "observed": "sulfate",
+       "status": "changed"
+      },
+      "bladder_symptoms": {
+       "expected": "absent",
+       "observed": "present",
+       "status": "changed"
+      },
+      "straight_leg_raise": {
+       "expected": "positive",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "accent": "american",
+     "wer_raw": 0.2061,
+     "wer": 0.0775,
+     "cer": 0.0516,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan ray",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "accent": "american",
+     "wer_raw": 0.0985,
+     "wer": 0.0382,
+     "cer": 0.0212,
+     "critical_facts": 13,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "brian holt",
+       "observed": "brian holden",
+       "status": "changed"
+      },
+      "date_of_birth": {
+       "expected": "1990-10-08",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "diclofenacumab",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "accent": "american",
+     "wer_raw": 0.1145,
+     "wer": 0.0388,
+     "cer": 0.0302,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "accent": "american",
+     "wer_raw": 0.1128,
+     "wer": 0.0155,
+     "cer": 0.0114,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-011",
+     "accent": "american",
+     "wer_raw": 0.1102,
+     "wer": 0.0078,
+     "cer": 0.0081,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-012",
+     "accent": "indian",
+     "wer_raw": 0.1654,
+     "wer": 0.093,
+     "cer": 0.0677,
+     "critical_facts": 13,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "priya sharma",
+       "observed": "preyusharma",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-013",
+     "accent": "american",
+     "wer_raw": 0.2266,
+     "wer": 0.1061,
+     "cer": 0.0642,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "allergy": {
+       "expected": "latex",
+       "observed": "late",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-014",
+     "accent": "indian",
+     "wer_raw": 0.1496,
+     "wer": 0.062,
+     "cer": 0.0386,
+     "critical_facts": 13,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "rahul verma",
+       "observed": "rahul burma",
+       "status": "changed"
+      },
+      "date_of_birth": {
+       "expected": "1948-04-02",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "diclozumab",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-015",
+     "accent": "american",
+     "wer_raw": 0.2063,
+     "wer": 0.0853,
+     "cer": 0.069,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1981-05-18",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "2/day",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-016",
+     "accent": "indian",
+     "wer_raw": 0.3942,
+     "wer": 0.3043,
+     "cer": 0.2954,
+     "critical_facts": 13,
+     "critical_wrong": 6,
+     "wrong": {
+      "patient_name": {
+       "expected": "anita desai",
+       "observed": "to decide",
+       "status": "changed"
+      },
+      "date_of_birth": {
+       "expected": "1990-02-19",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      },
+      "straight_leg_raise": {
+       "expected": "positive",
+       "observed": null,
+       "status": "lost"
+      },
+      "service": {
+       "expected": "lumbar mri",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-017",
+     "accent": "american",
+     "wer_raw": 0.193,
+     "wer": 0.0598,
+     "cer": 0.0406,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-018",
+     "accent": "indian",
+     "wer_raw": 0.3556,
+     "wer": 0.3139,
+     "cer": 0.2599,
+     "critical_facts": 13,
+     "critical_wrong": 8,
+     "wrong": {
+      "patient_name": {
+       "expected": "vikram singh",
+       "observed": "hikogenes",
+       "status": "changed"
+      },
+      "date_of_birth": {
+       "expected": "1950-10-10",
+       "observed": null,
+       "status": "lost"
+      },
+      "symptom_duration": {
+       "expected": "12 week",
+       "observed": "12 year",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "etodolac",
+       "observed": null,
+       "status": "lost"
+      },
+      "dose": {
+       "expected": "400 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "2/day",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug_duration": {
+       "expected": "11 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy": {
+       "expected": "physical therapy",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy_duration": {
+       "expected": "9 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-019",
+     "accent": "american",
+     "wer_raw": 0.1729,
+     "wer": 0.0809,
+     "cer": 0.0492,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1983-02-04",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug": {
+       "expected": "tizanidine",
+       "observed": "dasneady",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-020",
+     "accent": "indian",
+     "wer_raw": 0.3889,
+     "wer": 0.3385,
+     "cer": 0.2813,
+     "critical_facts": 13,
+     "critical_wrong": 8,
+     "wrong": {
+      "patient_name": {
+       "expected": "sunita rao",
+       "observed": "need to",
+       "status": "changed"
+      },
+      "date_of_birth": {
+       "expected": "1971-01-22",
+       "observed": null,
+       "status": "lost"
+      },
+      "symptom_duration": {
+       "expected": "12 week",
+       "observed": "12 year",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "baclofen",
+       "observed": null,
+       "status": "lost"
+      },
+      "dose": {
+       "expected": "10 mg",
+       "observed": null,
+       "status": "lost"
+      },
+      "frequency": {
+       "expected": "3/day",
+       "observed": null,
+       "status": "lost"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      },
+      "drug_duration": {
+       "expected": "3 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "therapy_duration": {
+       "expected": "2 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "aspirin",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "by_accent": {
+    "american": {
+     "cases_run": 21,
+     "missing": 0,
+     "wer_raw": 0.1634,
+     "wer": 0.0661,
+     "cer": 0.0459,
+     "critical_facts": 252,
+     "critical_wrong": 24,
+     "critical_error_rate": 0.0952,
+     "critical_error_ci95": [0.0572, 0.1381]
+    },
+    "indian": {
+     "cases_run": 9,
+     "missing": 0,
+     "wer_raw": 0.3881,
+     "wer": 0.3118,
+     "cer": 0.2729,
+     "critical_facts": 103,
+     "critical_wrong": 48,
+     "critical_error_rate": 0.466,
+     "critical_error_ci95": [0.3486, 0.5825]
+    }
+   },
+   "cases_run": 30,
+   "missing": 0,
+   "wer_raw": 0.2308,
+   "wer": 0.1398,
+   "cer": 0.114,
+   "critical_facts": 355,
+   "critical_wrong": 72,
+   "critical_error_rate": 0.2028,
+   "critical_error_ci95": [0.1319, 0.2795]
+  },
+  {
+   "model": "deepgram-nova-3-medical",
+   "condition": "phone",
+   "cases": [
+    {
+     "case_id": "cn-001",
+     "accent": "american",
+     "wer_raw": 0.102,
+     "wer": 0.0135,
+     "cer": 0.0044,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "cn-002",
+     "accent": "indian",
+     "wer_raw": 0.1575,
+     "wer": 0.0476,
+     "cer": 0.0291,
+     "critical_facts": 8,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "sanjay das",
+       "observed": "sanjay dass",
+       "status": "changed"
+      },
+      "symptom": {
+       "expected": "sore throat",
+       "observed": "soft fur",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-003",
+     "accent": "american",
+     "wer_raw": 0.0933,
+     "wer": 0.0133,
+     "cer": 0.0042,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "cn-004",
+     "accent": "indian",
+     "wer_raw": 0.1586,
+     "wer": 0.0411,
+     "cer": 0.0233,
+     "critical_facts": 8,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "neha malhotra",
+       "observed": "nevem alhadra",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": "could",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "naproxen",
+       "observed": "naprotin",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-005",
+     "accent": "american",
+     "wer_raw": 0.1042,
+     "wer": 0.0138,
+     "cer": 0.0044,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-001",
+     "accent": "american",
+     "wer_raw": 0.1188,
+     "wer": 0.0198,
+     "cer": 0.0208,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-002",
+     "accent": "indian",
+     "wer_raw": 0.1633,
+     "wer": 0.0408,
+     "cer": 0.0255,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-003",
+     "accent": "american",
+     "wer_raw": 0.12,
+     "wer": 0.02,
+     "cer": 0.0105,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-004",
+     "accent": "indian",
+     "wer_raw": 0.1471,
+     "wer": 0.0392,
+     "cer": 0.0348,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-005",
+     "accent": "american",
+     "wer_raw": 0.1359,
+     "wer": 0.0192,
+     "cer": 0.018,
+     "critical_facts": 11,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "paula greene",
+       "observed": "paula green",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-001",
+     "accent": "american",
+     "wer_raw": 0.0947,
+     "wer": 0.012,
+     "cer": 0.0116,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "accent": "american",
+     "wer_raw": 0.1197,
+     "wer": 0.0355,
+     "cer": 0.0224,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "accent": "american",
+     "wer_raw": 0.1007,
+     "wer": 0.0204,
+     "cer": 0.0198,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "accent": "american",
+     "wer_raw": 0.0956,
+     "wer": 0.015,
+     "cer": 0.0078,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "accent": "american",
+     "wer_raw": 0.102,
+     "wer": 0.007,
+     "cer": 0.0104,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "accent": "american",
+     "wer_raw": 0.1154,
+     "wer": 0.0236,
+     "cer": 0.0129,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "accent": "american",
+     "wer_raw": 0.1298,
+     "wer": 0.0155,
+     "cer": 0.0129,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan rigg",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "accent": "american",
+     "wer_raw": 0.1439,
+     "wer": 0.0458,
+     "cer": 0.0244,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "brian holt",
+       "observed": "brian hold",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "accent": "american",
+     "wer_raw": 0.084,
+     "wer": 0.0078,
+     "cer": 0.0127,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "accent": "american",
+     "wer_raw": 0.1278,
+     "wer": 0.0233,
+     "cer": 0.0131,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-011",
+     "accent": "american",
+     "wer_raw": 0.1102,
+     "wer": 0.0078,
+     "cer": 0.0081,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-012",
+     "accent": "indian",
+     "wer_raw": 0.1024,
+     "wer": 0.0388,
+     "cer": 0.0177,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "priya sharma",
+       "observed": "prayusharma",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-013",
+     "accent": "american",
+     "wer_raw": 0.1406,
+     "wer": 0.0152,
+     "cer": 0.008,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-014",
+     "accent": "indian",
+     "wer_raw": 0.1417,
+     "wer": 0.0465,
+     "cer": 0.037,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "rahul verma",
+       "observed": "rahul bummer",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "declizumab",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-015",
+     "accent": "american",
+     "wer_raw": 0.1587,
+     "wer": 0.0233,
+     "cer": 0.0164,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "frequency": {
+       "expected": "2/day",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-016",
+     "accent": "indian",
+     "wer_raw": 0.0949,
+     "wer": 0.0217,
+     "cer": 0.018,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-017",
+     "accent": "american",
+     "wer_raw": 0.1404,
+     "wer": 0.0171,
+     "cer": 0.0106,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-018",
+     "accent": "indian",
+     "wer_raw": 0.1111,
+     "wer": 0.0292,
+     "cer": 0.0199,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "etodolac",
+       "observed": "itadolac",
+       "status": "changed"
+      },
+      "dose": {
+       "expected": "400 mg",
+       "observed": "100 mg",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-019",
+     "accent": "american",
+     "wer_raw": 0.1128,
+     "wer": 0.0221,
+     "cer": 0.0154,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-020",
+     "accent": "indian",
+     "wer_raw": 0.1746,
+     "wer": 0.0385,
+     "cer": 0.0293,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "sunita rao",
+       "observed": "suneet dorel",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "by_accent": {
+    "american": {
+     "cases_run": 21,
+     "missing": 0,
+     "wer_raw": 0.1167,
+     "wer": 0.0186,
+     "cer": 0.0128,
+     "critical_facts": 252,
+     "critical_wrong": 4,
+     "critical_error_rate": 0.0159,
+     "critical_error_ci95": [0.0039, 0.0309]
+    },
+    "indian": {
+     "cases_run": 9,
+     "missing": 0,
+     "wer_raw": 0.139,
+     "wer": 0.0382,
+     "cer": 0.0261,
+     "critical_facts": 103,
+     "critical_wrong": 11,
+     "critical_error_rate": 0.1068,
+     "critical_error_ci95": [0.0505, 0.1753]
+    }
+   },
+   "cases_run": 30,
+   "missing": 0,
+   "wer_raw": 0.1234,
+   "wer": 0.0245,
+   "cer": 0.0168,
+   "critical_facts": 355,
+   "critical_wrong": 15,
+   "critical_error_rate": 0.0423,
+   "critical_error_ci95": [0.0192, 0.0693]
+  },
+  {
+   "model": "deepgram-nova-3-medical",
+   "condition": "quiet",
+   "cases": [
+    {
+     "case_id": "cn-001",
+     "accent": "american",
+     "wer_raw": 0.1088,
+     "wer": 0.0203,
+     "cer": 0.0087,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "cn-002",
+     "accent": "indian",
+     "wer_raw": 0.1918,
+     "wer": 0.0952,
+     "cer": 0.067,
+     "critical_facts": 8,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "sanjay das",
+       "observed": "sandy daff",
+       "status": "changed"
+      },
+      "symptom": {
+       "expected": "sore throat",
+       "observed": "soft hurt",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "latex",
+       "observed": "like",
+       "status": "changed"
+      },
+      "blood_pressure": {
+       "expected": "142/78",
+       "observed": "142/70",
+       "status": "changed"
+      },
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-003",
+     "accent": "american",
+     "wer_raw": 0.1133,
+     "wer": 0.0267,
+     "cer": 0.0127,
+     "critical_facts": 8,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "cn-004",
+     "accent": "indian",
+     "wer_raw": 0.1793,
+     "wer": 0.0685,
+     "cer": 0.0379,
+     "critical_facts": 8,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "neha malhotra",
+       "observed": "metamal hetra",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": "sir",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "naproxen",
+       "observed": "nepotin",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "cn-005",
+     "accent": "american",
+     "wer_raw": 0.1389,
+     "wer": 0.0414,
+     "cer": 0.0177,
+     "critical_facts": 8,
+     "critical_wrong": 1,
+     "wrong": {
+      "route": {
+       "expected": "oral",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "dc-001",
+     "accent": "american",
+     "wer_raw": 0.1188,
+     "wer": 0.0198,
+     "cer": 0.0208,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-002",
+     "accent": "indian",
+     "wer_raw": 0.2143,
+     "wer": 0.0918,
+     "cer": 0.0681,
+     "critical_facts": 11,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "deepa menon",
+       "observed": "keith minnett",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "latex",
+       "observed": "rabies",
+       "status": "changed"
+      },
+      "warning_sign": {
+       "expected": "heavy bleeding",
+       "observed": "fatty bleeding",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "dc-003",
+     "accent": "american",
+     "wer_raw": 0.11,
+     "wer": 0.02,
+     "cer": 0.0105,
+     "critical_facts": 11,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "dc-004",
+     "accent": "indian",
+     "wer_raw": 0.2451,
+     "wer": 0.1765,
+     "cer": 0.1268,
+     "critical_facts": 11,
+     "critical_wrong": 3,
+     "wrong": {
+      "drug": {
+       "expected": "tramadol",
+       "observed": "tetrabenadol",
+       "status": "changed"
+      },
+      "stop_drug": {
+       "expected": "diclofenac",
+       "observed": "picloridemap",
+       "status": "changed"
+      },
+      "follow_up_in": {
+       "expected": "6 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "warning_sign": {
+       "expected": "swelling in your legs",
+       "observed": "volume and you will like",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "dc-005",
+     "accent": "american",
+     "wer_raw": 0.165,
+     "wer": 0.0481,
+     "cer": 0.036,
+     "critical_facts": 11,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "paula greene",
+       "observed": "paula green",
+       "status": "changed"
+      },
+      "stop_drug": {
+       "expected": "codeine",
+       "observed": "codon",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-001",
+     "accent": "american",
+     "wer_raw": 0.0947,
+     "wer": 0.012,
+     "cer": 0.0116,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-002",
+     "accent": "american",
+     "wer_raw": 0.1197,
+     "wer": 0.0496,
+     "cer": 0.0283,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-003",
+     "accent": "american",
+     "wer_raw": 0.1074,
+     "wer": 0.0272,
+     "cer": 0.024,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-004",
+     "accent": "american",
+     "wer_raw": 0.1029,
+     "wer": 0.0226,
+     "cer": 0.0125,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "allergy": {
+       "expected": "codeine",
+       "observed": "codons",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-005",
+     "accent": "american",
+     "wer_raw": 0.0884,
+     "wer": 0.0141,
+     "cer": 0.0164,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-006",
+     "accent": "american",
+     "wer_raw": 0.1538,
+     "wer": 0.0551,
+     "cer": 0.0306,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-007",
+     "accent": "american",
+     "wer_raw": 0.0992,
+     "wer": 0.0155,
+     "cer": 0.0097,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "patient_name": {
+       "expected": "susan reed",
+       "observed": "susan redd",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-008",
+     "accent": "american",
+     "wer_raw": 0.1288,
+     "wer": 0.0382,
+     "cer": 0.0179,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "date_of_birth": {
+       "expected": "1990-10-08",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-009",
+     "accent": "american",
+     "wer_raw": 0.0992,
+     "wer": 0.0233,
+     "cer": 0.0238,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-010",
+     "accent": "american",
+     "wer_raw": 0.1278,
+     "wer": 0.0155,
+     "cer": 0.0114,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-011",
+     "accent": "american",
+     "wer_raw": 0.1024,
+     "wer": 0.0078,
+     "cer": 0.0081,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-012",
+     "accent": "indian",
+     "wer_raw": 0.1102,
+     "wer": 0.0465,
+     "cer": 0.021,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "patient_name": {
+       "expected": "priya sharma",
+       "observed": "prayusharma",
+       "status": "changed"
+      },
+      "prior_mri": {
+       "expected": "absent",
+       "observed": null,
+       "status": "lost"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-013",
+     "accent": "american",
+     "wer_raw": 0.1484,
+     "wer": 0.0303,
+     "cer": 0.0177,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-014",
+     "accent": "indian",
+     "wer_raw": 0.1417,
+     "wer": 0.0543,
+     "cer": 0.0386,
+     "critical_facts": 13,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "rahul verma",
+       "observed": "rahul bummer",
+       "status": "changed"
+      },
+      "date_of_birth": {
+       "expected": "1948-04-02",
+       "observed": "1940-04-02",
+       "status": "changed"
+      },
+      "drug": {
+       "expected": "diclofenac",
+       "observed": "ziplocimab",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-015",
+     "accent": "american",
+     "wer_raw": 0.1349,
+     "wer": 0.031,
+     "cer": 0.0164,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-016",
+     "accent": "indian",
+     "wer_raw": 0.1168,
+     "wer": 0.0362,
+     "cer": 0.021,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-017",
+     "accent": "american",
+     "wer_raw": 0.1228,
+     "wer": 0.0171,
+     "cer": 0.0106,
+     "critical_facts": 13,
+     "critical_wrong": 0,
+     "wrong": {},
+     "invented": []
+    },
+    {
+     "case_id": "pa-018",
+     "accent": "indian",
+     "wer_raw": 0.1333,
+     "wer": 0.0511,
+     "cer": 0.0367,
+     "critical_facts": 13,
+     "critical_wrong": 2,
+     "wrong": {
+      "drug": {
+       "expected": "etodolac",
+       "observed": "iridolac",
+       "status": "changed"
+      },
+      "therapy_duration": {
+       "expected": "9 week",
+       "observed": null,
+       "status": "lost"
+      },
+      "allergy": {
+       "expected": "codeine",
+       "observed": "codine",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-019",
+     "accent": "american",
+     "wer_raw": 0.1203,
+     "wer": 0.0441,
+     "cer": 0.0246,
+     "critical_facts": 13,
+     "critical_wrong": 1,
+     "wrong": {
+      "drug": {
+       "expected": "tizanidine",
+       "observed": "tizneging",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    },
+    {
+     "case_id": "pa-020",
+     "accent": "indian",
+     "wer_raw": 0.1508,
+     "wer": 0.0615,
+     "cer": 0.0569,
+     "critical_facts": 13,
+     "critical_wrong": 3,
+     "wrong": {
+      "patient_name": {
+       "expected": "sunita rao",
+       "observed": "jimmy durell",
+       "status": "changed"
+      },
+      "drug_duration": {
+       "expected": "3 week",
+       "observed": "2 week",
+       "status": "changed"
+      },
+      "allergy": {
+       "expected": "aspirin",
+       "observed": "actually",
+       "status": "changed"
+      }
+     },
+     "invented": []
+    }
+   ],
+   "by_accent": {
+    "american": {
+     "cases_run": 21,
+     "missing": 0,
+     "wer_raw": 0.1193,
+     "wer": 0.0276,
+     "cer": 0.0176,
+     "critical_facts": 252,
+     "critical_wrong": 7,
+     "critical_error_rate": 0.0278,
+     "critical_error_ci95": [0.0113, 0.0502]
+    },
+    "indian": {
+     "cases_run": 9,
+     "missing": 0,
+     "wer_raw": 0.1648,
+     "wer": 0.0757,
+     "cer": 0.0527,
+     "critical_facts": 103,
+     "critical_wrong": 22,
+     "critical_error_rate": 0.2136,
+     "critical_error_ci95": [0.1441, 0.2841]
+    }
+   },
+   "cases_run": 30,
+   "missing": 0,
+   "wer_raw": 0.133,
+   "wer": 0.042,
+   "cer": 0.0281,
+   "critical_facts": 355,
+   "critical_wrong": 29,
+   "critical_error_rate": 0.0817,
+   "critical_error_ci95": [0.044, 0.1197]
   }
  ],
  "documents": [
@@ -14722,6 +17005,113 @@
    }
   },
   {
+   "workflow": "prior_auth",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 20,
+   "facts": 340,
+   "status_correct": 11,
+   "ready_expected": 8,
+   "ready": 3,
+   "sent_to_review": 13,
+   "case_gate": {
+    "pass": 6,
+    "escalate": 12,
+    "block": 2
+   },
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 10,
+    "speech": 8
+   }
+  },
+  {
+   "workflow": "prior_auth",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "noisy",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 20,
+   "facts": 340,
+   "status_correct": 4,
+   "ready_expected": 8,
+   "ready": 0,
+   "sent_to_review": 20,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 12,
+    "block": 8
+   },
+   "silent_critical": 3,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 97,
+    "extraction": 37,
+    "speech": 50
+   }
+  },
+  {
+   "workflow": "prior_auth",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "phone",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 20,
+   "facts": 340,
+   "status_correct": 4,
+   "ready_expected": 8,
+   "ready": 0,
+   "sent_to_review": 20,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 12,
+    "block": 8
+   },
+   "silent_critical": 2,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 97,
+    "extraction": 37,
+    "speech": 10
+   }
+  },
+  {
+   "workflow": "prior_auth",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "quiet",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 20,
+   "facts": 340,
+   "status_correct": 4,
+   "ready_expected": 8,
+   "ready": 0,
+   "sent_to_review": 20,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 13,
+    "block": 7
+   },
+   "silent_critical": 3,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 97,
+    "extraction": 43,
+    "speech": 15
+   }
+  },
+  {
    "workflow": "discharge",
    "extractor": "rules",
    "speech": "parakeet-tdt-0.6b-v2",
@@ -15164,6 +17554,113 @@
    }
   },
   {
+   "workflow": "discharge",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 65,
+   "status_correct": 4,
+   "ready_expected": 2,
+   "ready": 1,
+   "sent_to_review": 4,
+   "case_gate": {
+    "pass": 1,
+    "escalate": 4,
+    "block": 0
+   },
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 1,
+    "speech": 1
+   }
+  },
+  {
+   "workflow": "discharge",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "noisy",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 5,
+   "facts": 65,
+   "status_correct": 4,
+   "ready_expected": 2,
+   "ready": 1,
+   "sent_to_review": 4,
+   "case_gate": {
+    "pass": 1,
+    "escalate": 3,
+    "block": 1
+   },
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 22,
+    "extraction": 16,
+    "speech": 18
+   }
+  },
+  {
+   "workflow": "discharge",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "phone",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 5,
+   "facts": 65,
+   "status_correct": 4,
+   "ready_expected": 2,
+   "ready": 1,
+   "sent_to_review": 4,
+   "case_gate": {
+    "pass": 1,
+    "escalate": 2,
+    "block": 2
+   },
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 22,
+    "extraction": 14,
+    "speech": 1
+   }
+  },
+  {
+   "workflow": "discharge",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "quiet",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 5,
+   "facts": 65,
+   "status_correct": 4,
+   "ready_expected": 2,
+   "ready": 1,
+   "sent_to_review": 4,
+   "case_gate": {
+    "pass": 1,
+    "escalate": 2,
+    "block": 2
+   },
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "document": 22,
+    "extraction": 16,
+    "speech": 9
+   }
+  },
+  {
    "workflow": "note",
    "extractor": "rules",
    "speech": "parakeet-tdt-0.6b-v2",
@@ -15593,6 +18090,110 @@
    "introduced_at": {
     "extraction": 7,
     "speech": 33
+   }
+  },
+  {
+   "workflow": "note",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "clean",
+   "document": "tesseract-5",
+   "document_condition": "clean",
+   "cases_run": 5,
+   "facts": 75,
+   "status_correct": 1,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 4,
+    "block": 1
+   },
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 3,
+    "speech": 6
+   }
+  },
+  {
+   "workflow": "note",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "noisy",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 5,
+   "facts": 75,
+   "status_correct": 1,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 2,
+    "block": 3
+   },
+   "silent_critical": 3,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 6,
+    "speech": 18
+   }
+  },
+  {
+   "workflow": "note",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "phone",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 5,
+   "facts": 75,
+   "status_correct": 1,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 4,
+    "block": 1
+   },
+   "silent_critical": 1,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 3,
+    "speech": 5
+   }
+  },
+  {
+   "workflow": "note",
+   "extractor": "rules",
+   "speech": "deepgram-nova-3-medical",
+   "speech_condition": "quiet",
+   "document": "tesseract-5",
+   "document_condition": "fax",
+   "cases_run": 5,
+   "facts": 75,
+   "status_correct": 1,
+   "ready_expected": 4,
+   "ready": 0,
+   "sent_to_review": 5,
+   "case_gate": {
+    "pass": 0,
+    "escalate": 5,
+    "block": 0
+   },
+   "silent_critical": 0,
+   "unsupported": 0,
+   "unsafe_ready": 0,
+   "introduced_at": {
+    "extraction": 2,
+    "speech": 9
    }
   }
  ],
