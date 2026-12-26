@@ -1,0 +1,91 @@
+{
+ "model": "qwen3-4b-instruct-2507",
+ "open": {
+  "patterns": {
+   "identifiers": 61,
+   "removed": 61,
+   "clinical_facts": 36,
+   "clinical_facts_kept": 36,
+   "removed_by_kind": {
+    "name": "25 of 25",
+    "date": "18 of 18",
+    "phone": "5 of 5",
+    "id": "7 of 7",
+    "address": "4 of 4",
+    "contact": "2 of 2"
+   }
+  },
+  "model": {
+   "identifiers": 61,
+   "removed": 56,
+   "clinical_facts": 36,
+   "clinical_facts_kept": 36,
+   "removed_by_kind": {
+    "name": "22 of 25",
+    "date": "16 of 18",
+    "phone": "5 of 5",
+    "id": "7 of 7",
+    "address": "4 of 4",
+    "contact": "2 of 2"
+   }
+  },
+  "both": {
+   "identifiers": 61,
+   "removed": 59,
+   "clinical_facts": 36,
+   "clinical_facts_kept": 36,
+   "removed_by_kind": {
+    "name": "24 of 25",
+    "date": "17 of 18",
+    "phone": "5 of 5",
+    "id": "7 of 7",
+    "address": "4 of 4",
+    "contact": "2 of 2"
+   }
+  }
+ },
+ "unseen": {
+  "patterns": {
+   "identifiers": 59,
+   "removed": 30,
+   "clinical_facts": 39,
+   "clinical_facts_kept": 36,
+   "removed_by_kind": {
+    "name": "13 of 25",
+    "date": "8 of 12",
+    "phone": "3 of 6",
+    "id": "3 of 8",
+    "address": "1 of 5",
+    "contact": "2 of 3"
+   }
+  },
+  "model": {
+   "identifiers": 59,
+   "removed": 57,
+   "clinical_facts": 39,
+   "clinical_facts_kept": 39,
+   "removed_by_kind": {
+    "name": "24 of 25",
+    "date": "12 of 12",
+    "phone": "6 of 6",
+    "id": "8 of 8",
+    "address": "4 of 5",
+    "contact": "3 of 3"
+   }
+  },
+  "both": {
+   "identifiers": 59,
+   "removed": 58,
+   "clinical_facts": 39,
+   "clinical_facts_kept": 36,
+   "removed_by_kind": {
+    "name": "25 of 25",
+    "date": "12 of 12",
+    "phone": "6 of 6",
+    "id": "8 of 8",
+    "address": "4 of 5",
+    "contact": "3 of 3"
+   }
+  }
+ }
+}

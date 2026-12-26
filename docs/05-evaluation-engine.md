@@ -40,6 +40,15 @@ There have been two locked sets. Nothing is tuned on their details, and only tot
 
 The 11 critical misses were ten planted allergy errors and one birth date. Every planted error was caught in 34 of the 40 cases, against 13 of 20 in the first set. The redactor removed 410 of 455 identifiers (90%), below its limit of 95%. `whisper-turbo` and Deepgram Nova-3 Medical were compared on the open cases only.
 
+## Redaction
+
+- **Patterns** remove names, dates, numbers, addresses and contact details. They found 410 of 455 identifiers in the second locked set. The open cases showed that day-first dates such as "2 April 1977" were missed. After a fix the patterns found 441 (97%), and removed no clinical fact. That is a second look at the same cases, so `reports/locked.json` keeps the first score.
+- **A local language model** can run as a second pass. It only names pieces of text to remove, and a piece is ignored if it looks like a dose or a duration. It removed none of the 613 clinical facts in the open cases.
+- **Harder examples:** [`cases/privacy.yaml`](../cases/privacy.yaml) holds the open ones. Another 59 identifiers were written after the patterns were fixed, and stay outside the repository. The patterns removed 30 of them, the model 57, and both together 58. The patterns wrongly removed 3 of 39 clinical facts there, and the model none. One writer made both sets.
+- **Saved outputs:** no patient name or member ID is left in any saved transcript or scan of the open cases, including those of fax quality. The patterns were adjusted on those scans.
+
+The totals for the harder examples are in [`reports/privacy.json`](../reports/privacy.json). `flutebench redact-test` makes them again. The review service does not use the redactor yet, because it only loads synthetic cases.
+
 ## AI review
 
 - **Of the rules:** a different AI model read the severity and safety rules, and its concerns were fixed. The record is in [`cases/review.yaml`](../cases/review.yaml). It does not replace a clinician.
