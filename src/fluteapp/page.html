@@ -107,7 +107,8 @@ if(e.place?.seconds){const a=el('audio',{controls:true,preload:'metadata'});file
 if(e.place?.box){const i=el('img',{alt:'The referral scan, with the source line marked'}),m=el('i'),s=el('div',{className:'scan'},i,m);i.onload=()=>{const[x,y,X,Y]=e.place.box,w=i.naturalWidth,h=i.naturalHeight;Object.assign(m.style,{left:x/w*100-.6+'%',top:y/h*100-.6+'%',width:(X-x)/w*100+1.2+'%',height:(Y-y)/h*100+1.2+'%'})};file(p.case_id,'scan').then(u=>i.src=u);b.append(s)}
 parts.push(b)}
 if(!r.closed){const blocked=r.hits.some(h=>h.about===slot&&h.action==='block');const note=el('input',{maxLength:300,placeholder:'For example: listened to the recording'}),value=el('input',{maxLength:120});
-parts.push(el('label',{},'What you checked',note));if(f&&!blocked)parts.push(el('div',{className:'row'},el('button',{type:'button',className:'main',onclick:()=>act('facts',{slot,why:note.value})},`Confirm “${f.value}”`)));
+parts.push(el('label',{},'What you checked',note));const said=[...new Set((f?.evidence||[]).map(e=>e.value))];
+if(f&&!blocked)parts.push(el('div',{className:'row'},...(said.length>1?said.map(v=>el('button',{type:'button',onclick:()=>act('facts',{slot,value:v,why:note.value})},`Use “${v}”`)):[el('button',{type:'button',className:'main',onclick:()=>act('facts',{slot,why:note.value})},`Confirm “${f.value}”`)])));
 parts.push(el('label',{},'Or enter the correct value',value),el('div',{className:'row'},el('button',{type:'button',onclick:()=>value.value.trim()?act('facts',{slot,value:value.value,why:note.value}):value.focus()},'Save correction')),el('p',{className:'error',id:'side-error',role:'alert'}))}
 if(here===slot+job.id)box.replaceChildren(...parts)}
 

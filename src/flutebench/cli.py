@@ -12,6 +12,7 @@ from .runner import LOCKED_RUN, RUN, load, run_documents, run_speech
 
 RESULTS = ROOT / "reports" / "results.json"
 SITE = ROOT / "build" / "site"
+HUMAN = ROOT / "reports" / "human.json"
 LOCKED_TOTALS = ROOT / "reports" / "locked.json"
 SERVICE = ROOT / "reports" / "service.json"
 
@@ -69,6 +70,10 @@ def main(argv: list[str] | None = None) -> int:
                    choices=[*DOCUMENTS, *SPEECH])  # fmt: skip
     t.add_argument("--conditions", nargs="+")
     t.add_argument("--budget-usd", type=float, default=0.0, help="stop before spending more")
+    h = sub.add_parser("human-voices", help="score the speech models on PriMock57 recordings")
+    h.add_argument("folder", type=Path)
+    h.add_argument("--models", nargs="+", default=["whisper-turbo"], choices=LOCAL_SPEECH)
+    h.add_argument("--limit", type=int, help="use only the first consultations")
     sub.add_parser("write-cases", help="write the generated cases again from their fact sheets")
     x = sub.add_parser("read", help="let the local language model extract the facts")
     x.add_argument("--threads", type=int, default=4)
@@ -91,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--host", default="127.0.0.1", help="change only inside a container")
     r.add_argument("--workers", type=int, default=2)
     r.add_argument("--data", type=Path, default=ROOT / "build" / "review.sqlite3")
-    for name in ("build-cases", "transcribe", "read"):
+    for name in ("build-cases", "transcribe", "read", "ai-review"):
         sub.choices[name].add_argument(
             "--split", choices=["development", "locked"], default="development"
         )
@@ -114,6 +119,13 @@ def main(argv: list[str] | None = None) -> int:
         from .interview import write_all
 
         write_all(CASES)
+    elif args.command == "human-voices":
+        from .human import score
+        from .scoring import dump
+
+        text = dump(score(args.folder, args.models, args.limit))
+        HUMAN.write_text(text, encoding="utf-8", newline="\n")
+        print(HUMAN)
     elif args.command == "read":
         from .ai_runs import run_extractor
 
@@ -123,9 +135,11 @@ def main(argv: list[str] | None = None) -> int:
         from .ai_runs import run_reviewer
         from .scoring import Bench
 
-        bench = Bench(RUN)
+        run = LOCKED_RUN if args.split == "locked" else RUN
+        bench = Bench(run, args.split)
         exam = [(packet, sources) for packet, sources, _ in bench.review_exam()]
-        run_reviewer(RUN, exam + bench.drafted_documents(), args.threads)
+        drafted = bench.drafted_documents() if args.split == "development" else []
+        run_reviewer(run, exam + drafted, args.threads)
     elif args.command == "service-test":
         from fluteapp.quality import run as service_test
 

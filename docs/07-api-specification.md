@@ -13,6 +13,7 @@
 | `flutebench read` | Lets the local language model extract the facts |
 | `flutebench ai-review` | Lets a different local model review the documents |
 | `flutebench score` | Scores saved outputs into `reports/` |
+| `flutebench human-voices FOLDER` | Scores the speech models on the PriMock57 recordings, which you download first |
 | `flutebench score-locked` | Scores the locked cases and keeps only the totals |
 | `flutebench compare OLD NEW` | Fails if a new speech model gets critical facts wrong that the old one had right |
 | `flutebench gate` | Scores, then exits with 1 if a release check fails |

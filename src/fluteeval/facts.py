@@ -64,6 +64,7 @@ NEGATORS = {
     "absent",
     "negative",
     "nothing",
+    "nobody",
 }
 # A yes/no fact is lost if the thing it is about disappears from the sentence.
 ABOUT = {

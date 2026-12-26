@@ -79,6 +79,7 @@ def test_different_meaning(slot, a, b):
         ("allergy", "no known drug allergies", "none"),
         ("bladder_symptoms", "No, I lost control of my bladder", "present"),
         ("bladder_symptoms", "No, I have not lost control of my bladder", "absent"),
+        ("prior_mri", "Nobody has done an MRI", "absent"),
         ("frequency", "twice a day every other day", None),
         ("frequency", "every other day", "every 2 days"),
         ("symptom_side", "my left leg, right here", "left"),

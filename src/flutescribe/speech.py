@@ -249,8 +249,9 @@ class AzureSpeech:
 SPEECH = {
     "whisper-base.en": lambda m: Whisper(m, "base.en"),
     "whisper-small.en": lambda m: Whisper(m, "small.en"),
+    "whisper-turbo": lambda m: Whisper(m, "turbo"),
     "parakeet-tdt-0.6b-v2": Parakeet,
     "deepgram-nova-3-medical": lambda m: Deepgram(),
     "azure-speech": AzureSpeech,
 }
-LOCAL_SPEECH = ("whisper-base.en", "whisper-small.en", "parakeet-tdt-0.6b-v2")
+LOCAL_SPEECH = ("whisper-base.en", "whisper-small.en", "whisper-turbo", "parakeet-tdt-0.6b-v2")

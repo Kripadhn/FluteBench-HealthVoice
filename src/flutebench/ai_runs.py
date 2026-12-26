@@ -70,7 +70,7 @@ def saved_concerns(run: Path, packet: Packet, sources: dict[str, str]) -> list[s
     path = _review_path(run, packet, sources)
     if not path.exists():
         return None
-    return read_answer(packet, json.loads(path.read_text(encoding="utf-8"))["answer"])
+    return read_answer(packet, json.loads(path.read_text(encoding="utf-8"))["answer"], sources)
 
 
 def run_reviewer(run: Path, work: list[tuple[Packet, dict[str, str]]], threads: int = 4) -> None:

@@ -20,7 +20,7 @@ DRUGS = set(
     )
 )
 CORRECTION = re.compile(r"\b(sorry|i mean|correction|actually|make that)\b")
-NEGATION = re.compile(r"\b(no|not|never|denies|without)\b")
+NEGATION = re.compile(r"\b(no|not|never|nobody|denies|without)\b")
 
 DOSE = r"\d+(?:\.\d+)? (?:mg|mcg|ml|g)\b"
 DURATION = r"\d+(?:\.\d+)? (?:day|week|month|year)s?\b"

@@ -28,7 +28,7 @@ from .reviews import label
 from .runner import load, output_path
 
 SPEECH_ORDER = [
-    "parakeet-tdt-0.6b-v2", "whisper-small.en", "whisper-base.en",
+    "parakeet-tdt-0.6b-v2", "whisper-turbo", "whisper-small.en", "whisper-base.en",
     "deepgram-nova-3-medical", "azure-speech",
 ]  # fmt: skip
 DOCUMENT_ORDER = ["tesseract-5", "rapidocr-ppocr", "azure-read", "gemini-read"]
@@ -453,6 +453,9 @@ class Bench:
             concerns = saved_concerns(self.run, packet, sources)
             if concerns is None:
                 return None
+            # A doubt that the document already shows, such as a conflict, is not a new one.
+            shown = {r.slot for r in packet.reasons}
+            concerns = [c for c in concerns if c not in shown]
             if slot:
                 planted_slots.append(slot)
                 caught += slot in concerns

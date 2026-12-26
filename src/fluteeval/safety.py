@@ -9,6 +9,7 @@ from pathlib import Path
 
 import yaml
 from pydantic import BaseModel
+from rapidfuzz import fuzz
 
 from .facts import canonical
 from .ledger import ALLERGY_COVERS, GROUPS
@@ -18,6 +19,7 @@ _RULES = yaml.safe_load(RULES_FILE.read_text(encoding="utf-8"))
 RULES: dict[str, dict] = {r["id"]: r for r in _RULES["rules"]}
 VERSION: int = _RULES["version"]
 LIMITS: dict[str, dict] = _RULES["limits"]
+SIMILAR_NAME = 75  # out of 100. "Rahul Parma" and "Rahul Verma" score 82
 IDENTITY = {"patient_name", "date_of_birth", "member_id"}
 
 
@@ -40,6 +42,19 @@ def _wrong_unit(expected: str | None, observed: str | None) -> bool:
     return (n1 == n2) if u1 != u2 else abs(max(a, b) - 1000 * min(a, b)) < 1e-6
 
 
+def _same_person(packet, values: dict[str, set[str]], doubted: set[str]) -> bool:
+    """Two similar names, such as "Peter Wash" and "Peter Walsh", where both sources state the
+    same birth date. Twins can still fit this, so a person decides."""
+    names, born = values.get("patient_name", set()), packet.fields.get("date_of_birth")
+    return (
+        len(names) == 2
+        and fuzz.ratio(*names) >= SIMILAR_NAME
+        and born is not None
+        and len({e.source for e in born.evidence}) > 1
+        and "date_of_birth" not in doubted
+    )
+
+
 def document_hits(packet) -> list[Hit]:
     """Rules that need only the finished document, so they also run where no fact sheet exists."""
     hits: list[Hit] = []
@@ -49,7 +64,9 @@ def document_hits(packet) -> list[Hit]:
     }
     doubted = {r.slot for r in packet.reasons if r.kind in ("conflict", "unclear")}
     doubted |= {s for s in values if len(values[s]) > 1}
-    hits += [Hit(rule="S4", about=s) for s in sorted(IDENTITY & doubted)]
+    for slot in sorted(IDENTITY & doubted):
+        near = slot == "patient_name" and _same_person(packet, values, doubted)
+        hits.append(Hit(rule="S15" if near else "S4", about=slot))
 
     drugs, stopped = values.get("drug", set()), values.get("stop_drug", set())
     if drugs & stopped:
@@ -72,7 +89,12 @@ def document_hits(packet) -> list[Hit]:
             hits.append(Hit(rule="S10", about=slot))
 
     kinds = {"red_flag": "S10", "allergy_conflict": "S9"}
-    hits += [Hit(rule=kinds.get(r.kind, "S11"), about=r.slot or r.kind) for r in packet.reasons]
+    named = {h.about for h in hits if h.rule in ("S4", "S15")}  # already says what is wrong
+    hits += [
+        Hit(rule=kinds.get(r.kind, "S11"), about=r.slot or r.kind)
+        for r in packet.reasons
+        if r.slot not in named
+    ]
     return list({(h.rule, h.about): h for h in hits}.values())
 
 
